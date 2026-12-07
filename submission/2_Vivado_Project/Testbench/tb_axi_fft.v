@@ -239,22 +239,22 @@ module tb_axi_fft;
         $display("=========================================================================");
 
         // Scenario 1: Impulse (N=1024)
-        run_test_case(5'd10, 1024, "data/input_impulse.hex", "data/golden_impulse.hex", "Scenario 1: Impulse (N=1024)");
+        run_test_case(5'd10, 1024, "input_impulse.hex", "golden_impulse.hex", "Scenario 1: Impulse (N=1024)");
 
         // Scenario 2: Constant DC (N=1024)
-        run_test_case(5'd10, 1024, "data/input_constant.hex", "data/golden_constant.hex", "Scenario 2: Constant DC (N=1024)");
+        run_test_case(5'd10, 1024, "input_constant.hex", "golden_constant.hex", "Scenario 2: Constant DC (N=1024)");
 
         // Scenario 3: 4-Tone Composite (N=1024)
-        run_test_case(5'd10, 1024, "data/input_4tone.hex", "data/golden_4tone.hex", "Scenario 3: 4-Tone (N=1024)");
+        run_test_case(5'd10, 1024, "input_4tone.hex", "golden_4tone.hex", "Scenario 3: 4-Tone (N=1024)");
 
         // Scenario 4: Complex Gaussian Noise (N=1024)
-        run_test_case(5'd10, 1024, "data/input_gaussian.hex", "data/golden_gaussian.hex", "Scenario 4: Gaussian Noise (N=1024)");
+        run_test_case(5'd10, 1024, "input_gaussian.hex", "golden_gaussian.hex", "Scenario 4: Gaussian Noise (N=1024)");
 
         // Scenario 5: Variable N = 256 (Gaussian Noise)
-        run_test_case(5'd8, 256, "data/input_gaussian_256.hex", "data/golden_gaussian_256.hex", "Variable Size: Gaussian (N=256)");
+        run_test_case(5'd8, 256, "input_gaussian_256.hex", "golden_gaussian_256.hex", "Variable Size: Gaussian (N=256)");
 
         // Scenario 6: Variable N = 64 (Gaussian Noise)
-        run_test_case(5'd6, 64, "data/input_gaussian_64.hex", "data/golden_gaussian_64.hex", "Variable Size: Gaussian (N=64)");
+        run_test_case(5'd6, 64, "input_gaussian_64.hex", "golden_gaussian_64.hex", "Variable Size: Gaussian (N=64)");
 
         $display("\n=========================================================================");
         $display("  ALL %0d / 6 REGRESSION TEST SCENARIOS COMPLETED!", total_tests_passed);
