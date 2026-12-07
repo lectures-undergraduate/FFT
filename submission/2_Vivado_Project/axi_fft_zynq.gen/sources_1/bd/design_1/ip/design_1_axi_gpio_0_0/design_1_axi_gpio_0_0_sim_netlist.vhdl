@@ -1,11 +1,11 @@
 -- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
--- Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+-- Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
--- Tool Version: Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
--- Date        : Mon Nov  9 11:42:16 2026
--- Host        : DESKTOP-D1BDUE3 running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode funcsim {c:/Users/Sera/.gemini/antigravity/worktrees/any
---               workspace/axi_fft_r2sdfs_implementation/vivado_project/axi_fft_zynq.gen/sources_1/bd/design_1/ip/design_1_axi_gpio_0_0/design_1_axi_gpio_0_0_sim_netlist.vhdl}
+-- Tool Version: Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+-- Date        : Mon Dec  7 20:11:38 2026
+-- Host        : hp_26nov running 64-bit major release  (build 9200)
+-- Command     : write_vhdl -force -mode funcsim
+--               w:/sub_build/2_Vivado_Project/axi_fft_zynq.gen/sources_1/bd/design_1/ip/design_1_axi_gpio_0_0/design_1_axi_gpio_0_0_sim_netlist.vhdl
 -- Design      : design_1_axi_gpio_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -15,26 +15,1004 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
+entity design_1_axi_gpio_0_0_pselect_f is
+  port (
+    ce_expnd_i_3 : out STD_LOGIC;
+    \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg[0]\ : in STD_LOGIC_VECTOR ( 1 downto 0 )
+  );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_gpio_0_0_pselect_f : entity is "pselect_f";
+end design_1_axi_gpio_0_0_pselect_f;
+
+architecture STRUCTURE of design_1_axi_gpio_0_0_pselect_f is
+begin
+CS: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg[0]\(0),
+      I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg[0]\(1),
+      O => ce_expnd_i_3
+    );
+end STRUCTURE;
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+library UNISIM;
+use UNISIM.VCOMPONENTS.ALL;
+entity \design_1_axi_gpio_0_0_pselect_f__parameterized1\ is
+  port (
+    ce_expnd_i_1 : out STD_LOGIC;
+    \GEN_BKEND_CE_REGISTERS[2].ce_out_i_reg[2]\ : in STD_LOGIC_VECTOR ( 1 downto 0 )
+  );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of \design_1_axi_gpio_0_0_pselect_f__parameterized1\ : entity is "pselect_f";
+end \design_1_axi_gpio_0_0_pselect_f__parameterized1\;
+
+architecture STRUCTURE of \design_1_axi_gpio_0_0_pselect_f__parameterized1\ is
+begin
+CS: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"2"
+    )
+        port map (
+      I0 => \GEN_BKEND_CE_REGISTERS[2].ce_out_i_reg[2]\(1),
+      I1 => \GEN_BKEND_CE_REGISTERS[2].ce_out_i_reg[2]\(0),
+      O => ce_expnd_i_1
+    );
+end STRUCTURE;
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+library UNISIM;
+use UNISIM.VCOMPONENTS.ALL;
+entity design_1_axi_gpio_0_0_xpm_cdc_array_single is
+  port (
+    src_clk : in STD_LOGIC;
+    src_in : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    dest_clk : in STD_LOGIC;
+    dest_out : out STD_LOGIC_VECTOR ( 15 downto 0 )
+  );
+  attribute DEST_SYNC_FF : integer;
+  attribute DEST_SYNC_FF of design_1_axi_gpio_0_0_xpm_cdc_array_single : entity is 4;
+  attribute INIT_SYNC_FF : integer;
+  attribute INIT_SYNC_FF of design_1_axi_gpio_0_0_xpm_cdc_array_single : entity is 0;
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axi_gpio_0_0_xpm_cdc_array_single : entity is "xpm_cdc_array_single";
+  attribute SIM_ASSERT_CHK : integer;
+  attribute SIM_ASSERT_CHK of design_1_axi_gpio_0_0_xpm_cdc_array_single : entity is 0;
+  attribute SRC_INPUT_REG : integer;
+  attribute SRC_INPUT_REG of design_1_axi_gpio_0_0_xpm_cdc_array_single : entity is 0;
+  attribute VERSION : integer;
+  attribute VERSION of design_1_axi_gpio_0_0_xpm_cdc_array_single : entity is 0;
+  attribute WIDTH : integer;
+  attribute WIDTH of design_1_axi_gpio_0_0_xpm_cdc_array_single : entity is 16;
+  attribute XPM_MODULE : string;
+  attribute XPM_MODULE of design_1_axi_gpio_0_0_xpm_cdc_array_single : entity is "TRUE";
+  attribute keep_hierarchy : string;
+  attribute keep_hierarchy of design_1_axi_gpio_0_0_xpm_cdc_array_single : entity is "soft";
+  attribute xpm_cdc : string;
+  attribute xpm_cdc of design_1_axi_gpio_0_0_xpm_cdc_array_single : entity is "ARRAY_SINGLE";
+end design_1_axi_gpio_0_0_xpm_cdc_array_single;
+
+architecture STRUCTURE of design_1_axi_gpio_0_0_xpm_cdc_array_single is
+  signal async_path_bit : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal \syncstages_ff[0]\ : STD_LOGIC_VECTOR ( 15 downto 0 );
+  attribute RTL_KEEP : string;
+  attribute RTL_KEEP of \syncstages_ff[0]\ : signal is "true";
+  attribute async_reg : string;
+  attribute async_reg of \syncstages_ff[0]\ : signal is "true";
+  attribute xpm_cdc of \syncstages_ff[0]\ : signal is "ARRAY_SINGLE";
+  signal \syncstages_ff[1]\ : STD_LOGIC_VECTOR ( 15 downto 0 );
+  attribute RTL_KEEP of \syncstages_ff[1]\ : signal is "true";
+  attribute async_reg of \syncstages_ff[1]\ : signal is "true";
+  attribute xpm_cdc of \syncstages_ff[1]\ : signal is "ARRAY_SINGLE";
+  signal \syncstages_ff[2]\ : STD_LOGIC_VECTOR ( 15 downto 0 );
+  attribute RTL_KEEP of \syncstages_ff[2]\ : signal is "true";
+  attribute async_reg of \syncstages_ff[2]\ : signal is "true";
+  attribute xpm_cdc of \syncstages_ff[2]\ : signal is "ARRAY_SINGLE";
+  signal \syncstages_ff[3]\ : STD_LOGIC_VECTOR ( 15 downto 0 );
+  attribute RTL_KEEP of \syncstages_ff[3]\ : signal is "true";
+  attribute async_reg of \syncstages_ff[3]\ : signal is "true";
+  attribute xpm_cdc of \syncstages_ff[3]\ : signal is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean : boolean;
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][0]\ : label is std.standard.true;
+  attribute KEEP : string;
+  attribute KEEP of \syncstages_ff_reg[0][0]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][0]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][10]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][10]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][10]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][11]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][11]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][11]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][12]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][12]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][12]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][13]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][13]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][13]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][14]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][14]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][14]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][15]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][15]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][15]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][1]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][1]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][1]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][2]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][2]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][2]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][3]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][3]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][3]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][4]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][4]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][4]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][5]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][5]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][5]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][6]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][6]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][6]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][7]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][7]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][7]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][8]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][8]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][8]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][9]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][9]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][9]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][0]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][0]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][0]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][10]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][10]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][10]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][11]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][11]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][11]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][12]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][12]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][12]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][13]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][13]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][13]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][14]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][14]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][14]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][15]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][15]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][15]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][1]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][1]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][1]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][2]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][2]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][2]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][3]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][3]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][3]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][4]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][4]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][4]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][5]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][5]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][5]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][6]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][6]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][6]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][7]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][7]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][7]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][8]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][8]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][8]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][9]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][9]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][9]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][0]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][0]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][0]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][10]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][10]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][10]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][11]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][11]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][11]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][12]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][12]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][12]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][13]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][13]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][13]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][14]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][14]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][14]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][15]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][15]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][15]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][1]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][1]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][1]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][2]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][2]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][2]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][3]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][3]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][3]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][4]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][4]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][4]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][5]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][5]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][5]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][6]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][6]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][6]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][7]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][7]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][7]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][8]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][8]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][8]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][9]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][9]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][9]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][0]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][0]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][0]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][10]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][10]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][10]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][11]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][11]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][11]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][12]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][12]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][12]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][13]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][13]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][13]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][14]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][14]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][14]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][15]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][15]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][15]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][1]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][1]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][1]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][2]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][2]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][2]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][3]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][3]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][3]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][4]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][4]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][4]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][5]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][5]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][5]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][6]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][6]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][6]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][7]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][7]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][7]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][8]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][8]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][8]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][9]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][9]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][9]\ : label is "ARRAY_SINGLE";
+begin
+  async_path_bit(15 downto 0) <= src_in(15 downto 0);
+  dest_out(15 downto 0) <= \syncstages_ff[3]\(15 downto 0);
+\syncstages_ff_reg[0][0]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(0),
+      Q => \syncstages_ff[0]\(0),
+      R => '0'
+    );
+\syncstages_ff_reg[0][10]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(10),
+      Q => \syncstages_ff[0]\(10),
+      R => '0'
+    );
+\syncstages_ff_reg[0][11]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(11),
+      Q => \syncstages_ff[0]\(11),
+      R => '0'
+    );
+\syncstages_ff_reg[0][12]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(12),
+      Q => \syncstages_ff[0]\(12),
+      R => '0'
+    );
+\syncstages_ff_reg[0][13]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(13),
+      Q => \syncstages_ff[0]\(13),
+      R => '0'
+    );
+\syncstages_ff_reg[0][14]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(14),
+      Q => \syncstages_ff[0]\(14),
+      R => '0'
+    );
+\syncstages_ff_reg[0][15]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(15),
+      Q => \syncstages_ff[0]\(15),
+      R => '0'
+    );
+\syncstages_ff_reg[0][1]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(1),
+      Q => \syncstages_ff[0]\(1),
+      R => '0'
+    );
+\syncstages_ff_reg[0][2]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(2),
+      Q => \syncstages_ff[0]\(2),
+      R => '0'
+    );
+\syncstages_ff_reg[0][3]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(3),
+      Q => \syncstages_ff[0]\(3),
+      R => '0'
+    );
+\syncstages_ff_reg[0][4]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(4),
+      Q => \syncstages_ff[0]\(4),
+      R => '0'
+    );
+\syncstages_ff_reg[0][5]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(5),
+      Q => \syncstages_ff[0]\(5),
+      R => '0'
+    );
+\syncstages_ff_reg[0][6]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(6),
+      Q => \syncstages_ff[0]\(6),
+      R => '0'
+    );
+\syncstages_ff_reg[0][7]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(7),
+      Q => \syncstages_ff[0]\(7),
+      R => '0'
+    );
+\syncstages_ff_reg[0][8]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(8),
+      Q => \syncstages_ff[0]\(8),
+      R => '0'
+    );
+\syncstages_ff_reg[0][9]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(9),
+      Q => \syncstages_ff[0]\(9),
+      R => '0'
+    );
+\syncstages_ff_reg[1][0]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(0),
+      Q => \syncstages_ff[1]\(0),
+      R => '0'
+    );
+\syncstages_ff_reg[1][10]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(10),
+      Q => \syncstages_ff[1]\(10),
+      R => '0'
+    );
+\syncstages_ff_reg[1][11]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(11),
+      Q => \syncstages_ff[1]\(11),
+      R => '0'
+    );
+\syncstages_ff_reg[1][12]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(12),
+      Q => \syncstages_ff[1]\(12),
+      R => '0'
+    );
+\syncstages_ff_reg[1][13]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(13),
+      Q => \syncstages_ff[1]\(13),
+      R => '0'
+    );
+\syncstages_ff_reg[1][14]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(14),
+      Q => \syncstages_ff[1]\(14),
+      R => '0'
+    );
+\syncstages_ff_reg[1][15]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(15),
+      Q => \syncstages_ff[1]\(15),
+      R => '0'
+    );
+\syncstages_ff_reg[1][1]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(1),
+      Q => \syncstages_ff[1]\(1),
+      R => '0'
+    );
+\syncstages_ff_reg[1][2]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(2),
+      Q => \syncstages_ff[1]\(2),
+      R => '0'
+    );
+\syncstages_ff_reg[1][3]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(3),
+      Q => \syncstages_ff[1]\(3),
+      R => '0'
+    );
+\syncstages_ff_reg[1][4]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(4),
+      Q => \syncstages_ff[1]\(4),
+      R => '0'
+    );
+\syncstages_ff_reg[1][5]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(5),
+      Q => \syncstages_ff[1]\(5),
+      R => '0'
+    );
+\syncstages_ff_reg[1][6]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(6),
+      Q => \syncstages_ff[1]\(6),
+      R => '0'
+    );
+\syncstages_ff_reg[1][7]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(7),
+      Q => \syncstages_ff[1]\(7),
+      R => '0'
+    );
+\syncstages_ff_reg[1][8]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(8),
+      Q => \syncstages_ff[1]\(8),
+      R => '0'
+    );
+\syncstages_ff_reg[1][9]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(9),
+      Q => \syncstages_ff[1]\(9),
+      R => '0'
+    );
+\syncstages_ff_reg[2][0]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(0),
+      Q => \syncstages_ff[2]\(0),
+      R => '0'
+    );
+\syncstages_ff_reg[2][10]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(10),
+      Q => \syncstages_ff[2]\(10),
+      R => '0'
+    );
+\syncstages_ff_reg[2][11]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(11),
+      Q => \syncstages_ff[2]\(11),
+      R => '0'
+    );
+\syncstages_ff_reg[2][12]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(12),
+      Q => \syncstages_ff[2]\(12),
+      R => '0'
+    );
+\syncstages_ff_reg[2][13]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(13),
+      Q => \syncstages_ff[2]\(13),
+      R => '0'
+    );
+\syncstages_ff_reg[2][14]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(14),
+      Q => \syncstages_ff[2]\(14),
+      R => '0'
+    );
+\syncstages_ff_reg[2][15]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(15),
+      Q => \syncstages_ff[2]\(15),
+      R => '0'
+    );
+\syncstages_ff_reg[2][1]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(1),
+      Q => \syncstages_ff[2]\(1),
+      R => '0'
+    );
+\syncstages_ff_reg[2][2]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(2),
+      Q => \syncstages_ff[2]\(2),
+      R => '0'
+    );
+\syncstages_ff_reg[2][3]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(3),
+      Q => \syncstages_ff[2]\(3),
+      R => '0'
+    );
+\syncstages_ff_reg[2][4]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(4),
+      Q => \syncstages_ff[2]\(4),
+      R => '0'
+    );
+\syncstages_ff_reg[2][5]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(5),
+      Q => \syncstages_ff[2]\(5),
+      R => '0'
+    );
+\syncstages_ff_reg[2][6]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(6),
+      Q => \syncstages_ff[2]\(6),
+      R => '0'
+    );
+\syncstages_ff_reg[2][7]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(7),
+      Q => \syncstages_ff[2]\(7),
+      R => '0'
+    );
+\syncstages_ff_reg[2][8]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(8),
+      Q => \syncstages_ff[2]\(8),
+      R => '0'
+    );
+\syncstages_ff_reg[2][9]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(9),
+      Q => \syncstages_ff[2]\(9),
+      R => '0'
+    );
+\syncstages_ff_reg[3][0]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(0),
+      Q => \syncstages_ff[3]\(0),
+      R => '0'
+    );
+\syncstages_ff_reg[3][10]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(10),
+      Q => \syncstages_ff[3]\(10),
+      R => '0'
+    );
+\syncstages_ff_reg[3][11]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(11),
+      Q => \syncstages_ff[3]\(11),
+      R => '0'
+    );
+\syncstages_ff_reg[3][12]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(12),
+      Q => \syncstages_ff[3]\(12),
+      R => '0'
+    );
+\syncstages_ff_reg[3][13]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(13),
+      Q => \syncstages_ff[3]\(13),
+      R => '0'
+    );
+\syncstages_ff_reg[3][14]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(14),
+      Q => \syncstages_ff[3]\(14),
+      R => '0'
+    );
+\syncstages_ff_reg[3][15]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(15),
+      Q => \syncstages_ff[3]\(15),
+      R => '0'
+    );
+\syncstages_ff_reg[3][1]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(1),
+      Q => \syncstages_ff[3]\(1),
+      R => '0'
+    );
+\syncstages_ff_reg[3][2]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(2),
+      Q => \syncstages_ff[3]\(2),
+      R => '0'
+    );
+\syncstages_ff_reg[3][3]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(3),
+      Q => \syncstages_ff[3]\(3),
+      R => '0'
+    );
+\syncstages_ff_reg[3][4]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(4),
+      Q => \syncstages_ff[3]\(4),
+      R => '0'
+    );
+\syncstages_ff_reg[3][5]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(5),
+      Q => \syncstages_ff[3]\(5),
+      R => '0'
+    );
+\syncstages_ff_reg[3][6]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(6),
+      Q => \syncstages_ff[3]\(6),
+      R => '0'
+    );
+\syncstages_ff_reg[3][7]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(7),
+      Q => \syncstages_ff[3]\(7),
+      R => '0'
+    );
+\syncstages_ff_reg[3][8]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(8),
+      Q => \syncstages_ff[3]\(8),
+      R => '0'
+    );
+\syncstages_ff_reg[3][9]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(9),
+      Q => \syncstages_ff[3]\(9),
+      R => '0'
+    );
+end STRUCTURE;
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+library UNISIM;
+use UNISIM.VCOMPONENTS.ALL;
+entity \design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\ is
+  port (
+    src_clk : in STD_LOGIC;
+    src_in : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    dest_clk : in STD_LOGIC;
+    dest_out : out STD_LOGIC_VECTOR ( 1 downto 0 )
+  );
+  attribute DEST_SYNC_FF : integer;
+  attribute DEST_SYNC_FF of \design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\ : entity is 4;
+  attribute INIT_SYNC_FF : integer;
+  attribute INIT_SYNC_FF of \design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\ : entity is 0;
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of \design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\ : entity is "xpm_cdc_array_single";
+  attribute SIM_ASSERT_CHK : integer;
+  attribute SIM_ASSERT_CHK of \design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\ : entity is 0;
+  attribute SRC_INPUT_REG : integer;
+  attribute SRC_INPUT_REG of \design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\ : entity is 0;
+  attribute VERSION : integer;
+  attribute VERSION of \design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\ : entity is 0;
+  attribute WIDTH : integer;
+  attribute WIDTH of \design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\ : entity is 2;
+  attribute XPM_MODULE : string;
+  attribute XPM_MODULE of \design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\ : entity is "TRUE";
+  attribute keep_hierarchy : string;
+  attribute keep_hierarchy of \design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\ : entity is "soft";
+  attribute xpm_cdc : string;
+  attribute xpm_cdc of \design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\ : entity is "ARRAY_SINGLE";
+end \design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\;
+
+architecture STRUCTURE of \design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\ is
+  signal async_path_bit : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal \syncstages_ff[0]\ : STD_LOGIC_VECTOR ( 1 downto 0 );
+  attribute RTL_KEEP : string;
+  attribute RTL_KEEP of \syncstages_ff[0]\ : signal is "true";
+  attribute async_reg : string;
+  attribute async_reg of \syncstages_ff[0]\ : signal is "true";
+  attribute xpm_cdc of \syncstages_ff[0]\ : signal is "ARRAY_SINGLE";
+  signal \syncstages_ff[1]\ : STD_LOGIC_VECTOR ( 1 downto 0 );
+  attribute RTL_KEEP of \syncstages_ff[1]\ : signal is "true";
+  attribute async_reg of \syncstages_ff[1]\ : signal is "true";
+  attribute xpm_cdc of \syncstages_ff[1]\ : signal is "ARRAY_SINGLE";
+  signal \syncstages_ff[2]\ : STD_LOGIC_VECTOR ( 1 downto 0 );
+  attribute RTL_KEEP of \syncstages_ff[2]\ : signal is "true";
+  attribute async_reg of \syncstages_ff[2]\ : signal is "true";
+  attribute xpm_cdc of \syncstages_ff[2]\ : signal is "ARRAY_SINGLE";
+  signal \syncstages_ff[3]\ : STD_LOGIC_VECTOR ( 1 downto 0 );
+  attribute RTL_KEEP of \syncstages_ff[3]\ : signal is "true";
+  attribute async_reg of \syncstages_ff[3]\ : signal is "true";
+  attribute xpm_cdc of \syncstages_ff[3]\ : signal is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean : boolean;
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][0]\ : label is std.standard.true;
+  attribute KEEP : string;
+  attribute KEEP of \syncstages_ff_reg[0][0]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][0]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[0][1]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[0][1]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[0][1]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][0]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][0]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][0]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[1][1]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[1][1]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[1][1]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][0]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][0]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][0]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[2][1]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[2][1]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[2][1]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][0]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][0]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][0]\ : label is "ARRAY_SINGLE";
+  attribute ASYNC_REG_boolean of \syncstages_ff_reg[3][1]\ : label is std.standard.true;
+  attribute KEEP of \syncstages_ff_reg[3][1]\ : label is "true";
+  attribute XPM_CDC of \syncstages_ff_reg[3][1]\ : label is "ARRAY_SINGLE";
+begin
+  async_path_bit(1 downto 0) <= src_in(1 downto 0);
+  dest_out(1 downto 0) <= \syncstages_ff[3]\(1 downto 0);
+\syncstages_ff_reg[0][0]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(0),
+      Q => \syncstages_ff[0]\(0),
+      R => '0'
+    );
+\syncstages_ff_reg[0][1]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => async_path_bit(1),
+      Q => \syncstages_ff[0]\(1),
+      R => '0'
+    );
+\syncstages_ff_reg[1][0]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(0),
+      Q => \syncstages_ff[1]\(0),
+      R => '0'
+    );
+\syncstages_ff_reg[1][1]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[0]\(1),
+      Q => \syncstages_ff[1]\(1),
+      R => '0'
+    );
+\syncstages_ff_reg[2][0]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(0),
+      Q => \syncstages_ff[2]\(0),
+      R => '0'
+    );
+\syncstages_ff_reg[2][1]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[1]\(1),
+      Q => \syncstages_ff[2]\(1),
+      R => '0'
+    );
+\syncstages_ff_reg[3][0]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(0),
+      Q => \syncstages_ff[3]\(0),
+      R => '0'
+    );
+\syncstages_ff_reg[3][1]\: unisim.vcomponents.FDRE
+     port map (
+      C => dest_clk,
+      CE => '1',
+      D => \syncstages_ff[2]\(1),
+      Q => \syncstages_ff[3]\(1),
+      R => '0'
+    );
+end STRUCTURE;
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+library UNISIM;
+use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_gpio_0_0_GPIO_Core is
   port (
-    reg3 : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\ : out STD_LOGIC;
     gpio2_io_o : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    reg1 : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\ : out STD_LOGIC;
     gpio_io_o : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\ : out STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\ : out STD_LOGIC;
     GPIO_xferAck_i : out STD_LOGIC;
     gpio_xferAck_Reg : out STD_LOGIC;
     ip2bus_wrack_i : out STD_LOGIC;
     ip2bus_rdack_i : out STD_LOGIC;
-    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\ : in STD_LOGIC;
+    gpio_io_i : in STD_LOGIC_VECTOR ( 15 downto 0 );
     s_axi_aclk : in STD_LOGIC;
+    gpio2_io_i : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\ : in STD_LOGIC;
     bus2ip_reset : in STD_LOGIC;
-    bus2ip_cs : in STD_LOGIC;
+    bus2ip_cs : in STD_LOGIC_VECTOR ( 0 to 0 );
     bus2ip_rnw : in STD_LOGIC;
-    E : in STD_LOGIC_VECTOR ( 0 to 0 );
-    D : in STD_LOGIC_VECTOR ( 15 downto 0 );
     s_axi_wdata : in STD_LOGIC_VECTOR ( 3 downto 0 );
     Q : in STD_LOGIC_VECTOR ( 0 to 0 );
-    \Dual.gpio2_Data_Out_reg[0]_0\ : in STD_LOGIC
+    \Dual.gpio2_Data_Out_reg[0]_0\ : in STD_LOGIC;
+    E : in STD_LOGIC_VECTOR ( 0 to 0 );
+    D : in STD_LOGIC_VECTOR ( 15 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_gpio_0_0_GPIO_Core : entity is "GPIO_Core";
@@ -48,8 +1026,34 @@ architecture STRUCTURE of design_1_axi_gpio_0_0_GPIO_Core is
   signal \^gpio_io_o\ : STD_LOGIC_VECTOR ( 15 downto 0 );
   signal \^gpio_xferack_reg\ : STD_LOGIC;
   signal iGPIO_xferAck : STD_LOGIC;
+  signal \NLW_Dual.INPUT_DOUBLE_REGS4_dest_out_UNCONNECTED\ : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal \NLW_Dual.INPUT_DOUBLE_REGS5_dest_out_UNCONNECTED\ : STD_LOGIC_VECTOR ( 1 downto 0 );
   attribute SOFT_HLUTNM : string;
   attribute SOFT_HLUTNM of \/i_\ : label is "soft_lutpair14";
+  attribute DEST_SYNC_FF : integer;
+  attribute DEST_SYNC_FF of \Dual.INPUT_DOUBLE_REGS4\ : label is 4;
+  attribute INIT_SYNC_FF : integer;
+  attribute INIT_SYNC_FF of \Dual.INPUT_DOUBLE_REGS4\ : label is 0;
+  attribute SIM_ASSERT_CHK : integer;
+  attribute SIM_ASSERT_CHK of \Dual.INPUT_DOUBLE_REGS4\ : label is 0;
+  attribute SRC_INPUT_REG : integer;
+  attribute SRC_INPUT_REG of \Dual.INPUT_DOUBLE_REGS4\ : label is 0;
+  attribute VERSION : integer;
+  attribute VERSION of \Dual.INPUT_DOUBLE_REGS4\ : label is 0;
+  attribute WIDTH : integer;
+  attribute WIDTH of \Dual.INPUT_DOUBLE_REGS4\ : label is 16;
+  attribute XPM_CDC : string;
+  attribute XPM_CDC of \Dual.INPUT_DOUBLE_REGS4\ : label is "ARRAY_SINGLE";
+  attribute XPM_MODULE : string;
+  attribute XPM_MODULE of \Dual.INPUT_DOUBLE_REGS4\ : label is "TRUE";
+  attribute DEST_SYNC_FF of \Dual.INPUT_DOUBLE_REGS5\ : label is 4;
+  attribute INIT_SYNC_FF of \Dual.INPUT_DOUBLE_REGS5\ : label is 0;
+  attribute SIM_ASSERT_CHK of \Dual.INPUT_DOUBLE_REGS5\ : label is 0;
+  attribute SRC_INPUT_REG of \Dual.INPUT_DOUBLE_REGS5\ : label is 0;
+  attribute VERSION of \Dual.INPUT_DOUBLE_REGS5\ : label is 0;
+  attribute WIDTH of \Dual.INPUT_DOUBLE_REGS5\ : label is 2;
+  attribute XPM_CDC of \Dual.INPUT_DOUBLE_REGS5\ : label is "ARRAY_SINGLE";
+  attribute XPM_MODULE of \Dual.INPUT_DOUBLE_REGS5\ : label is "TRUE";
   attribute SOFT_HLUTNM of ip2bus_wrack_i_D1_i_1 : label is "soft_lutpair14";
 begin
   GPIO_xferAck_i <= \^gpio_xferack_i\;
@@ -62,7 +1066,7 @@ begin
     )
         port map (
       I0 => \^gpio_xferack_reg\,
-      I1 => bus2ip_cs,
+      I1 => bus2ip_cs(0),
       I2 => \^gpio_xferack_i\,
       O => iGPIO_xferAck
     );
@@ -71,7 +1075,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(15),
-      Q => reg1(15),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg[26]\: unisim.vcomponents.FDRE
@@ -79,7 +1083,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(5),
-      Q => reg1(5),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg[27]\: unisim.vcomponents.FDRE
@@ -87,7 +1091,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(4),
-      Q => reg1(4),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg[28]\: unisim.vcomponents.FDRE
@@ -95,7 +1099,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(3),
-      Q => reg1(3),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg[29]\: unisim.vcomponents.FDRE
@@ -103,7 +1107,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(2),
-      Q => reg1(2),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg[30]\: unisim.vcomponents.FDRE
@@ -111,7 +1115,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(1),
-      Q => reg1(1),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg[31]\: unisim.vcomponents.FDRE
@@ -119,7 +1123,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(0),
-      Q => reg1(0),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg[17]\: unisim.vcomponents.FDRE
@@ -127,7 +1131,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(14),
-      Q => reg1(14),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg[18]\: unisim.vcomponents.FDRE
@@ -135,7 +1139,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(13),
-      Q => reg1(13),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg[19]\: unisim.vcomponents.FDRE
@@ -143,7 +1147,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(12),
-      Q => reg1(12),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg[20]\: unisim.vcomponents.FDRE
@@ -151,7 +1155,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(11),
-      Q => reg1(11),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg[21]\: unisim.vcomponents.FDRE
@@ -159,7 +1163,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(10),
-      Q => reg1(10),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg[22]\: unisim.vcomponents.FDRE
@@ -167,7 +1171,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(9),
-      Q => reg1(9),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg[23]\: unisim.vcomponents.FDRE
@@ -175,7 +1179,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(8),
-      Q => reg1(8),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg[24]\: unisim.vcomponents.FDRE
@@ -183,7 +1187,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(7),
-      Q => reg1(7),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg[25]\: unisim.vcomponents.FDRE
@@ -191,7 +1195,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio_io_o\(6),
-      Q => reg1(6),
+      Q => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg[30]\: unisim.vcomponents.FDRE
@@ -199,7 +1203,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio2_io_o\(1),
-      Q => reg3(1),
+      Q => \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
     );
 \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg[31]\: unisim.vcomponents.FDRE
@@ -207,8 +1211,22 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \^gpio2_io_o\(0),
-      Q => reg3(0),
+      Q => \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\,
       R => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\
+    );
+\Dual.INPUT_DOUBLE_REGS4\: entity work.design_1_axi_gpio_0_0_xpm_cdc_array_single
+     port map (
+      dest_clk => s_axi_aclk,
+      dest_out(15 downto 0) => \NLW_Dual.INPUT_DOUBLE_REGS4_dest_out_UNCONNECTED\(15 downto 0),
+      src_clk => '0',
+      src_in(15 downto 0) => gpio_io_i(15 downto 0)
+    );
+\Dual.INPUT_DOUBLE_REGS5\: entity work.\design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1\
+     port map (
+      dest_clk => s_axi_aclk,
+      dest_out(1 downto 0) => \NLW_Dual.INPUT_DOUBLE_REGS5_dest_out_UNCONNECTED\(1 downto 0),
+      src_clk => '0',
+      src_in(1 downto 0) => gpio2_io_i(1 downto 0)
     );
 \Dual.gpio2_Data_Out[0]_i_1\: unisim.vcomponents.LUT6
     generic map(
@@ -216,7 +1234,7 @@ begin
     )
         port map (
       I0 => s_axi_wdata(3),
-      I1 => bus2ip_cs,
+      I1 => bus2ip_cs(0),
       I2 => Q(0),
       I3 => s_axi_wdata(1),
       I4 => \Dual.gpio2_Data_Out_reg[0]_0\,
@@ -229,7 +1247,7 @@ begin
     )
         port map (
       I0 => s_axi_wdata(2),
-      I1 => bus2ip_cs,
+      I1 => bus2ip_cs(0),
       I2 => Q(0),
       I3 => s_axi_wdata(0),
       I4 => \Dual.gpio2_Data_Out_reg[0]_0\,
@@ -473,56 +1491,6 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
-entity design_1_axi_gpio_0_0_pselect_f is
-  port (
-    ce_expnd_i_3 : out STD_LOGIC;
-    \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg[0]\ : in STD_LOGIC_VECTOR ( 1 downto 0 )
-  );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axi_gpio_0_0_pselect_f : entity is "pselect_f";
-end design_1_axi_gpio_0_0_pselect_f;
-
-architecture STRUCTURE of design_1_axi_gpio_0_0_pselect_f is
-begin
-CS: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg[0]\(0),
-      I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg[0]\(1),
-      O => ce_expnd_i_3
-    );
-end STRUCTURE;
-library IEEE;
-use IEEE.STD_LOGIC_1164.ALL;
-library UNISIM;
-use UNISIM.VCOMPONENTS.ALL;
-entity \design_1_axi_gpio_0_0_pselect_f__parameterized1\ is
-  port (
-    ce_expnd_i_1 : out STD_LOGIC;
-    \GEN_BKEND_CE_REGISTERS[2].ce_out_i_reg[2]\ : in STD_LOGIC_VECTOR ( 1 downto 0 )
-  );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of \design_1_axi_gpio_0_0_pselect_f__parameterized1\ : entity is "pselect_f";
-end \design_1_axi_gpio_0_0_pselect_f__parameterized1\;
-
-architecture STRUCTURE of \design_1_axi_gpio_0_0_pselect_f__parameterized1\ is
-begin
-CS: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
-    )
-        port map (
-      I0 => \GEN_BKEND_CE_REGISTERS[2].ce_out_i_reg[2]\(1),
-      I1 => \GEN_BKEND_CE_REGISTERS[2].ce_out_i_reg[2]\(0),
-      O => ce_expnd_i_1
-    );
-end STRUCTURE;
-library IEEE;
-use IEEE.STD_LOGIC_1164.ALL;
-library UNISIM;
-use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_gpio_0_0_address_decoder is
   port (
     \MEM_DECODE_GEN[0].cs_out_i_reg[0]_0\ : out STD_LOGIC;
@@ -547,8 +1515,24 @@ entity design_1_axi_gpio_0_0_address_decoder is
     ip2bus_wrack_i_D1 : in STD_LOGIC;
     s_axi_awready : in STD_LOGIC;
     s_axi_wdata : in STD_LOGIC_VECTOR ( 15 downto 0 );
-    reg3 : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    reg1 : in STD_LOGIC_VECTOR ( 15 downto 0 )
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\ : in STD_LOGIC
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_gpio_0_0_address_decoder : entity is "address_decoder";
@@ -921,7 +1905,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(15),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -934,7 +1918,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(14),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -947,7 +1931,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(13),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -960,7 +1944,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(12),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -973,7 +1957,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(11),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -986,7 +1970,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(10),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -999,7 +1983,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(9),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -1012,7 +1996,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(8),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -1025,7 +2009,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(7),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -1038,7 +2022,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(6),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -1051,7 +2035,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(5),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -1064,7 +2048,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(4),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -1077,7 +2061,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(3),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -1090,7 +2074,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"0000000000303080"
     )
         port map (
-      I0 => reg1(2),
+      I0 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\,
       I1 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
@@ -1103,7 +2087,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"08FF0800"
     )
         port map (
-      I0 => reg3(1),
+      I0 => \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\,
       I1 => \ip2bus_data_i_D1[30]_i_2_n_0\,
       I2 => \GEN_BKEND_CE_REGISTERS[3].ce_out_i_reg\,
       I3 => \GEN_BKEND_CE_REGISTERS[2].ce_out_i_reg\,
@@ -1129,7 +2113,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       I1 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
-      I4 => reg1(1),
+      I4 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\,
       O => \ip2bus_data_i_D1[30]_i_3_n_0\
     );
 \ip2bus_data_i_D1[31]_i_1\: unisim.vcomponents.LUT5
@@ -1137,7 +2121,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       INIT => X"08FF0800"
     )
         port map (
-      I0 => reg3(0),
+      I0 => \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\,
       I1 => \ip2bus_data_i_D1[30]_i_2_n_0\,
       I2 => \GEN_BKEND_CE_REGISTERS[3].ce_out_i_reg\,
       I3 => \GEN_BKEND_CE_REGISTERS[2].ce_out_i_reg\,
@@ -1153,7 +2137,7 @@ Bus_RNW_reg_reg: unisim.vcomponents.FDRE
       I1 => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg\,
       I2 => Bus_RNW_reg,
       I3 => \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg\,
-      I4 => reg1(0),
+      I4 => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\,
       O => \ip2bus_data_i_D1[31]_i_2_n_0\
     );
 s_axi_arready_INST_0: unisim.vcomponents.LUT6
@@ -1214,8 +2198,24 @@ entity design_1_axi_gpio_0_0_slave_attachment is
     gpio_xferAck_Reg : in STD_LOGIC;
     \s_axi_rdata_i_reg[31]_0\ : in STD_LOGIC_VECTOR ( 16 downto 0 );
     s_axi_wdata : in STD_LOGIC_VECTOR ( 15 downto 0 );
-    reg3 : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    reg1 : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\ : in STD_LOGIC;
     ip2bus_rdack_i_D1 : in STD_LOGIC;
     ip2bus_wrack_i_D1 : in STD_LOGIC;
     s_axi_araddr : in STD_LOGIC_VECTOR ( 2 downto 0 );
@@ -1250,10 +2250,10 @@ architecture STRUCTURE of design_1_axi_gpio_0_0_slave_attachment is
   signal p_1_in : STD_LOGIC_VECTOR ( 8 downto 2 );
   signal p_5_in : STD_LOGIC;
   signal plusOp : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal s_axi_bresp_i : STD_LOGIC;
+  signal s_axi_bresp_i : STD_LOGIC_VECTOR ( 0 to 0 );
   signal s_axi_bvalid_i_i_1_n_0 : STD_LOGIC;
   signal \^s_axi_bvalid_i_reg_0\ : STD_LOGIC;
-  signal s_axi_rresp_i : STD_LOGIC;
+  signal s_axi_rresp_i : STD_LOGIC_VECTOR ( 0 to 0 );
   signal s_axi_rvalid_i_i_1_n_0 : STD_LOGIC;
   signal \^s_axi_rvalid_i_reg_0\ : STD_LOGIC;
   signal start2 : STD_LOGIC;
@@ -1306,7 +2306,7 @@ begin
       I0 => s_axi_arvalid,
       I1 => \FSM_onehot_state_reg_n_0_[0]\,
       I2 => \^ip2bus_rdack_i_d1_reg\,
-      I3 => s_axi_rresp_i,
+      I3 => s_axi_rresp_i(0),
       O => \FSM_onehot_state[1]_i_1_n_0\
     );
 \FSM_onehot_state[2]_i_1\: unisim.vcomponents.LUT6
@@ -1319,7 +2319,7 @@ begin
       I2 => s_axi_arvalid,
       I3 => \FSM_onehot_state_reg_n_0_[0]\,
       I4 => \^ip2bus_wrack_i_d1_reg\,
-      I5 => s_axi_bresp_i,
+      I5 => s_axi_bresp_i(0),
       O => \FSM_onehot_state[2]_i_1_n_0\
     );
 \FSM_onehot_state[3]_i_1\: unisim.vcomponents.LUT6
@@ -1328,8 +2328,8 @@ begin
     )
         port map (
       I0 => \^ip2bus_wrack_i_d1_reg\,
-      I1 => s_axi_bresp_i,
-      I2 => s_axi_rresp_i,
+      I1 => s_axi_bresp_i(0),
+      I2 => s_axi_rresp_i(0),
       I3 => \^ip2bus_rdack_i_d1_reg\,
       I4 => \FSM_onehot_state_reg_n_0_[3]\,
       I5 => \state1__2\,
@@ -1365,7 +2365,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \FSM_onehot_state[1]_i_1_n_0\,
-      Q => s_axi_rresp_i,
+      Q => s_axi_rresp_i(0),
       R => \^sr\(0)
     );
 \FSM_onehot_state_reg[2]\: unisim.vcomponents.FDRE
@@ -1376,7 +2376,7 @@ begin
       C => s_axi_aclk,
       CE => '1',
       D => \FSM_onehot_state[2]_i_1_n_0\,
-      Q => s_axi_bresp_i,
+      Q => s_axi_bresp_i(0),
       R => \^sr\(0)
     );
 \FSM_onehot_state_reg[3]\: unisim.vcomponents.FDRE
@@ -1472,7 +2472,25 @@ begin
 I_DECODER: entity work.design_1_axi_gpio_0_0_address_decoder
      port map (
       D(15 downto 0) => D(15 downto 0),
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\,
       \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]\ => \^bus2ip_rnw_i_reg_0\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\,
+      \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\ => \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\,
+      \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\ => \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\,
       \Dual.gpio_Data_Out_reg[0]\(2) => bus2ip_addr(0),
       \Dual.gpio_Data_Out_reg[0]\(1) => \^q\(0),
       \Dual.gpio_Data_Out_reg[0]\(0) => bus2ip_addr(6),
@@ -1488,8 +2506,6 @@ I_DECODER: entity work.design_1_axi_gpio_0_0_address_decoder
       ip2bus_rdack_i_D1_reg => \^ip2bus_rdack_i_d1_reg\,
       ip2bus_wrack_i_D1 => ip2bus_wrack_i_D1,
       ip2bus_wrack_i_D1_reg => \^ip2bus_wrack_i_d1_reg\,
-      reg1(15 downto 0) => reg1(15 downto 0),
-      reg3(1 downto 0) => reg3(1 downto 0),
       rst_reg => rst_reg_0,
       s_axi_aclk => s_axi_aclk,
       s_axi_aresetn => s_axi_aresetn,
@@ -1671,7 +2687,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(0),
       Q => s_axi_rdata(0),
       R => \^sr\(0)
@@ -1682,7 +2698,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(10),
       Q => s_axi_rdata(10),
       R => \^sr\(0)
@@ -1693,7 +2709,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(11),
       Q => s_axi_rdata(11),
       R => \^sr\(0)
@@ -1704,7 +2720,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(12),
       Q => s_axi_rdata(12),
       R => \^sr\(0)
@@ -1715,7 +2731,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(13),
       Q => s_axi_rdata(13),
       R => \^sr\(0)
@@ -1726,7 +2742,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(14),
       Q => s_axi_rdata(14),
       R => \^sr\(0)
@@ -1737,7 +2753,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(15),
       Q => s_axi_rdata(15),
       R => \^sr\(0)
@@ -1748,7 +2764,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(1),
       Q => s_axi_rdata(1),
       R => \^sr\(0)
@@ -1759,7 +2775,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(2),
       Q => s_axi_rdata(2),
       R => \^sr\(0)
@@ -1770,7 +2786,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(16),
       Q => s_axi_rdata(16),
       R => \^sr\(0)
@@ -1781,7 +2797,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(3),
       Q => s_axi_rdata(3),
       R => \^sr\(0)
@@ -1792,7 +2808,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(4),
       Q => s_axi_rdata(4),
       R => \^sr\(0)
@@ -1803,7 +2819,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(5),
       Q => s_axi_rdata(5),
       R => \^sr\(0)
@@ -1814,7 +2830,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(6),
       Q => s_axi_rdata(6),
       R => \^sr\(0)
@@ -1825,7 +2841,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(7),
       Q => s_axi_rdata(7),
       R => \^sr\(0)
@@ -1836,7 +2852,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(8),
       Q => s_axi_rdata(8),
       R => \^sr\(0)
@@ -1847,7 +2863,7 @@ s_axi_bvalid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => s_axi_rresp_i,
+      CE => s_axi_rresp_i(0),
       D => \s_axi_rdata_i_reg[31]_0\(9),
       Q => s_axi_rdata(9),
       R => \^sr\(0)
@@ -1963,7 +2979,7 @@ entity design_1_axi_gpio_0_0_axi_lite_ipif is
     bus2ip_rnw : out STD_LOGIC;
     s_axi_rvalid_i_reg : out STD_LOGIC;
     s_axi_bvalid_i_reg : out STD_LOGIC;
-    bus2ip_cs : out STD_LOGIC;
+    bus2ip_cs : out STD_LOGIC_VECTOR ( 0 to 0 );
     rst_reg : out STD_LOGIC;
     E : out STD_LOGIC_VECTOR ( 0 to 0 );
     ip2bus_rdack_i_D1_reg : out STD_LOGIC;
@@ -1983,8 +2999,24 @@ entity design_1_axi_gpio_0_0_axi_lite_ipif is
     gpio_xferAck_Reg : in STD_LOGIC;
     \s_axi_rdata_i_reg[31]\ : in STD_LOGIC_VECTOR ( 16 downto 0 );
     s_axi_wdata : in STD_LOGIC_VECTOR ( 15 downto 0 );
-    reg3 : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    reg1 : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\ : in STD_LOGIC;
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\ : in STD_LOGIC;
     ip2bus_rdack_i_D1 : in STD_LOGIC;
     ip2bus_wrack_i_D1 : in STD_LOGIC;
     s_axi_araddr : in STD_LOGIC_VECTOR ( 2 downto 0 );
@@ -1999,10 +3031,28 @@ begin
 I_SLAVE_ATTACHMENT: entity work.design_1_axi_gpio_0_0_slave_attachment
      port map (
       D(15 downto 0) => D(15 downto 0),
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\,
+      \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\ => \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\,
+      \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\ => \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\,
       E(0) => E(0),
       \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1]\(16 downto 0) => \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1]\(16 downto 0),
       GPIO_xferAck_i => GPIO_xferAck_i,
-      \MEM_DECODE_GEN[0].cs_out_i_reg[0]\ => bus2ip_cs,
+      \MEM_DECODE_GEN[0].cs_out_i_reg[0]\ => bus2ip_cs(0),
       Q(0) => Q(0),
       SR(0) => bus2ip_reset,
       bus2ip_rnw_i_reg_0 => bus2ip_rnw,
@@ -2012,8 +3062,6 @@ I_SLAVE_ATTACHMENT: entity work.design_1_axi_gpio_0_0_slave_attachment
       ip2bus_rdack_i_D1_reg => ip2bus_rdack_i_D1_reg,
       ip2bus_wrack_i_D1 => ip2bus_wrack_i_D1,
       ip2bus_wrack_i_D1_reg => ip2bus_wrack_i_D1_reg,
-      reg1(15 downto 0) => reg1(15 downto 0),
-      reg3(1 downto 0) => reg3(1 downto 0),
       rst_reg_0 => rst_reg,
       s_axi_aclk => s_axi_aclk,
       s_axi_araddr(2 downto 0) => s_axi_araddr(2 downto 0),
@@ -2105,12 +3153,43 @@ end design_1_axi_gpio_0_0_axi_gpio;
 architecture STRUCTURE of design_1_axi_gpio_0_0_axi_gpio is
   signal \<const0>\ : STD_LOGIC;
   signal AXI_LITE_IPIF_I_n_10 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_30 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_31 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_32 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_33 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_34 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_35 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_36 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_37 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_38 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_39 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_40 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_41 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_42 : STD_LOGIC;
+  signal AXI_LITE_IPIF_I_n_43 : STD_LOGIC;
   signal AXI_LITE_IPIF_I_n_6 : STD_LOGIC;
   signal AXI_LITE_IPIF_I_n_7 : STD_LOGIC;
-  signal DBus_Reg : STD_LOGIC_VECTOR ( 0 to 15 );
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\ : STD_LOGIC;
+  signal \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\ : STD_LOGIC;
   signal GPIO_xferAck_i : STD_LOGIC;
   signal bus2ip_addr : STD_LOGIC_VECTOR ( 5 to 5 );
-  signal bus2ip_cs : STD_LOGIC;
+  signal bus2ip_cs : STD_LOGIC_VECTOR ( 0 to 0 );
   signal bus2ip_reset : STD_LOGIC;
   signal bus2ip_rnw : STD_LOGIC;
   signal gpio_xferAck_Reg : STD_LOGIC;
@@ -2120,8 +3199,7 @@ architecture STRUCTURE of design_1_axi_gpio_0_0_axi_gpio is
   signal ip2bus_rdack_i_D1 : STD_LOGIC;
   signal ip2bus_wrack_i : STD_LOGIC;
   signal ip2bus_wrack_i_D1 : STD_LOGIC;
-  signal reg1 : STD_LOGIC_VECTOR ( 16 to 31 );
-  signal reg3 : STD_LOGIC_VECTOR ( 30 to 31 );
+  signal p_2_out : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal \^s_axi_awready\ : STD_LOGIC;
   signal \^s_axi_rdata\ : STD_LOGIC_VECTOR ( 30 downto 0 );
   attribute sigis : string;
@@ -2173,22 +3251,39 @@ begin
   s_axi_wready <= \^s_axi_awready\;
 AXI_LITE_IPIF_I: entity work.design_1_axi_gpio_0_0_axi_lite_ipif
      port map (
-      D(15) => DBus_Reg(0),
-      D(14) => DBus_Reg(1),
-      D(13) => DBus_Reg(2),
-      D(12) => DBus_Reg(3),
-      D(11) => DBus_Reg(4),
-      D(10) => DBus_Reg(5),
-      D(9) => DBus_Reg(6),
-      D(8) => DBus_Reg(7),
-      D(7) => DBus_Reg(8),
-      D(6) => DBus_Reg(9),
-      D(5) => DBus_Reg(10),
-      D(4) => DBus_Reg(11),
-      D(3) => DBus_Reg(12),
-      D(2) => DBus_Reg(13),
-      D(1) => DBus_Reg(14),
-      D(0) => DBus_Reg(15),
+      D(15 downto 14) => p_2_out(1 downto 0),
+      D(13) => AXI_LITE_IPIF_I_n_30,
+      D(12) => AXI_LITE_IPIF_I_n_31,
+      D(11) => AXI_LITE_IPIF_I_n_32,
+      D(10) => AXI_LITE_IPIF_I_n_33,
+      D(9) => AXI_LITE_IPIF_I_n_34,
+      D(8) => AXI_LITE_IPIF_I_n_35,
+      D(7) => AXI_LITE_IPIF_I_n_36,
+      D(6) => AXI_LITE_IPIF_I_n_37,
+      D(5) => AXI_LITE_IPIF_I_n_38,
+      D(4) => AXI_LITE_IPIF_I_n_39,
+      D(3) => AXI_LITE_IPIF_I_n_40,
+      D(2) => AXI_LITE_IPIF_I_n_41,
+      D(1) => AXI_LITE_IPIF_I_n_42,
+      D(0) => AXI_LITE_IPIF_I_n_43,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\,
+      \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\ => \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\,
+      \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\ => \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\,
       E(0) => AXI_LITE_IPIF_I_n_7,
       \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1]\(16) => ip2bus_data(0),
       \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1]\(15) => ip2bus_data(16),
@@ -2209,7 +3304,7 @@ AXI_LITE_IPIF_I: entity work.design_1_axi_gpio_0_0_axi_lite_ipif
       \GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1]\(0) => ip2bus_data(31),
       GPIO_xferAck_i => GPIO_xferAck_i,
       Q(0) => bus2ip_addr(5),
-      bus2ip_cs => bus2ip_cs,
+      bus2ip_cs(0) => bus2ip_cs(0),
       bus2ip_reset => bus2ip_reset,
       bus2ip_rnw => bus2ip_rnw,
       bus2ip_rnw_i_reg => AXI_LITE_IPIF_I_n_10,
@@ -2218,24 +3313,6 @@ AXI_LITE_IPIF_I: entity work.design_1_axi_gpio_0_0_axi_lite_ipif
       ip2bus_rdack_i_D1_reg => s_axi_arready,
       ip2bus_wrack_i_D1 => ip2bus_wrack_i_D1,
       ip2bus_wrack_i_D1_reg => \^s_axi_awready\,
-      reg1(15) => reg1(16),
-      reg1(14) => reg1(17),
-      reg1(13) => reg1(18),
-      reg1(12) => reg1(19),
-      reg1(11) => reg1(20),
-      reg1(10) => reg1(21),
-      reg1(9) => reg1(22),
-      reg1(8) => reg1(23),
-      reg1(7) => reg1(24),
-      reg1(6) => reg1(25),
-      reg1(5) => reg1(26),
-      reg1(4) => reg1(27),
-      reg1(3) => reg1(28),
-      reg1(2) => reg1(29),
-      reg1(1) => reg1(30),
-      reg1(0) => reg1(31),
-      reg3(1) => reg3(30),
-      reg3(0) => reg3(31),
       rst_reg => AXI_LITE_IPIF_I_n_6,
       s_axi_aclk => s_axi_aclk,
       s_axi_araddr(2) => s_axi_araddr(8),
@@ -2277,53 +3354,54 @@ GND: unisim.vcomponents.GND
     );
 gpio_core_1: entity work.design_1_axi_gpio_0_0_GPIO_Core
      port map (
-      D(15) => DBus_Reg(0),
-      D(14) => DBus_Reg(1),
-      D(13) => DBus_Reg(2),
-      D(12) => DBus_Reg(3),
-      D(11) => DBus_Reg(4),
-      D(10) => DBus_Reg(5),
-      D(9) => DBus_Reg(6),
-      D(8) => DBus_Reg(7),
-      D(7) => DBus_Reg(8),
-      D(6) => DBus_Reg(9),
-      D(5) => DBus_Reg(10),
-      D(4) => DBus_Reg(11),
-      D(3) => DBus_Reg(12),
-      D(2) => DBus_Reg(13),
-      D(1) => DBus_Reg(14),
-      D(0) => DBus_Reg(15),
+      D(15 downto 14) => p_2_out(1 downto 0),
+      D(13) => AXI_LITE_IPIF_I_n_30,
+      D(12) => AXI_LITE_IPIF_I_n_31,
+      D(11) => AXI_LITE_IPIF_I_n_32,
+      D(10) => AXI_LITE_IPIF_I_n_33,
+      D(9) => AXI_LITE_IPIF_I_n_34,
+      D(8) => AXI_LITE_IPIF_I_n_35,
+      D(7) => AXI_LITE_IPIF_I_n_36,
+      D(6) => AXI_LITE_IPIF_I_n_37,
+      D(5) => AXI_LITE_IPIF_I_n_38,
+      D(4) => AXI_LITE_IPIF_I_n_39,
+      D(3) => AXI_LITE_IPIF_I_n_40,
+      D(2) => AXI_LITE_IPIF_I_n_41,
+      D(1) => AXI_LITE_IPIF_I_n_42,
+      D(0) => AXI_LITE_IPIF_I_n_43,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg\,
       \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0\ => AXI_LITE_IPIF_I_n_10,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg\,
+      \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\ => \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg\,
+      \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\ => \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg\,
+      \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\ => \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg\,
       \Dual.gpio2_Data_Out_reg[0]_0\ => AXI_LITE_IPIF_I_n_6,
       E(0) => AXI_LITE_IPIF_I_n_7,
       GPIO_xferAck_i => GPIO_xferAck_i,
       Q(0) => bus2ip_addr(5),
-      bus2ip_cs => bus2ip_cs,
+      bus2ip_cs(0) => bus2ip_cs(0),
       bus2ip_reset => bus2ip_reset,
       bus2ip_rnw => bus2ip_rnw,
+      gpio2_io_i(1 downto 0) => gpio2_io_i(1 downto 0),
       gpio2_io_o(1 downto 0) => gpio2_io_o(1 downto 0),
+      gpio_io_i(15 downto 0) => gpio_io_i(15 downto 0),
       gpio_io_o(15 downto 0) => gpio_io_o(15 downto 0),
       gpio_xferAck_Reg => gpio_xferAck_Reg,
       ip2bus_rdack_i => ip2bus_rdack_i,
       ip2bus_wrack_i => ip2bus_wrack_i,
-      reg1(15) => reg1(16),
-      reg1(14) => reg1(17),
-      reg1(13) => reg1(18),
-      reg1(12) => reg1(19),
-      reg1(11) => reg1(20),
-      reg1(10) => reg1(21),
-      reg1(9) => reg1(22),
-      reg1(8) => reg1(23),
-      reg1(7) => reg1(24),
-      reg1(6) => reg1(25),
-      reg1(5) => reg1(26),
-      reg1(4) => reg1(27),
-      reg1(3) => reg1(28),
-      reg1(2) => reg1(29),
-      reg1(1) => reg1(30),
-      reg1(0) => reg1(31),
-      reg3(1) => reg3(30),
-      reg3(0) => reg3(31),
       s_axi_aclk => s_axi_aclk,
       s_axi_wdata(3 downto 2) => s_axi_wdata(15 downto 14),
       s_axi_wdata(1 downto 0) => s_axi_wdata(1 downto 0)
@@ -2516,7 +3594,7 @@ entity design_1_axi_gpio_0_0 is
   attribute downgradeipidentifiedwarnings : string;
   attribute downgradeipidentifiedwarnings of design_1_axi_gpio_0_0 : entity is "yes";
   attribute x_core_info : string;
-  attribute x_core_info of design_1_axi_gpio_0_0 : entity is "axi_gpio,Vivado 2023.2";
+  attribute x_core_info of design_1_axi_gpio_0_0 : entity is "axi_gpio,Vivado 2025.2";
 end design_1_axi_gpio_0_0;
 
 architecture STRUCTURE of design_1_axi_gpio_0_0 is
@@ -2561,9 +3639,12 @@ architecture STRUCTURE of design_1_axi_gpio_0_0 is
   attribute ip_group of U0 : label is "LOGICORE";
   attribute x_interface_info : string;
   attribute x_interface_info of s_axi_aclk : signal is "xilinx.com:signal:clock:1.0 S_AXI_ACLK CLK";
+  attribute x_interface_mode : string;
+  attribute x_interface_mode of s_axi_aclk : signal is "slave S_AXI_ACLK";
   attribute x_interface_parameter : string;
   attribute x_interface_parameter of s_axi_aclk : signal is "XIL_INTERFACENAME S_AXI_ACLK, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET s_axi_aresetn, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_ps7_0_0_FCLK_CLK0, INSERT_VIP 0";
   attribute x_interface_info of s_axi_aresetn : signal is "xilinx.com:signal:reset:1.0 S_AXI_ARESETN RST";
+  attribute x_interface_mode of s_axi_aresetn : signal is "slave S_AXI_ARESETN";
   attribute x_interface_parameter of s_axi_aresetn : signal is "XIL_INTERFACENAME S_AXI_ARESETN, POLARITY ACTIVE_LOW, INSERT_VIP 0";
   attribute x_interface_info of s_axi_arready : signal is "xilinx.com:interface:aximm:1.0 S_AXI ARREADY";
   attribute x_interface_info of s_axi_arvalid : signal is "xilinx.com:interface:aximm:1.0 S_AXI ARVALID";
@@ -2576,12 +3657,15 @@ architecture STRUCTURE of design_1_axi_gpio_0_0 is
   attribute x_interface_info of s_axi_wready : signal is "xilinx.com:interface:aximm:1.0 S_AXI WREADY";
   attribute x_interface_info of s_axi_wvalid : signal is "xilinx.com:interface:aximm:1.0 S_AXI WVALID";
   attribute x_interface_info of gpio2_io_o : signal is "xilinx.com:interface:gpio:1.0 GPIO2 TRI_O";
+  attribute x_interface_mode of gpio2_io_o : signal is "master GPIO2";
   attribute x_interface_parameter of gpio2_io_o : signal is "XIL_INTERFACENAME GPIO2, BOARD.ASSOCIATED_PARAM GPIO2_BOARD_INTERFACE";
   attribute x_interface_info of gpio_io_o : signal is "xilinx.com:interface:gpio:1.0 GPIO TRI_O";
+  attribute x_interface_mode of gpio_io_o : signal is "master GPIO";
   attribute x_interface_parameter of gpio_io_o : signal is "XIL_INTERFACENAME GPIO, BOARD.ASSOCIATED_PARAM GPIO_BOARD_INTERFACE";
   attribute x_interface_info of s_axi_araddr : signal is "xilinx.com:interface:aximm:1.0 S_AXI ARADDR";
   attribute x_interface_info of s_axi_awaddr : signal is "xilinx.com:interface:aximm:1.0 S_AXI AWADDR";
-  attribute x_interface_parameter of s_axi_awaddr : signal is "XIL_INTERFACENAME S_AXI, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 100000000, ID_WIDTH 0, ADDR_WIDTH 9, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 0, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN design_1_ps7_0_0_FCLK_CLK0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
+  attribute x_interface_mode of s_axi_awaddr : signal is "slave S_AXI";
+  attribute x_interface_parameter of s_axi_awaddr : signal is "XIL_INTERFACENAME S_AXI, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 100000000, ID_WIDTH 0, ADDR_WIDTH 9, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 0, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 8, NUM_WRITE_OUTSTANDING 8, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN design_1_ps7_0_0_FCLK_CLK0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
   attribute x_interface_info of s_axi_bresp : signal is "xilinx.com:interface:aximm:1.0 S_AXI BRESP";
   attribute x_interface_info of s_axi_rdata : signal is "xilinx.com:interface:aximm:1.0 S_AXI RDATA";
   attribute x_interface_info of s_axi_rresp : signal is "xilinx.com:interface:aximm:1.0 S_AXI RRESP";

@@ -48,7 +48,7 @@
 
 
 // IP VLNV: xilinx.com:ip:xlslice:1.0
-// IP Revision: 3
+// IP Revision: 5
 
 `timescale 1ns/1ps
 
@@ -61,7 +61,7 @@ module design_1_slice_valid_0 (
 input wire [1 : 0] Din;
 output wire [0 : 0] Dout;
 
-  xlslice_v1_0_3_xlslice #(
+  xlslice_v1_0_5_xlslice #(
     .DIN_WIDTH(2),
     .DIN_FROM(0),
     .DIN_TO(0)

@@ -129,6 +129,12 @@
                 "for": "node"
             },
             {
+                "abrv": "PT",
+                "name": "peripheral_type",
+                "type": "string",
+                "for": "node"
+            },
+            {
                 "abrv": "EH",
                 "name": "edge_hid",
                 "type": "int",
@@ -191,7 +197,7 @@
             "V3": {
                 "VT": "AC",
                 "BA": "0x00000000",
-                "HA": "0x1FFFFFFF",
+                "HA": "0x3FFFFFFF",
                 "BP": "C_BASEADDR",
                 "HP": "C_HIGHADDR",
                 "MA": "Data_MM2S",
@@ -209,7 +215,7 @@
             "V4": {
                 "VT": "AC",
                 "BA": "0x00000000",
-                "HA": "0x1FFFFFFF",
+                "HA": "0x3FFFFFFF",
                 "BP": "C_BASEADDR",
                 "HP": "C_HIGHADDR",
                 "MA": "Data_S2MM",

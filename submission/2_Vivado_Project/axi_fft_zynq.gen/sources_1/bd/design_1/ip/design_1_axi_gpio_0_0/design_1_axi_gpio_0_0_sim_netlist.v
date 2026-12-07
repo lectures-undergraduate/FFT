@@ -1,11 +1,11 @@
 // Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
-// Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+// Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
-// Tool Version: Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
-// Date        : Mon Nov  9 11:42:16 2026
-// Host        : DESKTOP-D1BDUE3 running 64-bit major release  (build 9200)
-// Command     : write_verilog -force -mode funcsim {c:/Users/Sera/.gemini/antigravity/worktrees/any
-//               workspace/axi_fft_r2sdfs_implementation/vivado_project/axi_fft_zynq.gen/sources_1/bd/design_1/ip/design_1_axi_gpio_0_0/design_1_axi_gpio_0_0_sim_netlist.v}
+// Tool Version: Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+// Date        : Mon Dec  7 20:11:38 2026
+// Host        : hp_26nov running 64-bit major release  (build 9200)
+// Command     : write_verilog -force -mode funcsim
+//               w:/sub_build/2_Vivado_Project/axi_fft_zynq.gen/sources_1/bd/design_1/ip/design_1_axi_gpio_0_0/design_1_axi_gpio_0_0_sim_netlist.v
 // Design      : design_1_axi_gpio_0_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -13,7 +13,7 @@
 // --------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CHECK_LICENSE_TYPE = "design_1_axi_gpio_0_0,axi_gpio,{}" *) (* downgradeipidentifiedwarnings = "yes" *) (* x_core_info = "axi_gpio,Vivado 2023.2" *) 
+(* CHECK_LICENSE_TYPE = "design_1_axi_gpio_0_0,axi_gpio,{}" *) (* downgradeipidentifiedwarnings = "yes" *) (* x_core_info = "axi_gpio,Vivado 2025.2" *) 
 (* NotValidForBitStream *)
 module design_1_axi_gpio_0_0
    (s_axi_aclk,
@@ -37,9 +37,9 @@ module design_1_axi_gpio_0_0
     s_axi_rready,
     gpio_io_o,
     gpio2_io_o);
-  (* x_interface_info = "xilinx.com:signal:clock:1.0 S_AXI_ACLK CLK" *) (* x_interface_parameter = "XIL_INTERFACENAME S_AXI_ACLK, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET s_axi_aresetn, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_ps7_0_0_FCLK_CLK0, INSERT_VIP 0" *) input s_axi_aclk;
-  (* x_interface_info = "xilinx.com:signal:reset:1.0 S_AXI_ARESETN RST" *) (* x_interface_parameter = "XIL_INTERFACENAME S_AXI_ARESETN, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input s_axi_aresetn;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI AWADDR" *) (* x_interface_parameter = "XIL_INTERFACENAME S_AXI, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 100000000, ID_WIDTH 0, ADDR_WIDTH 9, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 0, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN design_1_ps7_0_0_FCLK_CLK0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *) input [8:0]s_axi_awaddr;
+  (* x_interface_info = "xilinx.com:signal:clock:1.0 S_AXI_ACLK CLK" *) (* x_interface_mode = "slave S_AXI_ACLK" *) (* x_interface_parameter = "XIL_INTERFACENAME S_AXI_ACLK, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET s_axi_aresetn, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_ps7_0_0_FCLK_CLK0, INSERT_VIP 0" *) input s_axi_aclk;
+  (* x_interface_info = "xilinx.com:signal:reset:1.0 S_AXI_ARESETN RST" *) (* x_interface_mode = "slave S_AXI_ARESETN" *) (* x_interface_parameter = "XIL_INTERFACENAME S_AXI_ARESETN, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input s_axi_aresetn;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI AWADDR" *) (* x_interface_mode = "slave S_AXI" *) (* x_interface_parameter = "XIL_INTERFACENAME S_AXI, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 100000000, ID_WIDTH 0, ADDR_WIDTH 9, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 0, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 8, NUM_WRITE_OUTSTANDING 8, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN design_1_ps7_0_0_FCLK_CLK0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *) input [8:0]s_axi_awaddr;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI AWVALID" *) input s_axi_awvalid;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI AWREADY" *) output s_axi_awready;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI WDATA" *) input [31:0]s_axi_wdata;
@@ -56,8 +56,8 @@ module design_1_axi_gpio_0_0
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI RRESP" *) output [1:0]s_axi_rresp;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI RVALID" *) output s_axi_rvalid;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI RREADY" *) input s_axi_rready;
-  (* x_interface_info = "xilinx.com:interface:gpio:1.0 GPIO TRI_O" *) (* x_interface_parameter = "XIL_INTERFACENAME GPIO, BOARD.ASSOCIATED_PARAM GPIO_BOARD_INTERFACE" *) output [15:0]gpio_io_o;
-  (* x_interface_info = "xilinx.com:interface:gpio:1.0 GPIO2 TRI_O" *) (* x_interface_parameter = "XIL_INTERFACENAME GPIO2, BOARD.ASSOCIATED_PARAM GPIO2_BOARD_INTERFACE" *) output [1:0]gpio2_io_o;
+  (* x_interface_info = "xilinx.com:interface:gpio:1.0 GPIO TRI_O" *) (* x_interface_mode = "master GPIO" *) (* x_interface_parameter = "XIL_INTERFACENAME GPIO, BOARD.ASSOCIATED_PARAM GPIO_BOARD_INTERFACE" *) output [15:0]gpio_io_o;
+  (* x_interface_info = "xilinx.com:interface:gpio:1.0 GPIO2 TRI_O" *) (* x_interface_mode = "master GPIO2" *) (* x_interface_parameter = "XIL_INTERFACENAME GPIO2, BOARD.ASSOCIATED_PARAM GPIO2_BOARD_INTERFACE" *) output [1:0]gpio2_io_o;
 
   wire \<const0> ;
   wire [1:0]gpio2_io_o;
@@ -138,64 +138,120 @@ endmodule
 
 (* ORIG_REF_NAME = "GPIO_Core" *) 
 module design_1_axi_gpio_0_0_GPIO_Core
-   (reg3,
+   (\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ,
     gpio2_io_o,
-    reg1,
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ,
     gpio_io_o,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ,
     GPIO_xferAck_i,
     gpio_xferAck_Reg,
     ip2bus_wrack_i,
     ip2bus_rdack_i,
-    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ,
+    gpio_io_i,
     s_axi_aclk,
+    gpio2_io_i,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ,
     bus2ip_reset,
     bus2ip_cs,
     bus2ip_rnw,
-    E,
-    D,
     s_axi_wdata,
     Q,
-    \Dual.gpio2_Data_Out_reg[0]_0 );
-  output [1:0]reg3;
+    \Dual.gpio2_Data_Out_reg[0]_0 ,
+    E,
+    D);
+  output \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ;
   output [1:0]gpio2_io_o;
-  output [15:0]reg1;
+  output \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ;
   output [15:0]gpio_io_o;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ;
+  output \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ;
   output GPIO_xferAck_i;
   output gpio_xferAck_Reg;
   output ip2bus_wrack_i;
   output ip2bus_rdack_i;
-  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ;
+  input [15:0]gpio_io_i;
   input s_axi_aclk;
+  input [1:0]gpio2_io_i;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ;
   input bus2ip_reset;
-  input bus2ip_cs;
+  input [0:0]bus2ip_cs;
   input bus2ip_rnw;
-  input [0:0]E;
-  input [15:0]D;
   input [3:0]s_axi_wdata;
   input [0:0]Q;
   input \Dual.gpio2_Data_Out_reg[0]_0 ;
+  input [0:0]E;
+  input [15:0]D;
 
   wire [15:0]D;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ;
   wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ;
+  wire \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ;
+  wire \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ;
   wire \Dual.gpio2_Data_Out[0]_i_1_n_0 ;
   wire \Dual.gpio2_Data_Out[1]_i_1_n_0 ;
   wire \Dual.gpio2_Data_Out_reg[0]_0 ;
   wire [0:0]E;
   wire GPIO_xferAck_i;
   wire [0:0]Q;
-  wire bus2ip_cs;
+  wire [0:0]bus2ip_cs;
   wire bus2ip_reset;
   wire bus2ip_rnw;
+  wire [1:0]gpio2_io_i;
   wire [1:0]gpio2_io_o;
+  wire [15:0]gpio_io_i;
   wire [15:0]gpio_io_o;
   wire gpio_xferAck_Reg;
   wire iGPIO_xferAck;
   wire ip2bus_rdack_i;
   wire ip2bus_wrack_i;
-  wire [15:0]reg1;
-  wire [1:0]reg3;
   wire s_axi_aclk;
   wire [3:0]s_axi_wdata;
+  wire [15:0]\NLW_Dual.INPUT_DOUBLE_REGS4_dest_out_UNCONNECTED ;
+  wire [1:0]\NLW_Dual.INPUT_DOUBLE_REGS5_dest_out_UNCONNECTED ;
 
   (* SOFT_HLUTNM = "soft_lutpair14" *) 
   LUT3 #(
@@ -209,110 +265,136 @@ module design_1_axi_gpio_0_0_GPIO_Core
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[15]),
-        .Q(reg1[15]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg[26] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[5]),
-        .Q(reg1[5]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg[27] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[4]),
-        .Q(reg1[4]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg[28] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[3]),
-        .Q(reg1[3]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg[29] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[2]),
-        .Q(reg1[2]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg[30] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[1]),
-        .Q(reg1[1]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg[31] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[0]),
-        .Q(reg1[0]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg[17] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[14]),
-        .Q(reg1[14]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg[18] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[13]),
-        .Q(reg1[13]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg[19] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[12]),
-        .Q(reg1[12]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg[20] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[11]),
-        .Q(reg1[11]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg[21] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[10]),
-        .Q(reg1[10]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg[22] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[9]),
-        .Q(reg1[9]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg[23] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[8]),
-        .Q(reg1[8]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg[24] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[7]),
-        .Q(reg1[7]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg[25] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio_io_o[6]),
-        .Q(reg1[6]),
+        .Q(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg[30] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio2_io_o[1]),
-        .Q(reg3[1]),
+        .Q(\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
   FDRE \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg[31] 
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(gpio2_io_o[0]),
-        .Q(reg3[0]),
+        .Q(\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ),
         .R(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 ));
+  (* DEST_SYNC_FF = "4" *) 
+  (* INIT_SYNC_FF = "0" *) 
+  (* SIM_ASSERT_CHK = "0" *) 
+  (* SRC_INPUT_REG = "0" *) 
+  (* VERSION = "0" *) 
+  (* WIDTH = "16" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  (* XPM_MODULE = "TRUE" *) 
+  design_1_axi_gpio_0_0_xpm_cdc_array_single \Dual.INPUT_DOUBLE_REGS4 
+       (.dest_clk(s_axi_aclk),
+        .dest_out(\NLW_Dual.INPUT_DOUBLE_REGS4_dest_out_UNCONNECTED [15:0]),
+        .src_clk(1'b0),
+        .src_in(gpio_io_i));
+  (* DEST_SYNC_FF = "4" *) 
+  (* INIT_SYNC_FF = "0" *) 
+  (* SIM_ASSERT_CHK = "0" *) 
+  (* SRC_INPUT_REG = "0" *) 
+  (* VERSION = "0" *) 
+  (* WIDTH = "2" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  (* XPM_MODULE = "TRUE" *) 
+  design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1 \Dual.INPUT_DOUBLE_REGS5 
+       (.dest_clk(s_axi_aclk),
+        .dest_out(\NLW_Dual.INPUT_DOUBLE_REGS5_dest_out_UNCONNECTED [1:0]),
+        .src_clk(1'b0),
+        .src_in(gpio2_io_i));
   LUT6 #(
     .INIT(64'hFB08FFFFFB080000)) 
     \Dual.gpio2_Data_Out[0]_i_1 
@@ -528,8 +610,24 @@ module design_1_axi_gpio_0_0_address_decoder
     ip2bus_wrack_i_D1,
     s_axi_awready,
     s_axi_wdata,
-    reg3,
-    reg1);
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ,
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg );
   output \MEM_DECODE_GEN[0].cs_out_i_reg[0]_0 ;
   output rst_reg;
   output [0:0]E;
@@ -552,13 +650,47 @@ module design_1_axi_gpio_0_0_address_decoder
   input ip2bus_wrack_i_D1;
   input s_axi_awready;
   input [15:0]s_axi_wdata;
-  input [1:0]reg3;
-  input [15:0]reg1;
+  input \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ;
+  input \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ;
 
   wire Bus_RNW_reg;
   wire Bus_RNW_reg_i_1_n_0;
   wire [15:0]D;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ;
   wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16] ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ;
+  wire \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ;
+  wire \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ;
   wire [2:0]\Dual.gpio_Data_Out_reg[0] ;
   wire [0:0]E;
   wire \GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ;
@@ -585,8 +717,6 @@ module design_1_axi_gpio_0_0_address_decoder
   wire ip2bus_rdack_i_D1_reg;
   wire ip2bus_wrack_i_D1;
   wire ip2bus_wrack_i_D1_reg;
-  wire [15:0]reg1;
-  wire [1:0]reg3;
   wire rst_reg;
   wire s_axi_aclk;
   wire s_axi_aresetn;
@@ -843,7 +973,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[16]_i_1 
-       (.I0(reg1[15]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -853,7 +983,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[17]_i_1 
-       (.I0(reg1[14]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -863,7 +993,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[18]_i_1 
-       (.I0(reg1[13]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -873,7 +1003,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[19]_i_1 
-       (.I0(reg1[12]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -883,7 +1013,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[20]_i_1 
-       (.I0(reg1[11]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -893,7 +1023,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[21]_i_1 
-       (.I0(reg1[10]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -903,7 +1033,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[22]_i_1 
-       (.I0(reg1[9]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -913,7 +1043,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[23]_i_1 
-       (.I0(reg1[8]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -923,7 +1053,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[24]_i_1 
-       (.I0(reg1[7]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -933,7 +1063,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[25]_i_1 
-       (.I0(reg1[6]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -943,7 +1073,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[26]_i_1 
-       (.I0(reg1[5]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -953,7 +1083,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[27]_i_1 
-       (.I0(reg1[4]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -963,7 +1093,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[28]_i_1 
-       (.I0(reg1[3]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -973,7 +1103,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT6 #(
     .INIT(64'h0000000000303080)) 
     \ip2bus_data_i_D1[29]_i_1 
-       (.I0(reg1[2]),
+       (.I0(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ),
         .I1(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
@@ -983,7 +1113,7 @@ module design_1_axi_gpio_0_0_address_decoder
   LUT5 #(
     .INIT(32'h08FF0800)) 
     \ip2bus_data_i_D1[30]_i_1 
-       (.I0(reg3[1]),
+       (.I0(\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ),
         .I1(\ip2bus_data_i_D1[30]_i_2_n_0 ),
         .I2(\GEN_BKEND_CE_REGISTERS[3].ce_out_i_reg ),
         .I3(\GEN_BKEND_CE_REGISTERS[2].ce_out_i_reg ),
@@ -1004,12 +1134,12 @@ module design_1_axi_gpio_0_0_address_decoder
         .I1(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
-        .I4(reg1[1]),
+        .I4(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ),
         .O(\ip2bus_data_i_D1[30]_i_3_n_0 ));
   LUT5 #(
     .INIT(32'h08FF0800)) 
     \ip2bus_data_i_D1[31]_i_1 
-       (.I0(reg3[0]),
+       (.I0(\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ),
         .I1(\ip2bus_data_i_D1[30]_i_2_n_0 ),
         .I2(\GEN_BKEND_CE_REGISTERS[3].ce_out_i_reg ),
         .I3(\GEN_BKEND_CE_REGISTERS[2].ce_out_i_reg ),
@@ -1023,7 +1153,7 @@ module design_1_axi_gpio_0_0_address_decoder
         .I1(\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg ),
         .I2(Bus_RNW_reg),
         .I3(\GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg ),
-        .I4(reg1[0]),
+        .I4(\Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ),
         .O(\ip2bus_data_i_D1[31]_i_2_n_0 ));
   LUT6 #(
     .INIT(64'hAAAAAAAAAAAEAAAA)) 
@@ -1109,15 +1239,48 @@ module design_1_axi_gpio_0_0_axi_gpio
 
   wire \<const0> ;
   wire AXI_LITE_IPIF_I_n_10;
+  wire AXI_LITE_IPIF_I_n_30;
+  wire AXI_LITE_IPIF_I_n_31;
+  wire AXI_LITE_IPIF_I_n_32;
+  wire AXI_LITE_IPIF_I_n_33;
+  wire AXI_LITE_IPIF_I_n_34;
+  wire AXI_LITE_IPIF_I_n_35;
+  wire AXI_LITE_IPIF_I_n_36;
+  wire AXI_LITE_IPIF_I_n_37;
+  wire AXI_LITE_IPIF_I_n_38;
+  wire AXI_LITE_IPIF_I_n_39;
+  wire AXI_LITE_IPIF_I_n_40;
+  wire AXI_LITE_IPIF_I_n_41;
+  wire AXI_LITE_IPIF_I_n_42;
+  wire AXI_LITE_IPIF_I_n_43;
   wire AXI_LITE_IPIF_I_n_6;
   wire AXI_LITE_IPIF_I_n_7;
-  wire [0:15]DBus_Reg;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ;
+  wire \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ;
+  wire \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ;
   wire GPIO_xferAck_i;
   wire [5:5]bus2ip_addr;
-  wire bus2ip_cs;
+  wire [0:0]bus2ip_cs;
   wire bus2ip_reset;
   wire bus2ip_rnw;
+  wire [1:0]gpio2_io_i;
   wire [1:0]gpio2_io_o;
+  wire [15:0]gpio_io_i;
   wire [15:0]gpio_io_o;
   wire gpio_xferAck_Reg;
   wire [0:31]ip2bus_data;
@@ -1126,8 +1289,7 @@ module design_1_axi_gpio_0_0_axi_gpio
   wire ip2bus_rdack_i_D1;
   wire ip2bus_wrack_i;
   wire ip2bus_wrack_i_D1;
-  wire [16:31]reg1;
-  wire [30:31]reg3;
+  wire [1:0]p_2_out;
   wire s_axi_aclk;
   wire [8:0]s_axi_araddr;
   wire s_axi_aresetn;
@@ -1186,7 +1348,25 @@ module design_1_axi_gpio_0_0_axi_gpio
   assign s_axi_rresp[0] = \<const0> ;
   assign s_axi_wready = s_axi_awready;
   design_1_axi_gpio_0_0_axi_lite_ipif AXI_LITE_IPIF_I
-       (.D({DBus_Reg[0],DBus_Reg[1],DBus_Reg[2],DBus_Reg[3],DBus_Reg[4],DBus_Reg[5],DBus_Reg[6],DBus_Reg[7],DBus_Reg[8],DBus_Reg[9],DBus_Reg[10],DBus_Reg[11],DBus_Reg[12],DBus_Reg[13],DBus_Reg[14],DBus_Reg[15]}),
+       (.D({p_2_out,AXI_LITE_IPIF_I_n_30,AXI_LITE_IPIF_I_n_31,AXI_LITE_IPIF_I_n_32,AXI_LITE_IPIF_I_n_33,AXI_LITE_IPIF_I_n_34,AXI_LITE_IPIF_I_n_35,AXI_LITE_IPIF_I_n_36,AXI_LITE_IPIF_I_n_37,AXI_LITE_IPIF_I_n_38,AXI_LITE_IPIF_I_n_39,AXI_LITE_IPIF_I_n_40,AXI_LITE_IPIF_I_n_41,AXI_LITE_IPIF_I_n_42,AXI_LITE_IPIF_I_n_43}),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ),
+        .\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg (\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ),
+        .\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg (\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ),
         .E(AXI_LITE_IPIF_I_n_7),
         .\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1] ({ip2bus_data[0],ip2bus_data[16],ip2bus_data[17],ip2bus_data[18],ip2bus_data[19],ip2bus_data[20],ip2bus_data[21],ip2bus_data[22],ip2bus_data[23],ip2bus_data[24],ip2bus_data[25],ip2bus_data[26],ip2bus_data[27],ip2bus_data[28],ip2bus_data[29],ip2bus_data[30],ip2bus_data[31]}),
         .GPIO_xferAck_i(GPIO_xferAck_i),
@@ -1200,8 +1380,6 @@ module design_1_axi_gpio_0_0_axi_gpio
         .ip2bus_rdack_i_D1_reg(s_axi_arready),
         .ip2bus_wrack_i_D1(ip2bus_wrack_i_D1),
         .ip2bus_wrack_i_D1_reg(s_axi_awready),
-        .reg1({reg1[16],reg1[17],reg1[18],reg1[19],reg1[20],reg1[21],reg1[22],reg1[23],reg1[24],reg1[25],reg1[26],reg1[27],reg1[28],reg1[29],reg1[30],reg1[31]}),
-        .reg3({reg3[30],reg3[31]}),
         .rst_reg(AXI_LITE_IPIF_I_n_6),
         .s_axi_aclk(s_axi_aclk),
         .s_axi_araddr({s_axi_araddr[8],s_axi_araddr[3:2]}),
@@ -1220,8 +1398,26 @@ module design_1_axi_gpio_0_0_axi_gpio
   GND GND
        (.G(\<const0> ));
   design_1_axi_gpio_0_0_GPIO_Core gpio_core_1
-       (.D({DBus_Reg[0],DBus_Reg[1],DBus_Reg[2],DBus_Reg[3],DBus_Reg[4],DBus_Reg[5],DBus_Reg[6],DBus_Reg[7],DBus_Reg[8],DBus_Reg[9],DBus_Reg[10],DBus_Reg[11],DBus_Reg[12],DBus_Reg[13],DBus_Reg[14],DBus_Reg[15]}),
+       (.D({p_2_out,AXI_LITE_IPIF_I_n_30,AXI_LITE_IPIF_I_n_31,AXI_LITE_IPIF_I_n_32,AXI_LITE_IPIF_I_n_33,AXI_LITE_IPIF_I_n_34,AXI_LITE_IPIF_I_n_35,AXI_LITE_IPIF_I_n_36,AXI_LITE_IPIF_I_n_37,AXI_LITE_IPIF_I_n_38,AXI_LITE_IPIF_I_n_39,AXI_LITE_IPIF_I_n_40,AXI_LITE_IPIF_I_n_41,AXI_LITE_IPIF_I_n_42,AXI_LITE_IPIF_I_n_43}),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ),
         .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16]_0 (AXI_LITE_IPIF_I_n_10),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ),
+        .\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg (\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ),
+        .\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg (\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ),
         .\Dual.gpio2_Data_Out_reg[0]_0 (AXI_LITE_IPIF_I_n_6),
         .E(AXI_LITE_IPIF_I_n_7),
         .GPIO_xferAck_i(GPIO_xferAck_i),
@@ -1229,13 +1425,13 @@ module design_1_axi_gpio_0_0_axi_gpio
         .bus2ip_cs(bus2ip_cs),
         .bus2ip_reset(bus2ip_reset),
         .bus2ip_rnw(bus2ip_rnw),
+        .gpio2_io_i(gpio2_io_i),
         .gpio2_io_o(gpio2_io_o),
+        .gpio_io_i(gpio_io_i),
         .gpio_io_o(gpio_io_o),
         .gpio_xferAck_Reg(gpio_xferAck_Reg),
         .ip2bus_rdack_i(ip2bus_rdack_i),
         .ip2bus_wrack_i(ip2bus_wrack_i),
-        .reg1({reg1[16],reg1[17],reg1[18],reg1[19],reg1[20],reg1[21],reg1[22],reg1[23],reg1[24],reg1[25],reg1[26],reg1[27],reg1[28],reg1[29],reg1[30],reg1[31]}),
-        .reg3({reg3[30],reg3[31]}),
         .s_axi_aclk(s_axi_aclk),
         .s_axi_wdata({s_axi_wdata[15:14],s_axi_wdata[1:0]}));
   FDRE \ip2bus_data_i_D1_reg[0] 
@@ -1381,8 +1577,24 @@ module design_1_axi_gpio_0_0_axi_lite_ipif
     gpio_xferAck_Reg,
     \s_axi_rdata_i_reg[31] ,
     s_axi_wdata,
-    reg3,
-    reg1,
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ,
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ,
     ip2bus_rdack_i_D1,
     ip2bus_wrack_i_D1,
     s_axi_araddr,
@@ -1392,7 +1604,7 @@ module design_1_axi_gpio_0_0_axi_lite_ipif
   output bus2ip_rnw;
   output s_axi_rvalid_i_reg;
   output s_axi_bvalid_i_reg;
-  output bus2ip_cs;
+  output [0:0]bus2ip_cs;
   output rst_reg;
   output [0:0]E;
   output ip2bus_rdack_i_D1_reg;
@@ -1412,19 +1624,53 @@ module design_1_axi_gpio_0_0_axi_lite_ipif
   input gpio_xferAck_Reg;
   input [16:0]\s_axi_rdata_i_reg[31] ;
   input [15:0]s_axi_wdata;
-  input [1:0]reg3;
-  input [15:0]reg1;
+  input \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ;
+  input \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ;
   input ip2bus_rdack_i_D1;
   input ip2bus_wrack_i_D1;
   input [2:0]s_axi_araddr;
   input [2:0]s_axi_awaddr;
 
   wire [15:0]D;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ;
+  wire \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ;
+  wire \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ;
   wire [0:0]E;
   wire [16:0]\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1] ;
   wire GPIO_xferAck_i;
   wire [0:0]Q;
-  wire bus2ip_cs;
+  wire [0:0]bus2ip_cs;
   wire bus2ip_reset;
   wire bus2ip_rnw;
   wire bus2ip_rnw_i_reg;
@@ -1433,8 +1679,6 @@ module design_1_axi_gpio_0_0_axi_lite_ipif
   wire ip2bus_rdack_i_D1_reg;
   wire ip2bus_wrack_i_D1;
   wire ip2bus_wrack_i_D1_reg;
-  wire [15:0]reg1;
-  wire [1:0]reg3;
   wire rst_reg;
   wire s_axi_aclk;
   wire [2:0]s_axi_araddr;
@@ -1453,6 +1697,24 @@ module design_1_axi_gpio_0_0_axi_lite_ipif
 
   design_1_axi_gpio_0_0_slave_attachment I_SLAVE_ATTACHMENT
        (.D(D),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ),
+        .\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg (\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ),
+        .\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg (\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ),
         .E(E),
         .\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1] (\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1] ),
         .GPIO_xferAck_i(GPIO_xferAck_i),
@@ -1466,8 +1728,6 @@ module design_1_axi_gpio_0_0_axi_lite_ipif
         .ip2bus_rdack_i_D1_reg(ip2bus_rdack_i_D1_reg),
         .ip2bus_wrack_i_D1(ip2bus_wrack_i_D1),
         .ip2bus_wrack_i_D1_reg(ip2bus_wrack_i_D1_reg),
-        .reg1(reg1),
-        .reg3(reg3),
         .rst_reg_0(rst_reg),
         .s_axi_aclk(s_axi_aclk),
         .s_axi_araddr(s_axi_araddr),
@@ -1548,8 +1808,24 @@ module design_1_axi_gpio_0_0_slave_attachment
     gpio_xferAck_Reg,
     \s_axi_rdata_i_reg[31]_0 ,
     s_axi_wdata,
-    reg3,
-    reg1,
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ,
+    \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ,
+    \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ,
     ip2bus_rdack_i_D1,
     ip2bus_wrack_i_D1,
     s_axi_araddr,
@@ -1579,14 +1855,48 @@ module design_1_axi_gpio_0_0_slave_attachment
   input gpio_xferAck_Reg;
   input [16:0]\s_axi_rdata_i_reg[31]_0 ;
   input [15:0]s_axi_wdata;
-  input [1:0]reg3;
-  input [15:0]reg1;
+  input \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ;
+  input \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ;
+  input \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ;
   input ip2bus_rdack_i_D1;
   input ip2bus_wrack_i_D1;
   input [2:0]s_axi_araddr;
   input [2:0]s_axi_awaddr;
 
   wire [15:0]D;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ;
+  wire \Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ;
+  wire \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ;
+  wire \Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ;
   wire [0:0]E;
   wire \FSM_onehot_state[0]_i_1_n_0 ;
   wire \FSM_onehot_state[1]_i_1_n_0 ;
@@ -1619,8 +1929,6 @@ module design_1_axi_gpio_0_0_slave_attachment
   wire [8:2]p_1_in;
   wire p_5_in;
   wire [3:0]plusOp;
-  wire [15:0]reg1;
-  wire [1:0]reg3;
   wire rst_reg_0;
   wire s_axi_aclk;
   wire [2:0]s_axi_araddr;
@@ -1629,13 +1937,13 @@ module design_1_axi_gpio_0_0_slave_attachment
   wire [2:0]s_axi_awaddr;
   wire s_axi_awvalid;
   wire s_axi_bready;
-  wire s_axi_bresp_i;
+  wire [0:0]s_axi_bresp_i;
   wire s_axi_bvalid_i_i_1_n_0;
   wire s_axi_bvalid_i_reg_0;
   wire [16:0]s_axi_rdata;
   wire [16:0]\s_axi_rdata_i_reg[31]_0 ;
   wire s_axi_rready;
-  wire s_axi_rresp_i;
+  wire [0:0]s_axi_rresp_i;
   wire s_axi_rvalid_i_i_1_n_0;
   wire s_axi_rvalid_i_reg_0;
   wire [15:0]s_axi_wdata;
@@ -1792,7 +2100,25 @@ module design_1_axi_gpio_0_0_slave_attachment
         .R(clear));
   design_1_axi_gpio_0_0_address_decoder I_DECODER
        (.D(D),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg ),
         .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].reg1_reg[16] (bus2ip_rnw_i_reg_0),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[10].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[11].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[12].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[13].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[14].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[15].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[3].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[4].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[5].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[6].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[7].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[8].reg1_reg ),
+        .\Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg (\Dual.ALLOUT0_ND_G1.READ_REG_GEN[9].reg1_reg ),
+        .\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg (\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[0].reg3_reg ),
+        .\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg (\Dual.ALLOUT1_ND_G2.READ_REG2_GEN[1].reg3_reg ),
         .\Dual.gpio_Data_Out_reg[0] ({bus2ip_addr[0],Q,bus2ip_addr[6]}),
         .E(E),
         .\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1]_0 (\GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1] ),
@@ -1806,8 +2132,6 @@ module design_1_axi_gpio_0_0_slave_attachment
         .ip2bus_rdack_i_D1_reg(ip2bus_rdack_i_D1_reg),
         .ip2bus_wrack_i_D1(ip2bus_wrack_i_D1),
         .ip2bus_wrack_i_D1_reg(ip2bus_wrack_i_D1_reg),
-        .reg1(reg1),
-        .reg3(reg3),
         .rst_reg(rst_reg_0),
         .s_axi_aclk(s_axi_aclk),
         .s_axi_aresetn(s_axi_aresetn),
@@ -2151,6 +2475,704 @@ module design_1_axi_gpio_0_0_slave_attachment
         .D(\state[1]_i_1_n_0 ),
         .Q(\state_reg_n_0_[1] ),
         .R(SR));
+endmodule
+
+(* DEST_SYNC_FF = "4" *) (* INIT_SYNC_FF = "0" *) (* ORIG_REF_NAME = "xpm_cdc_array_single" *) 
+(* SIM_ASSERT_CHK = "0" *) (* SRC_INPUT_REG = "0" *) (* VERSION = "0" *) 
+(* WIDTH = "16" *) (* XPM_MODULE = "TRUE" *) (* keep_hierarchy = "soft" *) 
+(* xpm_cdc = "ARRAY_SINGLE" *) 
+module design_1_axi_gpio_0_0_xpm_cdc_array_single
+   (src_clk,
+    src_in,
+    dest_clk,
+    dest_out);
+  input src_clk;
+  input [15:0]src_in;
+  input dest_clk;
+  output [15:0]dest_out;
+
+  wire [15:0]async_path_bit;
+  wire dest_clk;
+  (* RTL_KEEP = "true" *) (* async_reg = "true" *) (* xpm_cdc = "ARRAY_SINGLE" *) wire [15:0]\syncstages_ff[0] ;
+  (* RTL_KEEP = "true" *) (* async_reg = "true" *) (* xpm_cdc = "ARRAY_SINGLE" *) wire [15:0]\syncstages_ff[1] ;
+  (* RTL_KEEP = "true" *) (* async_reg = "true" *) (* xpm_cdc = "ARRAY_SINGLE" *) wire [15:0]\syncstages_ff[2] ;
+  (* RTL_KEEP = "true" *) (* async_reg = "true" *) (* xpm_cdc = "ARRAY_SINGLE" *) wire [15:0]\syncstages_ff[3] ;
+
+  assign async_path_bit = src_in[15:0];
+  assign dest_out[15:0] = \syncstages_ff[3] ;
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][0] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[0]),
+        .Q(\syncstages_ff[0] [0]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][10] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[10]),
+        .Q(\syncstages_ff[0] [10]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][11] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[11]),
+        .Q(\syncstages_ff[0] [11]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][12] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[12]),
+        .Q(\syncstages_ff[0] [12]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][13] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[13]),
+        .Q(\syncstages_ff[0] [13]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][14] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[14]),
+        .Q(\syncstages_ff[0] [14]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][15] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[15]),
+        .Q(\syncstages_ff[0] [15]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][1] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[1]),
+        .Q(\syncstages_ff[0] [1]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][2] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[2]),
+        .Q(\syncstages_ff[0] [2]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][3] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[3]),
+        .Q(\syncstages_ff[0] [3]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][4] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[4]),
+        .Q(\syncstages_ff[0] [4]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][5] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[5]),
+        .Q(\syncstages_ff[0] [5]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][6] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[6]),
+        .Q(\syncstages_ff[0] [6]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][7] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[7]),
+        .Q(\syncstages_ff[0] [7]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][8] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[8]),
+        .Q(\syncstages_ff[0] [8]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][9] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[9]),
+        .Q(\syncstages_ff[0] [9]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][0] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [0]),
+        .Q(\syncstages_ff[1] [0]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][10] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [10]),
+        .Q(\syncstages_ff[1] [10]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][11] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [11]),
+        .Q(\syncstages_ff[1] [11]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][12] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [12]),
+        .Q(\syncstages_ff[1] [12]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][13] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [13]),
+        .Q(\syncstages_ff[1] [13]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][14] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [14]),
+        .Q(\syncstages_ff[1] [14]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][15] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [15]),
+        .Q(\syncstages_ff[1] [15]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][1] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [1]),
+        .Q(\syncstages_ff[1] [1]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][2] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [2]),
+        .Q(\syncstages_ff[1] [2]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][3] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [3]),
+        .Q(\syncstages_ff[1] [3]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][4] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [4]),
+        .Q(\syncstages_ff[1] [4]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][5] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [5]),
+        .Q(\syncstages_ff[1] [5]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][6] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [6]),
+        .Q(\syncstages_ff[1] [6]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][7] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [7]),
+        .Q(\syncstages_ff[1] [7]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][8] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [8]),
+        .Q(\syncstages_ff[1] [8]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][9] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [9]),
+        .Q(\syncstages_ff[1] [9]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][0] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [0]),
+        .Q(\syncstages_ff[2] [0]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][10] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [10]),
+        .Q(\syncstages_ff[2] [10]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][11] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [11]),
+        .Q(\syncstages_ff[2] [11]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][12] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [12]),
+        .Q(\syncstages_ff[2] [12]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][13] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [13]),
+        .Q(\syncstages_ff[2] [13]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][14] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [14]),
+        .Q(\syncstages_ff[2] [14]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][15] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [15]),
+        .Q(\syncstages_ff[2] [15]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][1] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [1]),
+        .Q(\syncstages_ff[2] [1]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][2] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [2]),
+        .Q(\syncstages_ff[2] [2]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][3] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [3]),
+        .Q(\syncstages_ff[2] [3]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][4] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [4]),
+        .Q(\syncstages_ff[2] [4]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][5] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [5]),
+        .Q(\syncstages_ff[2] [5]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][6] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [6]),
+        .Q(\syncstages_ff[2] [6]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][7] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [7]),
+        .Q(\syncstages_ff[2] [7]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][8] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [8]),
+        .Q(\syncstages_ff[2] [8]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][9] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [9]),
+        .Q(\syncstages_ff[2] [9]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][0] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [0]),
+        .Q(\syncstages_ff[3] [0]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][10] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [10]),
+        .Q(\syncstages_ff[3] [10]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][11] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [11]),
+        .Q(\syncstages_ff[3] [11]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][12] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [12]),
+        .Q(\syncstages_ff[3] [12]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][13] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [13]),
+        .Q(\syncstages_ff[3] [13]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][14] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [14]),
+        .Q(\syncstages_ff[3] [14]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][15] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [15]),
+        .Q(\syncstages_ff[3] [15]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][1] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [1]),
+        .Q(\syncstages_ff[3] [1]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][2] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [2]),
+        .Q(\syncstages_ff[3] [2]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][3] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [3]),
+        .Q(\syncstages_ff[3] [3]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][4] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [4]),
+        .Q(\syncstages_ff[3] [4]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][5] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [5]),
+        .Q(\syncstages_ff[3] [5]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][6] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [6]),
+        .Q(\syncstages_ff[3] [6]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][7] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [7]),
+        .Q(\syncstages_ff[3] [7]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][8] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [8]),
+        .Q(\syncstages_ff[3] [8]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][9] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [9]),
+        .Q(\syncstages_ff[3] [9]),
+        .R(1'b0));
+endmodule
+
+(* DEST_SYNC_FF = "4" *) (* INIT_SYNC_FF = "0" *) (* ORIG_REF_NAME = "xpm_cdc_array_single" *) 
+(* SIM_ASSERT_CHK = "0" *) (* SRC_INPUT_REG = "0" *) (* VERSION = "0" *) 
+(* WIDTH = "2" *) (* XPM_MODULE = "TRUE" *) (* keep_hierarchy = "soft" *) 
+(* xpm_cdc = "ARRAY_SINGLE" *) 
+module design_1_axi_gpio_0_0_xpm_cdc_array_single__parameterized1
+   (src_clk,
+    src_in,
+    dest_clk,
+    dest_out);
+  input src_clk;
+  input [1:0]src_in;
+  input dest_clk;
+  output [1:0]dest_out;
+
+  wire [1:0]async_path_bit;
+  wire dest_clk;
+  (* RTL_KEEP = "true" *) (* async_reg = "true" *) (* xpm_cdc = "ARRAY_SINGLE" *) wire [1:0]\syncstages_ff[0] ;
+  (* RTL_KEEP = "true" *) (* async_reg = "true" *) (* xpm_cdc = "ARRAY_SINGLE" *) wire [1:0]\syncstages_ff[1] ;
+  (* RTL_KEEP = "true" *) (* async_reg = "true" *) (* xpm_cdc = "ARRAY_SINGLE" *) wire [1:0]\syncstages_ff[2] ;
+  (* RTL_KEEP = "true" *) (* async_reg = "true" *) (* xpm_cdc = "ARRAY_SINGLE" *) wire [1:0]\syncstages_ff[3] ;
+
+  assign async_path_bit = src_in[1:0];
+  assign dest_out[1:0] = \syncstages_ff[3] ;
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][0] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[0]),
+        .Q(\syncstages_ff[0] [0]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[0][1] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(async_path_bit[1]),
+        .Q(\syncstages_ff[0] [1]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][0] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [0]),
+        .Q(\syncstages_ff[1] [0]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[1][1] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[0] [1]),
+        .Q(\syncstages_ff[1] [1]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][0] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [0]),
+        .Q(\syncstages_ff[2] [0]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[2][1] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[1] [1]),
+        .Q(\syncstages_ff[2] [1]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][0] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [0]),
+        .Q(\syncstages_ff[3] [0]),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "true" *) 
+  (* XPM_CDC = "ARRAY_SINGLE" *) 
+  FDRE \syncstages_ff_reg[3][1] 
+       (.C(dest_clk),
+        .CE(1'b1),
+        .D(\syncstages_ff[2] [1]),
+        .Q(\syncstages_ff[3] [1]),
+        .R(1'b0));
 endmodule
 `ifndef GLBL
 `define GLBL

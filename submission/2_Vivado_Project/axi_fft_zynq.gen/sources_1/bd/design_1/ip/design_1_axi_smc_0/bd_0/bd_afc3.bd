@@ -8,7 +8,7 @@
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "scoped": "true",
       "synth_flow_mode": "None",
-      "tool_version": "2023.2",
+      "tool_version": "2025.2",
       "validated": "true"
     },
     "design_tree": {
@@ -190,6 +190,18 @@
           "minimum": "0x00000000",
           "maximum": "0xFFFFFFFF",
           "width": "32"
+        },
+        "bd_attributes": {
+          "TYPE": {
+            "value": "END_POINT",
+            "value_src": "auto"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
         }
       },
       "S01_AXI": {
@@ -325,6 +337,18 @@
           "minimum": "0x00000000",
           "maximum": "0xFFFFFFFF",
           "width": "32"
+        },
+        "bd_attributes": {
+          "TYPE": {
+            "value": "END_POINT",
+            "value_src": "auto"
+          }
+        },
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
         }
       },
       "M00_AXI": {
@@ -449,7 +473,13 @@
             "value_src": "default"
           }
         },
-        "memory_map_ref": "M00_AXI"
+        "memory_map_ref": "M00_AXI",
+        "hdl_attributes": {
+          "LOCKED": {
+            "value": "FALSE",
+            "value_src": "default"
+          }
+        }
       }
     },
     "ports": {
@@ -558,18 +588,15 @@
         },
         "components": {
           "one": {
-            "vlnv": "xilinx.com:ip:xlconstant:1.1",
-            "ip_revision": "8",
-            "xci_name": "bd_afc3_one_0",
-            "xci_path": "ip\\ip_0\\bd_afc3_one_0.xci",
-            "inst_hier_path": "clk_map/one"
+            "vlnv": "xilinx.com:inline_hdl:ilconstant:1.0"
           },
           "psr_aclk": {
             "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
-            "ip_revision": "14",
+            "ip_revision": "17",
             "xci_name": "bd_afc3_psr_aclk_0",
             "xci_path": "ip\\ip_1\\bd_afc3_psr_aclk_0.xci",
             "inst_hier_path": "clk_map/psr_aclk",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "C_AUX_RESET_HIGH": {
                 "value": "0"
@@ -619,77 +646,167 @@
           "S00_SC_AR": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S01_SC_AR": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M00_SC_AR": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S00_SC_R": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M00_SC_R": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M01_SC_R": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S00_SC_AW": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S01_SC_AW": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M00_SC_AW": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S00_SC_W": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S01_SC_W": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M00_SC_W": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S00_SC_B": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M00_SC_B": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M01_SC_B": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           }
         },
         "ports": {
@@ -705,10 +822,11 @@
         "components": {
           "ar_switchboard": {
             "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
-            "ip_revision": "7",
+            "ip_revision": "9",
             "xci_name": "bd_afc3_arsw_0",
             "xci_path": "ip\\ip_2\\bd_afc3_arsw_0.xci",
             "inst_hier_path": "switchboards/ar_switchboard",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "M00_S00_CONNECTIVITY": {
                 "value": "1"
@@ -737,13 +855,41 @@
             },
             "interface_ports": {
               "S00_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M00_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M00_SC"
                 ]
               },
+              "M00_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
+              },
               "S01_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M00_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
@@ -754,10 +900,11 @@
           },
           "r_switchboard": {
             "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
-            "ip_revision": "7",
+            "ip_revision": "9",
             "xci_name": "bd_afc3_rsw_0",
             "xci_path": "ip\\ip_3\\bd_afc3_rsw_0.xci",
             "inst_hier_path": "switchboards/r_switchboard",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "M00_S00_CONNECTIVITY": {
                 "value": "1"
@@ -786,21 +933,48 @@
             },
             "interface_ports": {
               "S00_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M00_SC:M01_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M00_SC",
                   "M01_SC"
                 ]
+              },
+              "M00_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
+              },
+              "M01_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           },
           "aw_switchboard": {
             "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
-            "ip_revision": "7",
+            "ip_revision": "9",
             "xci_name": "bd_afc3_awsw_0",
             "xci_path": "ip\\ip_4\\bd_afc3_awsw_0.xci",
             "inst_hier_path": "switchboards/aw_switchboard",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "M00_S00_CONNECTIVITY": {
                 "value": "1"
@@ -829,13 +1003,41 @@
             },
             "interface_ports": {
               "S00_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M00_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M00_SC"
                 ]
               },
+              "M00_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
+              },
               "S01_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M00_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
@@ -846,10 +1048,11 @@
           },
           "w_switchboard": {
             "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
-            "ip_revision": "7",
+            "ip_revision": "9",
             "xci_name": "bd_afc3_wsw_0",
             "xci_path": "ip\\ip_5\\bd_afc3_wsw_0.xci",
             "inst_hier_path": "switchboards/w_switchboard",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "M00_S00_CONNECTIVITY": {
                 "value": "1"
@@ -878,13 +1081,41 @@
             },
             "interface_ports": {
               "S00_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M00_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M00_SC"
                 ]
               },
+              "M00_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
+              },
               "S01_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M00_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
@@ -895,10 +1126,11 @@
           },
           "b_switchboard": {
             "vlnv": "xilinx.com:ip:sc_switchboard:1.0",
-            "ip_revision": "7",
+            "ip_revision": "9",
             "xci_name": "bd_afc3_bsw_0",
             "xci_path": "ip\\ip_6\\bd_afc3_bsw_0.xci",
             "inst_hier_path": "switchboards/b_switchboard",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "M00_S00_CONNECTIVITY": {
                 "value": "1"
@@ -927,12 +1159,38 @@
             },
             "interface_ports": {
               "S00_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M00_SC:M01_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M00_SC",
                   "M01_SC"
                 ]
+              },
+              "M00_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
+              },
+              "M01_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           }
@@ -1047,12 +1305,24 @@
           "s_axi": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "m_axi": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           }
         },
         "ports": {
@@ -1068,10 +1338,11 @@
         "components": {
           "s00_mmu": {
             "vlnv": "xilinx.com:ip:sc_mmu:1.0",
-            "ip_revision": "12",
+            "ip_revision": "16",
             "xci_name": "bd_afc3_s00mmu_0",
             "xci_path": "ip\\ip_7\\bd_afc3_s00mmu_0.xci",
             "inst_hier_path": "s00_entry_pipeline/s00_mmu",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ADDR_WIDTH": {
                 "value": "32"
@@ -1119,7 +1390,7 @@
                 "value": "0b0000000000000000000000000000000000000000000000000000000000000000"
               },
               "SEG000_SIZE": {
-                "value": "29"
+                "value": "30"
               },
               "SEG000_SUPPORTS_READ": {
                 "value": "1"
@@ -1151,20 +1422,39 @@
             },
             "interface_ports": {
               "S_AXI": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_AXI",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_AXI"
                 ]
+              },
+              "M_AXI": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           },
           "s00_transaction_regulator": {
             "vlnv": "xilinx.com:ip:sc_transaction_regulator:1.0",
-            "ip_revision": "10",
+            "ip_revision": "12",
             "xci_name": "bd_afc3_s00tr_0",
             "xci_path": "ip\\ip_8\\bd_afc3_s00tr_0.xci",
             "inst_hier_path": "s00_entry_pipeline/s00_transaction_regulator",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ADDR_WIDTH": {
                 "value": "32"
@@ -1208,20 +1498,39 @@
             },
             "interface_ports": {
               "S_AXI": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_AXI",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_AXI"
                 ]
+              },
+              "M_AXI": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           },
           "s00_si_converter": {
             "vlnv": "xilinx.com:ip:sc_si_converter:1.0",
-            "ip_revision": "12",
+            "ip_revision": "16",
             "xci_name": "bd_afc3_s00sic_0",
             "xci_path": "ip\\ip_9\\bd_afc3_s00sic_0.xci",
             "inst_hier_path": "s00_entry_pipeline/s00_si_converter",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ADDR_WIDTH": {
                 "value": "32"
@@ -1289,6 +1598,9 @@
               "SEP000_WDATA_WIDTH": {
                 "value": "64"
               },
+              "SPLIT_WRAP_NARROW": {
+                "value": "1"
+              },
               "SUPPORTS_NARROW": {
                 "value": "0"
               },
@@ -1304,11 +1616,29 @@
             },
             "interface_ports": {
               "S_AXI": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_AXI",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_AXI"
                 ]
+              },
+              "M_AXI": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           }
@@ -1360,10 +1690,11 @@
       },
       "s00_axi2sc": {
         "vlnv": "xilinx.com:ip:sc_axi2sc:1.0",
-        "ip_revision": "9",
+        "ip_revision": "11",
         "xci_name": "bd_afc3_s00a2s_0",
         "xci_path": "ip\\ip_10\\bd_afc3_s00a2s_0.xci",
         "inst_hier_path": "s00_axi2sc",
+        "has_run_ip_tcl": "true",
         "parameters": {
           "AXI_ADDR_WIDTH": {
             "value": "32"
@@ -1415,7 +1746,29 @@
           }
         },
         "interface_ports": {
+          "S_SC_R": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          },
+          "M_SC_AR": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          },
           "S_AXI": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "INTERIOR",
+                "value_src": "auto"
+              }
+            },
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "mode": "Slave",
             "bridges": [
@@ -1429,22 +1782,46 @@
           "M_SC_AR": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S_SC_AR": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M_SC_R": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S_SC_R": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           }
         },
         "ports": {
@@ -1468,10 +1845,11 @@
         "components": {
           "s00_ar_node": {
             "vlnv": "xilinx.com:ip:sc_node:1.0",
-            "ip_revision": "15",
+            "ip_revision": "19",
             "xci_name": "bd_afc3_sarn_0",
             "xci_path": "ip\\ip_11\\bd_afc3_sarn_0.xci",
             "inst_hier_path": "s00_nodes/s00_ar_node",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ACLKEN_CONVERSION": {
                 "value": "0"
@@ -1611,20 +1989,39 @@
             },
             "interface_ports": {
               "S_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_SC"
                 ]
+              },
+              "M_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           },
           "s00_r_node": {
             "vlnv": "xilinx.com:ip:sc_node:1.0",
-            "ip_revision": "15",
+            "ip_revision": "19",
             "xci_name": "bd_afc3_srn_0",
             "xci_path": "ip\\ip_12\\bd_afc3_srn_0.xci",
             "inst_hier_path": "s00_nodes/s00_r_node",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ACLKEN_CONVERSION": {
                 "value": "0"
@@ -1767,11 +2164,29 @@
             },
             "interface_ports": {
               "S_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_SC"
                 ]
+              },
+              "M_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           }
@@ -1838,12 +2253,24 @@
           "s_axi": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "m_axi": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           }
         },
         "ports": {
@@ -1859,10 +2286,11 @@
         "components": {
           "s01_mmu": {
             "vlnv": "xilinx.com:ip:sc_mmu:1.0",
-            "ip_revision": "12",
+            "ip_revision": "16",
             "xci_name": "bd_afc3_s01mmu_0",
             "xci_path": "ip\\ip_13\\bd_afc3_s01mmu_0.xci",
             "inst_hier_path": "s01_entry_pipeline/s01_mmu",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ADDR_WIDTH": {
                 "value": "32"
@@ -1910,7 +2338,7 @@
                 "value": "0b0000000000000000000000000000000000000000000000000000000000000000"
               },
               "SEG000_SIZE": {
-                "value": "29"
+                "value": "30"
               },
               "SEG000_SUPPORTS_READ": {
                 "value": "1"
@@ -1945,20 +2373,39 @@
             },
             "interface_ports": {
               "S_AXI": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_AXI",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_AXI"
                 ]
+              },
+              "M_AXI": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           },
           "s01_transaction_regulator": {
             "vlnv": "xilinx.com:ip:sc_transaction_regulator:1.0",
-            "ip_revision": "10",
+            "ip_revision": "12",
             "xci_name": "bd_afc3_s01tr_0",
             "xci_path": "ip\\ip_14\\bd_afc3_s01tr_0.xci",
             "inst_hier_path": "s01_entry_pipeline/s01_transaction_regulator",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ADDR_WIDTH": {
                 "value": "32"
@@ -2002,20 +2449,39 @@
             },
             "interface_ports": {
               "S_AXI": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_AXI",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_AXI"
                 ]
+              },
+              "M_AXI": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           },
           "s01_si_converter": {
             "vlnv": "xilinx.com:ip:sc_si_converter:1.0",
-            "ip_revision": "12",
+            "ip_revision": "16",
             "xci_name": "bd_afc3_s01sic_0",
             "xci_path": "ip\\ip_15\\bd_afc3_s01sic_0.xci",
             "inst_hier_path": "s01_entry_pipeline/s01_si_converter",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ADDR_WIDTH": {
                 "value": "32"
@@ -2083,6 +2549,9 @@
               "SEP000_WDATA_WIDTH": {
                 "value": "64"
               },
+              "SPLIT_WRAP_NARROW": {
+                "value": "1"
+              },
               "SUPPORTS_NARROW": {
                 "value": "0"
               },
@@ -2098,11 +2567,29 @@
             },
             "interface_ports": {
               "S_AXI": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_AXI",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_AXI"
                 ]
+              },
+              "M_AXI": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           }
@@ -2154,10 +2641,11 @@
       },
       "s01_axi2sc": {
         "vlnv": "xilinx.com:ip:sc_axi2sc:1.0",
-        "ip_revision": "9",
+        "ip_revision": "11",
         "xci_name": "bd_afc3_s01a2s_0",
         "xci_path": "ip\\ip_16\\bd_afc3_s01a2s_0.xci",
         "inst_hier_path": "s01_axi2sc",
+        "has_run_ip_tcl": "true",
         "parameters": {
           "AXI_ADDR_WIDTH": {
             "value": "32"
@@ -2209,7 +2697,37 @@
           }
         },
         "interface_ports": {
+          "S_SC_B": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          },
+          "M_SC_AW": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          },
+          "M_SC_W": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          },
           "S_AXI": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "INTERIOR",
+                "value_src": "auto"
+              }
+            },
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "mode": "Slave",
             "bridges": [
@@ -2223,32 +2741,68 @@
           "M_SC_AW": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S_SC_AW": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M_SC_W": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S_SC_W": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M_SC_B": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S_SC_B": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           }
         },
         "ports": {
@@ -2272,10 +2826,11 @@
         "components": {
           "s01_aw_node": {
             "vlnv": "xilinx.com:ip:sc_node:1.0",
-            "ip_revision": "15",
+            "ip_revision": "19",
             "xci_name": "bd_afc3_sawn_0",
             "xci_path": "ip\\ip_17\\bd_afc3_sawn_0.xci",
             "inst_hier_path": "s01_nodes/s01_aw_node",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ACLKEN_CONVERSION": {
                 "value": "0"
@@ -2415,20 +2970,39 @@
             },
             "interface_ports": {
               "S_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_SC"
                 ]
+              },
+              "M_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           },
           "s01_w_node": {
             "vlnv": "xilinx.com:ip:sc_node:1.0",
-            "ip_revision": "15",
+            "ip_revision": "19",
             "xci_name": "bd_afc3_swn_0",
             "xci_path": "ip\\ip_18\\bd_afc3_swn_0.xci",
             "inst_hier_path": "s01_nodes/s01_w_node",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ACLKEN_CONVERSION": {
                 "value": "0"
@@ -2568,20 +3142,39 @@
             },
             "interface_ports": {
               "S_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_SC"
                 ]
+              },
+              "M_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           },
           "s01_b_node": {
             "vlnv": "xilinx.com:ip:sc_node:1.0",
-            "ip_revision": "15",
+            "ip_revision": "19",
             "xci_name": "bd_afc3_sbn_0",
             "xci_path": "ip\\ip_19\\bd_afc3_sbn_0.xci",
             "inst_hier_path": "s01_nodes/s01_b_node",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ACLKEN_CONVERSION": {
                 "value": "0"
@@ -2724,11 +3317,29 @@
             },
             "interface_ports": {
               "S_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_SC"
                 ]
+              },
+              "M_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           }
@@ -2808,10 +3419,11 @@
       },
       "m00_sc2axi": {
         "vlnv": "xilinx.com:ip:sc_sc2axi:1.0",
-        "ip_revision": "9",
+        "ip_revision": "11",
         "xci_name": "bd_afc3_m00s2a_0",
         "xci_path": "ip\\ip_20\\bd_afc3_m00s2a_0.xci",
         "inst_hier_path": "m00_sc2axi",
+        "has_run_ip_tcl": "true",
         "parameters": {
           "AXI_ADDR_WIDTH": {
             "value": "32"
@@ -2863,12 +3475,62 @@
           }
         },
         "interface_ports": {
+          "M_SC_R": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          },
+          "M_SC_B": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          },
           "S_SC_AR": {
+            "bd_attributes": {
+              "BRIDGES": {
+                "value": "M_AXI",
+                "value_src": "auto"
+              },
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            },
             "vlnv": "xilinx.com:interface:sc_rtl:1.0",
             "mode": "Slave",
             "bridges": [
               "M_AXI"
             ]
+          },
+          "S_SC_AW": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          },
+          "S_SC_W": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          },
+          "M_AXI": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
           }
         }
       },
@@ -2877,52 +3539,112 @@
           "M_SC_AR": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S_SC_AR": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M_SC_R": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S_SC_R": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M_SC_AW": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S_SC_AW": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M_SC_W": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S_SC_W": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "M_SC_B": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "S_SC_B": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
-            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           }
         },
         "ports": {
@@ -2946,10 +3668,11 @@
         "components": {
           "m00_ar_node": {
             "vlnv": "xilinx.com:ip:sc_node:1.0",
-            "ip_revision": "15",
+            "ip_revision": "19",
             "xci_name": "bd_afc3_m00arn_0",
             "xci_path": "ip\\ip_21\\bd_afc3_m00arn_0.xci",
             "inst_hier_path": "m00_nodes/m00_ar_node",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ACLK_RELATIONSHIP": {
                 "value": "1"
@@ -3089,20 +3812,39 @@
             },
             "interface_ports": {
               "S_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_SC"
                 ]
+              },
+              "M_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           },
           "m00_r_node": {
             "vlnv": "xilinx.com:ip:sc_node:1.0",
-            "ip_revision": "15",
+            "ip_revision": "19",
             "xci_name": "bd_afc3_m00rn_0",
             "xci_path": "ip\\ip_22\\bd_afc3_m00rn_0.xci",
             "inst_hier_path": "m00_nodes/m00_r_node",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ACLK_RELATIONSHIP": {
                 "value": "1"
@@ -3242,20 +3984,39 @@
             },
             "interface_ports": {
               "S_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_SC"
                 ]
+              },
+              "M_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           },
           "m00_aw_node": {
             "vlnv": "xilinx.com:ip:sc_node:1.0",
-            "ip_revision": "15",
+            "ip_revision": "19",
             "xci_name": "bd_afc3_m00awn_0",
             "xci_path": "ip\\ip_23\\bd_afc3_m00awn_0.xci",
             "inst_hier_path": "m00_nodes/m00_aw_node",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ACLK_RELATIONSHIP": {
                 "value": "1"
@@ -3395,20 +4156,39 @@
             },
             "interface_ports": {
               "S_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_SC"
                 ]
+              },
+              "M_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           },
           "m00_w_node": {
             "vlnv": "xilinx.com:ip:sc_node:1.0",
-            "ip_revision": "15",
+            "ip_revision": "19",
             "xci_name": "bd_afc3_m00wn_0",
             "xci_path": "ip\\ip_24\\bd_afc3_m00wn_0.xci",
             "inst_hier_path": "m00_nodes/m00_w_node",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ACLK_RELATIONSHIP": {
                 "value": "1"
@@ -3551,20 +4331,39 @@
             },
             "interface_ports": {
               "S_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_SC"
                 ]
+              },
+              "M_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           },
           "m00_b_node": {
             "vlnv": "xilinx.com:ip:sc_node:1.0",
-            "ip_revision": "15",
+            "ip_revision": "19",
             "xci_name": "bd_afc3_m00bn_0",
             "xci_path": "ip\\ip_25\\bd_afc3_m00bn_0.xci",
             "inst_hier_path": "m00_nodes/m00_b_node",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ACLK_RELATIONSHIP": {
                 "value": "1"
@@ -3701,11 +4500,29 @@
             },
             "interface_ports": {
               "S_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:sc_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_SC"
                 ]
+              },
+              "M_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           }
@@ -3826,12 +4643,24 @@
           "s_axi": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           },
           "m_axi": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "hdl_attributes": {
+              "LOCKED": {
+                "value": "FALSE",
+                "value_src": "default"
+              }
+            }
           }
         },
         "ports": {
@@ -3847,10 +4676,11 @@
         "components": {
           "m00_exit": {
             "vlnv": "xilinx.com:ip:sc_exit:1.0",
-            "ip_revision": "14",
+            "ip_revision": "18",
             "xci_name": "bd_afc3_m00e_0",
             "xci_path": "ip\\ip_26\\bd_afc3_m00e_0.xci",
             "inst_hier_path": "m00_exit_pipeline/m00_exit",
+            "has_run_ip_tcl": "true",
             "parameters": {
               "ADDR_WIDTH": {
                 "value": "32"
@@ -3942,11 +4772,29 @@
             },
             "interface_ports": {
               "S_AXI": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M_AXI",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
                 "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
                 "mode": "Slave",
                 "bridges": [
                   "M_AXI"
                 ]
+              },
+              "M_AXI": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
               }
             }
           }

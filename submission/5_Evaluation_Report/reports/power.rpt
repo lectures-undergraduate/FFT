@@ -1,10 +1,10 @@
-Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
-| Tool Version     : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
-| Date             : Mon Nov  9 11:30:20 2026
-| Host             : DESKTOP-D1BDUE3 running 64-bit major release  (build 9200)
-| Command          : report_power -file reports/power.rpt
-| Design           : axi_fft_top
+| Tool Version     : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date             : Mon Dec  7 20:27:49 2026
+| Host             : hp_26nov running 64-bit major release  (build 9200)
+| Command          : report_power -file W:/sub_build/2_Vivado_Project/reports/power.rpt
+| Design           : design_1_wrapper
 | Device           : xc7z020clg400-1
 | Design State     : routed
 | Grade            : commercial
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.201        |
+| Total On-Chip Power (W)  | 1.801        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.097        |
-| Device Static (W)        | 0.104        |
+| Dynamic (W)              | 1.658        |
+| Device Static (W)        | 0.143        |
 | Effective TJA (C/W)      | 11.5         |
-| Max Ambient (C)          | 82.7         |
-| Junction Temperature (C) | 27.3         |
+| Max Ambient (C)          | 64.2         |
+| Junction Temperature (C) | 45.8         |
 | Confidence Level         | Medium       |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -52,19 +52,21 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.018 |        3 |       --- |             --- |
-| Slice Logic              |     0.025 |    10506 |       --- |             --- |
-|   LUT as Logic           |     0.022 |     4484 |     53200 |            8.43 |
-|   CARRY4                 |     0.003 |      653 |     13300 |            4.91 |
-|   Register               |    <0.001 |     1828 |    106400 |            1.72 |
-|   F7/F8 Muxes            |    <0.001 |      260 |     53200 |            0.49 |
-|   LUT as Shift Register  |    <0.001 |     1044 |     17400 |            6.00 |
-|   LUT as Distributed RAM |    <0.001 |     1408 |     17400 |            8.09 |
-|   Others                 |     0.000 |       71 |       --- |             --- |
-| Signals                  |     0.037 |     7628 |       --- |             --- |
-| DSPs                     |     0.016 |       16 |       220 |            7.27 |
-| Static Power             |     0.104 |          |           |                 |
-| Total                    |     0.201 |          |           |                 |
+| Clocks                   |     0.051 |        4 |       --- |             --- |
+| Slice Logic              |     0.025 |    33581 |       --- |             --- |
+|   LUT as Logic           |     0.021 |    10696 |     53200 |           20.11 |
+|   CARRY4                 |     0.002 |      964 |     13300 |            7.25 |
+|   LUT as Distributed RAM |     0.001 |     1982 |     17400 |           11.39 |
+|   Register               |    <0.001 |    12736 |    106400 |           11.97 |
+|   LUT as Shift Register  |    <0.001 |     1673 |     17400 |            9.61 |
+|   F7/F8 Muxes            |    <0.001 |      403 |     53200 |            0.76 |
+|   Others                 |     0.000 |     1608 |       --- |             --- |
+| Signals                  |     0.029 |    22733 |       --- |             --- |
+| Block RAM                |     0.013 |     17.5 |       140 |           12.50 |
+| DSPs                     |     0.010 |       16 |       220 |            7.27 |
+| PS7                      |     1.531 |        1 |       --- |             --- |
+| Static Power             |     0.143 |          |           |                 |
+| Total                    |     1.801 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -74,8 +76,8 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.104 |       0.097 |      0.008 |       NA    | Unspecified | NA         |
-| Vccaux    |       1.800 |     0.010 |       0.000 |      0.010 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.142 |       0.126 |      0.016 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |     0.016 |       0.000 |      0.016 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -83,16 +85,16 @@ Table of Contents
 | Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccbram   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.003 |       0.001 |      0.002 |       NA    | Unspecified | NA         |
 | MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTVccaux |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccpint   |       1.000 |     0.017 |       0.000 |      0.017 |       NA    | Unspecified | NA         |
-| Vccpaux   |       1.800 |     0.010 |       0.000 |      0.010 |       NA    | Unspecified | NA         |
-| Vccpll    |       1.800 |     0.003 |       0.000 |      0.003 |       NA    | Unspecified | NA         |
-| Vcco_ddr  |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccpint   |       1.000 |     0.759 |       0.727 |      0.032 |       NA    | Unspecified | NA         |
+| Vccpaux   |       1.800 |     0.061 |       0.050 |      0.010 |       NA    | Unspecified | NA         |
+| Vccpll    |       1.800 |     0.018 |       0.015 |      0.003 |       NA    | Unspecified | NA         |
+| Vcco_ddr  |       1.500 |     0.459 |       0.457 |      0.002 |       NA    | Unspecified | NA         |
 | Vcco_mio0 |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vcco_mio1 |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco_mio1 |       1.800 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
 | Vccadc    |       1.800 |     0.020 |       0.000 |      0.020 |       NA    | Unspecified | NA         |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 
@@ -134,11 +136,12 @@ Table of Contents
 2.2 Clock Constraints
 ---------------------
 
-+-------+--------+-----------------+
-| Clock | Domain | Constraint (ns) |
-+-------+--------+-----------------+
-| aclk  | aclk   |             6.7 |
-+-------+--------+-----------------+
++--------------------------------------------------------------------------------------------+-------------------------------------------------------------------+-----------------+
+| Clock                                                                                      | Domain                                                            | Constraint (ns) |
++--------------------------------------------------------------------------------------------+-------------------------------------------------------------------+-----------------+
+| clk_fpga_0                                                                                 | design_1_i/ps7_0/inst/FCLK_CLK_unbuffered[0]                      |            10.0 |
+| dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK | dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/TCK |            33.0 |
++--------------------------------------------------------------------------------------------+-------------------------------------------------------------------+-----------------+
 
 
 3. Detailed Reports
@@ -147,32 +150,26 @@ Table of Contents
 3.1 By Hierarchy
 ----------------
 
-+------------------------+-----------+
-| Name                   | Power (W) |
-+------------------------+-----------+
-| axi_fft_top            |     0.097 |
-|   u_bit_reverse        |     0.015 |
-|   u_out_skid           |     0.001 |
-|   u_r22sdf_core        |     0.079 |
-|     u_pair0            |     0.017 |
-|       gen_mult.u_cmult |     0.008 |
-|       u_bf2i           |     0.005 |
-|       u_bf2ii          |     0.003 |
-|     u_pair1            |     0.019 |
-|       gen_mult.u_cmult |     0.009 |
-|       u_bf2i           |     0.006 |
-|       u_bf2ii          |     0.003 |
-|     u_pair2            |     0.016 |
-|       gen_mult.u_cmult |     0.007 |
-|       u_bf2i           |     0.006 |
-|       u_bf2ii          |     0.003 |
-|     u_pair3            |     0.019 |
-|       gen_mult.u_cmult |     0.010 |
-|       u_bf2i           |     0.005 |
-|       u_bf2ii          |     0.003 |
-|     u_pair4            |     0.008 |
-|       u_bf2i           |     0.005 |
-|       u_bf2ii          |     0.003 |
-+------------------------+-----------+
++--------------------------+-----------+
+| Name                     | Power (W) |
++--------------------------+-----------+
+| design_1_wrapper         |     1.658 |
+|   dbg_hub                |     0.003 |
+|     inst                 |     0.003 |
+|       BSCANID.u_xsdbm_id |     0.003 |
+|   design_1_i             |     1.655 |
+|     axi_dma_0            |     0.009 |
+|       U0                 |     0.009 |
+|     axi_fft_0            |     0.049 |
+|       inst               |     0.049 |
+|     axi_gp_smc           |     0.006 |
+|       inst               |     0.006 |
+|     axi_smc              |     0.022 |
+|       inst               |     0.022 |
+|     ps7_0                |     1.532 |
+|       inst               |     1.532 |
+|     system_ila_0         |     0.036 |
+|       inst               |     0.036 |
++--------------------------+-----------+
 
 
