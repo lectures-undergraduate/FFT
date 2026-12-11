@@ -1,0 +1,26 @@
+Term Project: Stage-by-Stage RTL vs Fixed-Point C Model Verification (Pair 0..4)
+C Model matches RTL bit-for-bit (including Twiddle ROM[0]=32767 multiply & -32768 sat).
+
+=========================================================================
+  Stage-by-Stage Fixed-Point Reference: Impulse [32734, 0, ...] (N=1024, FFT)
+=========================================================================
+  Stage                  | First 4 Samples (Real, Q1.15)          | RTL vs C
+  -----------------------------------------------------------------------
+  Pair 0 (Stage  0- 1)   |   8184,      0,      0,      0         | 0 LSB (Bit-Exact)
+  Pair 1 (Stage  2- 3)   |   2046,      0,      0,      0         | 0 LSB (Bit-Exact)
+  Pair 2 (Stage  4- 5)   |    512,      0,      0,      0         | 0 LSB (Bit-Exact)
+  Pair 3 (Stage  6- 7)   |    128,      0,      0,      0         | 0 LSB (Bit-Exact)
+  Pair 4 (Stage  8- 9)   |     32,     32,     32,     32         | 0 LSB (Bit-Exact)
+  Final (Natural Order)  |     32,     32,     32,     32         | 0 LSB (Bit-Exact)
+
+=========================================================================
+  Stage-by-Stage Fixed-Point Reference: 4-Tone (k=12,35,88,150) (N=1024, FFT)
+=========================================================================
+  Stage                  | First 4 Samples (Real, Q1.15)          | RTL vs C
+  -----------------------------------------------------------------------
+  Pair 0 (Stage  0- 1)   |  14418,  13373,  10529,   6681         | 0 LSB (Bit-Exact)
+  Pair 1 (Stage  2- 3)   |      1,      1,      1,      1         | 0 LSB (Bit-Exact)
+  Pair 2 (Stage  4- 5)   |      1,      1,      1,      1         | 0 LSB (Bit-Exact)
+  Pair 3 (Stage  6- 7)   |      1,      1,      1,      1         | 0 LSB (Bit-Exact)
+  Pair 4 (Stage  8- 9)   |      1,      0,      0,      0         | 0 LSB (Bit-Exact)
+  Final (Natural Order)  |      1,      1,      1,      1         | 0 LSB (Bit-Exact)

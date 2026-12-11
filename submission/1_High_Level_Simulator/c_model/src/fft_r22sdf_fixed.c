@@ -115,15 +115,12 @@ void fft_r22sdf_fixed_simulate(const cplx16_t *in, cplx16_t *out, int n, uint16_
                         int tw_k = (w_mult * i * 1024) / N_sub;
                         tw_k %= 1024;
 
-                        if (tw_k == 0) {
-                            // Multiply by 1 (no-op)
-                        } else {
-                            cplx16_t w = twiddle_rom_1024[tw_k];
-                            if (inverse) {
-                                w.i = neg_sat16(w.i);
-                            }
-                            buf[idx] = cplx_mult16(buf[idx], w);
+                        // Always multiply via ROM[tw_k] (including tw_k=0 -> 32767) to match RTL bit-for-bit
+                        cplx16_t w = twiddle_rom_1024[tw_k];
+                        if (inverse) {
+                            w.i = neg_sat16(w.i);
                         }
+                        buf[idx] = cplx_mult16(buf[idx], w);
                     }
                 }
             }

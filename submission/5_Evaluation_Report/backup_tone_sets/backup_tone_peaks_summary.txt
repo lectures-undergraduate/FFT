@@ -1,0 +1,45 @@
+=========================================================================
+  8 Backup Tone Sets (N=1024, Q1.15 Fixed-Point Golden Peaks)
+=========================================================================
+
+[set1_low_freq]
+  k=   5 (Sample 2356): Re=  3606 Im=   1 (0x00010E16) | Mirror 1019: Re=  3604
+  k=  10 (Sample 2361): Re=  3605 Im=   1 (0x00010E15) | Mirror 1014: Re=  3604
+  k=  20 (Sample 2371): Re=  3605 Im=   1 (0x00010E15) | Mirror 1004: Re=  3605
+  k=  40 (Sample 2391): Re=  3605 Im=   0 (0x00000E15) | Mirror  984: Re=  3604
+
+[set2_mid_freq]
+  k= 100 (Sample 2451): Re=  3605 Im=   0 (0x00000E15) | Mirror  924: Re=  3604
+  k= 200 (Sample 2551): Re=  3605 Im=   0 (0x00000E15) | Mirror  824: Re=  3604
+  k= 300 (Sample 2651): Re=  3605 Im=   0 (0x00000E15) | Mirror  724: Re=  3604
+  k= 400 (Sample 2751): Re=  3605 Im=   0 (0x00000E15) | Mirror  624: Re=  3605
+
+[set3_high_nyquist]
+  k= 450 (Sample 2801): Re=  4806 Im=   0 (0x000012C6) | Mirror  574: Re=  4806
+  k= 500 (Sample 2851): Re=  4806 Im=   0 (0x000012C6) | Mirror  524: Re=  4806
+  k= 510 (Sample 2861): Re=  4806 Im=   0 (0x000012C6) | Mirror  514: Re=  4806
+
+[set4_adjacent_res]
+  k= 100 (Sample 2451): Re=  3605 Im=   0 (0x00000E15) | Mirror  924: Re=  3604
+  k= 101 (Sample 2452): Re=  3605 Im=   0 (0x00000E15) | Mirror  923: Re=  3604
+  k= 102 (Sample 2453): Re=  3605 Im=   0 (0x00000E15) | Mirror  922: Re=  3604
+  k= 103 (Sample 2454): Re=  3605 Im=   0 (0x00000E15) | Mirror  921: Re=  3604
+
+[set5_default_4tone]
+  k=  12 (Sample 2363): Re=  3605 Im=   1 (0x00010E15) | Mirror 1012: Re=  3604
+  k=  35 (Sample 2386): Re=  3605 Im=   1 (0x00010E15) | Mirror  989: Re=  3604
+  k=  88 (Sample 2439): Re=  3605 Im=   0 (0x00000E15) | Mirror  936: Re=  3604
+  k= 150 (Sample 2501): Re=  3605 Im=   1 (0x00010E15) | Mirror  874: Re=  3604
+
+[set6_eval_sample]
+  k=  20 (Sample 2371): Re=  3605 Im=   1 (0x00010E15) | Mirror 1004: Re=  3604
+  k= 100 (Sample 2451): Re=  3605 Im=   0 (0x00000E15) | Mirror  924: Re=  3604
+  k= 300 (Sample 2651): Re=  3604 Im=   0 (0x00000E14) | Mirror  724: Re=  3605
+  k= 500 (Sample 2851): Re=  3605 Im=   0 (0x00000E15) | Mirror  524: Re=  3604
+
+[set7_single_tone]
+  k=  64 (Sample 2415): Re= 14416 Im=   0 (0x00003850) | Mirror  960: Re= 14416
+
+[set8_dual_tone]
+  k=  32 (Sample 2383): Re=  7209 Im=   0 (0x00001C29) | Mirror  992: Re=  7208
+  k= 256 (Sample 2607): Re=  7209 Im=   0 (0x00001C29) | Mirror  768: Re=  7209
