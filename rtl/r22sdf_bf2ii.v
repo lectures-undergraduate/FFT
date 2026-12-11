@@ -8,12 +8,14 @@ module r22sdf_bf2ii #(
 )(
     input  wire                  clk,
     input  wire                  rst_n,
+    input  wire                  sync_flush,
     input  wire                  clk_en,
     input  wire                  fwd_inv,    // 1: Forward FFT, 0: Inverse FFT
     input  wire                  scale,      // 1: divide by 2 with rounding
     input  wire                  din_valid,
     input  wire signed [15:0]    din_real,
     input  wire signed [15:0]    din_imag,
+    input  wire                  din_ovf,
     output reg                   dout_valid,
     output reg  signed [15:0]    dout_real,
     output reg  signed [15:0]    dout_imag,
@@ -21,7 +23,7 @@ module r22sdf_bf2ii #(
     // Twiddle interface for subsequent complex multiplier
     output reg  [9:0]            twiddle_addr,
     output reg                   twiddle_en,
-    output reg                   ovf
+    output reg                   dout_ovf
 );
 
     localparam TOTAL_PERIOD = 4 * DELAY;
@@ -48,21 +50,23 @@ module r22sdf_bf2ii #(
     wire signed [15:0] eff_din_real = need_rot ? rot_din_real : din_real;
     wire signed [15:0] eff_din_imag = need_rot ? rot_din_imag : din_imag;
 
-    // Delay buffer D2
+    // Delay buffer D2 (33-bit: 1-bit aligned overflow sideband + 16-bit imag + 16-bit real)
     wire signed [15:0] mem_real;
     wire signed [15:0] mem_imag;
+    wire               mem_ovf;
     reg  signed [15:0] buf_in_real;
     reg  signed [15:0] buf_in_imag;
+    reg                buf_in_ovf;
 
     delay_buffer #(
-        .DATA_WIDTH (32),
+        .DATA_WIDTH (33),
         .DELAY_DEPTH(DELAY)
     ) u_delay (
         .clk   (clk),
         .rst_n (rst_n),
         .clk_en(clk_en && din_valid),
-        .din   ({buf_in_imag, buf_in_real}),
-        .dout  ({mem_imag, mem_real})
+        .din   ({buf_in_ovf, buf_in_imag, buf_in_real}),
+        .dout  ({mem_ovf, mem_imag, mem_real})
     );
 
     // Butterfly arithmetic
@@ -105,9 +109,11 @@ module r22sdf_bf2ii #(
         if (!filled || state) begin
             buf_in_real = din_real;
             buf_in_imag = din_imag;
+            buf_in_ovf  = din_ovf;
         end else begin
             buf_in_real = diff_r_scaled;
             buf_in_imag = diff_i_scaled;
+            buf_in_ovf  = mem_ovf | din_ovf | ovf_comb;
         end
     end
 
@@ -138,9 +144,15 @@ module r22sdf_bf2ii #(
             dout_imag    <= 16'd0;
             twiddle_addr <= 10'd0;
             twiddle_en   <= 1'b0;
-            ovf          <= 1'b0;
+            dout_ovf     <= 1'b0;
+        end else if (sync_flush) begin
+            cnt          <= {CNT_BITS{1'b0}};
+            filled       <= 1'b0;
+            fill_cnt     <= {CNT_BITS{1'b0}};
+            dout_valid   <= 1'b0;
+            twiddle_en   <= 1'b0;
+            dout_ovf     <= 1'b0;
         end else if (clk_en) begin
-            ovf <= 1'b0;
             if (din_valid) begin
                 if (!filled) begin
                     if (fill_cnt == DELAY - 1) begin
@@ -150,15 +162,17 @@ module r22sdf_bf2ii #(
                         fill_cnt   <= fill_cnt + 1'b1;
                     end
                     dout_valid <= 1'b0;
+                    dout_ovf   <= 1'b0;
                 end else begin
                     dout_valid <= 1'b1;
                     if (state == 1'b0) begin
                         dout_real <= sum_r_scaled;
                         dout_imag <= sum_i_scaled;
-                        ovf       <= ovf_comb;
+                        dout_ovf  <= mem_ovf | din_ovf | ovf_comb;
                     end else begin
                         dout_real <= mem_real;
                         dout_imag <= mem_imag;
+                        dout_ovf  <= mem_ovf;
                     end
 
                     twiddle_addr <= tw_addr_comb;
@@ -171,6 +185,7 @@ module r22sdf_bf2ii #(
                 end
             end else begin
                 dout_valid <= 1'b0;
+                dout_ovf   <= 1'b0;
             end
         end
     end

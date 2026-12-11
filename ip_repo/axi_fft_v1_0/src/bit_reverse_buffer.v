@@ -11,18 +11,21 @@ module bit_reverse_buffer #(
 )(
     input  wire                  clk,
     input  wire                  rst_n,
+    input  wire                  sync_flush,
     input  wire                  clk_en,
     input  wire [3:0]            cfg_nfft,  // 6: 64, 8: 256, 10: 1024
     
-    // Core input (Bit-reversed stream)
+    // Core input (Bit-reversed stream with cycle-aligned overflow sideband)
     input  wire                  core_valid,
     input  wire [DATA_WIDTH-1:0] core_data,
+    input  wire                  core_ovf,
     
-    // Natural Order Stream Output (AXI Compatible)
+    // Natural Order Stream Output (AXI Compatible, with per-frame overflow flag)
     output reg                   out_valid,
     output reg  [DATA_WIDTH-1:0] out_data,
     output reg  [LOG2_N-1:0]     out_user,  // xk_index (0..N-1)
-    output reg                   out_last   // tlast on index N-1
+    output reg                   out_last,  // tlast on index N-1
+    output reg                   out_ovf    // per-frame overflow flag valid on out_last
 );
 
     // Active length based on cfg_nfft (default 1024 if cfg_nfft not in {6,8})
@@ -53,9 +56,10 @@ module bit_reverse_buffer #(
         end
     end
 
-    // Bank toggle and write counter
+    // Bank toggle, write counter, and per-bank frame overflow latches
     reg [LOG2_N-1:0] wr_cnt;
     reg              active_wr_bank;
+    reg [1:0]        bank_ovf;
 
     // Read counter
     reg [LOG2_N-1:0] rd_cnt;
@@ -75,13 +79,23 @@ module bit_reverse_buffer #(
         end
     end
 
-    // Write control logic
+    // Write control logic & per-bank overflow accumulation (no cross-frame leakage)
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             wr_cnt         <= {LOG2_N{1'b0}};
             active_wr_bank <= 1'b0;
+            bank_ovf       <= 2'b00;
+        end else if (sync_flush) begin
+            wr_cnt         <= {LOG2_N{1'b0}};
+            active_wr_bank <= 1'b0;
+            bank_ovf       <= 2'b00;
         end else if (clk_en) begin
             if (core_valid) begin
+                if (wr_cnt == {LOG2_N{1'b0}})
+                    bank_ovf[active_wr_bank] <= core_ovf;
+                else
+                    bank_ovf[active_wr_bank] <= bank_ovf[active_wr_bank] | core_ovf;
+
                 if (wr_cnt == cur_limit) begin
                     wr_cnt         <= {LOG2_N{1'b0}};
                     active_wr_bank <= ~active_wr_bank;
@@ -95,6 +109,10 @@ module bit_reverse_buffer #(
     // Read logic
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
+            rd_cnt         <= {LOG2_N{1'b0}};
+            active_rd_bank <= 1'b0;
+            rd_en          <= 1'b0;
+        end else if (sync_flush) begin
             rd_cnt         <= {LOG2_N{1'b0}};
             active_rd_bank <= 1'b0;
             rd_en          <= 1'b0;
@@ -125,14 +143,21 @@ module bit_reverse_buffer #(
             out_data  <= {DATA_WIDTH{1'b0}};
             out_user  <= {LOG2_N{1'b0}};
             out_last  <= 1'b0;
+            out_ovf   <= 1'b0;
+        end else if (sync_flush) begin
+            out_valid <= 1'b0;
+            out_last  <= 1'b0;
+            out_ovf   <= 1'b0;
         end else if (clk_en) begin
             out_valid <= rd_en;
             if (rd_en) begin
                 out_data <= (active_rd_bank == 1'b0) ? ram_bank0[rd_cnt] : ram_bank1[rd_cnt];
                 out_user <= rd_cnt;
                 out_last <= (rd_cnt == cur_limit);
+                out_ovf  <= (rd_cnt == cur_limit) ? bank_ovf[active_rd_bank] : 1'b0;
             end else begin
                 out_last <= 1'b0;
+                out_ovf  <= 1'b0;
             end
         end
     end

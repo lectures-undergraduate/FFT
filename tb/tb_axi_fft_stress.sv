@@ -90,6 +90,7 @@ module tb_axi_fft_stress;
     integer cnt_ev_in_halt;
     integer cnt_status_valid;
     integer cnt_status_nonzero;
+    reg [7:0] status_hist [0:15];
 
     always @(posedge aclk) begin
         if (!aresetn) begin
@@ -132,6 +133,8 @@ module tb_axi_fft_stress;
             if (event_tlast_missing)        cnt_ev_tlast_missing    <= cnt_ev_tlast_missing + 1;
             if (event_data_in_channel_halt) cnt_ev_in_halt          <= cnt_ev_in_halt + 1;
             if (m_axis_status_tvalid) begin
+                if (cnt_status_valid < 16)
+                    status_hist[cnt_status_valid] <= m_axis_status_tdata;
                 cnt_status_valid <= cnt_status_valid + 1;
                 if (m_axis_status_tdata !== 8'h00)
                     cnt_status_nonzero <= cnt_status_nonzero + 1;
@@ -572,6 +575,104 @@ module tb_axi_fft_stress;
         capture_active = 1'b0;
         #(CLK_PERIOD * 5);
         check_against_golden(64, 5, "TEST 7: Mid-Frame Reset Recovery N=64", ok);
+
+        // ---------------------------------------------------------------------
+        // TEST 8: Mid-Frame Config Switching (send N=64 config during N=256 frame)
+        //   Current N=256 frame must complete cleanly with 0 TLAST errors,
+        //   then N=64 config applies at frame boundary and produces clean N=64 output!
+        // ---------------------------------------------------------------------
+        $display("\n[TEST 8] Mid-Frame Config Switching (N=256 -> N=64 queued mid-frame)");
+        apply_reset();
+        cur_N = 256;
+        send_config(5'd8, 10'h3FF, 1'b1);
+        $readmemh("data/input_gaussian_256.hex", test_in);
+        // Send N=256 frame, injecting N=64 config on sample 100!
+        for (i = 0; i < 256; i = i + 1) begin
+            @(posedge aclk);
+            #1;
+            s_axis_data_tvalid = 1'b1;
+            s_axis_data_tdata  = test_in[i];
+            s_axis_data_tlast  = (i == 255);
+            if (i == 100) begin
+                s_axis_config_tvalid = 1'b1;
+                s_axis_config_tdata  = {5'd6, 10'h3FF, 1'b1};
+            end else begin
+                s_axis_config_tvalid = 1'b0;
+            end
+            while (!s_axis_data_tready) @(posedge aclk);
+        end
+        @(posedge aclk);
+        #1;
+        s_axis_data_tvalid   = 1'b0;
+        s_axis_data_tlast    = 1'b0;
+        s_axis_config_tvalid = 1'b0;
+        #(CLK_PERIOD * 2);
+
+        // Now stream N=64 frames (no reset, no second config!) and verify exact N=64 output
+        cur_N = 64;
+        cap_meta_errors = 0;
+        captured_cnt = 0;
+        $readmemh("data/input_gaussian_64.hex", test_in);
+        $readmemh("data/golden_gaussian_64.hex", golden_ref);
+        capture_active = 1'b1;
+        stream_frames(64, 2, 0);
+        timeout_cnt = 0;
+        while (captured_cnt < 64 && timeout_cnt < 500) begin
+            @(posedge aclk);
+            timeout_cnt = timeout_cnt + 1;
+        end
+        capture_active = 1'b0;
+        #(CLK_PERIOD * 5);
+        if (cnt_ev_tlast_unexpected == 0 && cnt_ev_tlast_missing == 0 && captured_cnt >= 64) begin
+            check_against_golden(64, 5, "TEST 8: Mid-Frame Config Switch N=256->64", ok);
+        end else begin
+            $display("  [FAIL] TEST 8: Mid-frame switch error (unexp=%0d, miss=%0d, cap=%0d)",
+                     cnt_ev_tlast_unexpected, cnt_ev_tlast_missing, captured_cnt);
+            fail_cnt = fail_cnt + 1;
+        end
+
+        // ---------------------------------------------------------------------
+        // TEST 9: Back-to-Back Per-Frame Overflow Isolation (No Cross-Frame Leakage)
+        //   Stream 4 consecutive N=64 unscaled frames:
+        //     Frame 0: quiet (1, 0)       -> status MUST be 0x00
+        //     Frame 1: overflow (-32768)  -> status MUST be 0x01
+        //     Frame 2: quiet (1, 0)       -> status MUST be 0x00
+        //     Frame 3: dummy flush frame
+        // ---------------------------------------------------------------------
+        $display("\n[TEST 9] Back-to-Back Per-Frame Overflow Isolation (status=[0, 1, 0])");
+        apply_reset();
+        cur_N = 64;
+        send_config(5'd6, 10'h000, 1'b1); // Unscaled
+        for (k = 0; k < 4; k = k + 1) begin
+            for (i = 0; i < 64; i = i + 1) begin
+                @(posedge aclk);
+                #1;
+                s_axis_data_tvalid = 1'b1;
+                s_axis_data_tdata  = (k == 1) ? {16'sh8000, 16'sh8000} : {16'sd0, 16'sd1};
+                s_axis_data_tlast  = (i == 63);
+                while (!s_axis_data_tready) @(posedge aclk);
+            end
+        end
+        @(posedge aclk);
+        #1;
+        s_axis_data_tvalid = 1'b0;
+        s_axis_data_tlast  = 1'b0;
+        timeout_cnt = 0;
+        while (cnt_status_valid < 3 && timeout_cnt < 500) begin
+            @(posedge aclk);
+            timeout_cnt = timeout_cnt + 1;
+        end
+        #(CLK_PERIOD * 5);
+        $display("  [INFO] Back-to-back frame status sequence: [%02h, %02h, %02h] (total=%0d)",
+                 status_hist[0], status_hist[1], status_hist[2], cnt_status_valid);
+        if (cnt_status_valid >= 3 && status_hist[0] == 8'h00 && status_hist[1] == 8'h01 && status_hist[2] == 8'h00) begin
+            $display("  [PASS] TEST 9: Per-Frame Overflow Isolation Verified (zero cross-frame leakage)");
+            pass_cnt = pass_cnt + 1;
+        end else begin
+            $display("  [FAIL] TEST 9: Cross-frame overflow leakage! Expected [00, 01, 00], got [%02h, %02h, %02h]",
+                     status_hist[0], status_hist[1], status_hist[2]);
+            fail_cnt = fail_cnt + 1;
+        end
 
         // =====================================================================
         // Summary
