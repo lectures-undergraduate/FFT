@@ -1,4 +1,4 @@
-#include <stdio.h>
+﻿#include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
@@ -53,6 +53,43 @@ static double   ref_i[MAX_N];
 static XAxiDma AxiDma;
 static int     active_n = 1024;
 static uint8_t active_nfft_code = 10;
+
+// =========================================================================
+// Clock detection from Zynq SLCR registers (PS_CLK = 33.333 MHz on Zybo Z7)
+//   XTime (ARM Global Timer) is clocked by CPU_3x2x = CPU_6x4x / 2.
+//   FCLK0 (PL fabric clock driving axi_fft_0) = PLL / DIVISOR0 / DIVISOR1.
+// =========================================================================
+static double g_cpu_hz   = 666666666.7;
+static double g_gt_hz    = 333333333.3;
+static double g_fclk0_hz = 100000000.0;
+
+static void detect_clocks(void) {
+    const double ps_clk = 33333333.3;
+    double arm_pll = ps_clk * (double)((Xil_In32(0xF8000100) >> 12) & 0x7F);
+    double ddr_pll = ps_clk * (double)((Xil_In32(0xF8000104) >> 12) & 0x7F);
+    double io_pll  = ps_clk * (double)((Xil_In32(0xF8000108) >> 12) & 0x7F);
+
+    u32 arm_clk = Xil_In32(0xF8000120);
+    u32 a_src   = (arm_clk >> 4) & 0x3;           // 0/1: ARM PLL, 2: DDR PLL, 3: IO PLL
+    u32 a_div   = (arm_clk >> 8) & 0x3F;
+    double a_pll = (a_src == 2) ? ddr_pll : (a_src == 3) ? io_pll : arm_pll;
+    if (a_div) { g_cpu_hz = a_pll / (double)a_div; g_gt_hz = g_cpu_hz / 2.0; }
+
+    u32 f0     = Xil_In32(0xF8000170);
+    u32 f_src  = (f0 >> 4) & 0x3;                 // 0/1: IO PLL, 2: ARM PLL, 3: DDR PLL
+    u32 f_div0 = (f0 >> 8) & 0x3F;
+    u32 f_div1 = (f0 >> 20) & 0x3F;
+    double f_pll = (f_src == 2) ? arm_pll : (f_src == 3) ? ddr_pll : io_pll;
+    if (f_div0 && f_div1) g_fclk0_hz = f_pll / (double)f_div0 / (double)f_div1;
+}
+
+static inline double ticks_to_us(XTime t0, XTime t1) {
+    return 1.0e6 * (double)(t1 - t0) / g_gt_hz;
+}
+
+static inline double core_us(int n) {   // Ideal core streaming time: 1 sample / FCLK0 cycle
+    return 1.0e6 * (double)n / g_fclk0_hz;
+}
 
 // =========================================================================
 // Fast O(N log N) Floating-Point Reference FFT / IFFT (scaled by 1/N)
@@ -167,8 +204,7 @@ static int run_fft_dma_2frame(int n, cplx16_t *data_frame, cplx16_t *flush_frame
     Xil_DCacheInvalidateRange((UINTPTR)out_frame, bytes);
 
     if (elapsed_us) {
-        // Verified 1:1 against 100 MHz ILA cycle count (3310 cycles = 33.10 us for N=1024 2-frame DMA)
-        *elapsed_us = 1.0e6 * (double)(t1 - t0) / 100000000.0;
+        *elapsed_us = ticks_to_us(t0, t1);   // Global Timer @ CPU_3x2x (detected from SLCR)
     }
     return XST_SUCCESS;
 }
@@ -220,8 +256,7 @@ static int run_fft_dma_back2back_pair(int n, cplx16_t *tx_3frames, cplx16_t *rx_
     Xil_DCacheInvalidateRange((UINTPTR)rx_2frames, 2 * frame_bytes);
 
     if (elapsed_us) {
-        // Verified 1:1 against 100 MHz ILA cycle count (3310 cycles = 33.10 us for N=1024 2-frame DMA)
-        *elapsed_us = 1.0e6 * (double)(t1 - t0) / 100000000.0;
+        *elapsed_us = ticks_to_us(t0, t1);   // Global Timer @ CPU_3x2x (detected from SLCR)
     }
     return XST_SUCCESS;
 }
@@ -299,12 +334,21 @@ static void run_and_verify(const char *name, uint8_t nfft_code, int n, uint8_t f
     double mse_db = calc_mse_and_peak(rx_buf, ref_r, ref_i, n, &peak_bin, &max_err);
     const char *verdict = (mse_db <= -40.0) ? "PASS" : "FAIL";
 
-    printf("  [%s] %-28s | N=%4d | Peak=%4d | MSE=%7.2f dB | Time=%6.2f us\r\n",
-           verdict, name, n, peak_bin, mse_db, elapsed_us);
+    printf("  [%s] %-28s | N=%4d | Peak=%4d | MSE=%7.2f dB | DMA=%6.2f us | Core=%5.2f us\r\n",
+           verdict, name, n, peak_bin, mse_db, elapsed_us, core_us(n));
+}
+
+static void print_time_legend(void) {
+    printf("  Clocks (SLCR): CPU=%.2f MHz | GlobalTimer(XTime)=%.2f MHz | FCLK0(PL)=%.2f MHz\r\n",
+           g_cpu_hz / 1e6, g_gt_hz / 1e6, g_fclk0_hz / 1e6);
+    printf("  DMA  = PS wall-clock: S2MM arm -> MM2S data frame + MM2S flush frame -> S2MM done\r\n");
+    printf("         (2 input frames + pipeline latency + PS DMA setup/polling; excludes MSE & UART)\r\n");
+    printf("  Core = N / FCLK0 = ideal FFT core streaming time per frame (1 sample/clock)\r\n");
 }
 
 static void run_full_7_suite(void) {
     printf("\r\n--- Running 7-Test Hardware Verification Suite ---\r\n");
+    print_time_legend();
     run_and_verify("1. Impulse (N=1024)",          10, 1024, 1, 0);
     run_and_verify("2. Constant DC (N=1024)",      10, 1024, 1, 1);
     run_and_verify("3. 4-Tone (N=1024)",           10, 1024, 1, 2);
@@ -364,10 +408,10 @@ static void cmd_custom_tone(int *ks, int num_k, int fwd_inv) {
     compute_ref_fft_scaled(tx_buf, n, fwd_inv, div_s, ref_r, ref_i);
     double mse_db = calc_mse_and_peak(rx_buf, ref_r, ref_i, n, &peak_bin, &max_err);
 
-    printf("\r\n[%s] Custom %s (N=%d, Config=0x%04X, fwd_inv=%d) | MSE=%6.2f dB | MaxErr=%.2f LSB | Time=%.2f us\r\n",
+    printf("\r\n[%s] Custom %s (N=%d, Config=0x%04X, fwd_inv=%d) | MSE=%6.2f dB | MaxErr=%.2f LSB | DMA=%.2f us | Core=%.2f us\r\n",
            (mse_db <= -40.0) ? "PASS" : "FAIL",
            fwd_inv ? "FFT TONE" : "IFFT TONE",
-           n, (unsigned)cfg_word, fwd_inv, mse_db, max_err, elapsed_us);
+           n, (unsigned)cfg_word, fwd_inv, mse_db, max_err, elapsed_us, core_us(n));
 
     if (fwd_inv) {
         printf("  Requested k bins & Mirror (N-k) Hardware Outputs (TDATA = {Im, Re}):\r\n");
@@ -434,10 +478,13 @@ static void cmd_continuous_frames(int total_frames, int fwd_inv) {
     printf("\r\n[%s] Continuous Back-to-Back %s (N=%d, fwd_inv=%d)\r\n",
            (pass_frames == actual_frames) ? "PASS" : "FAIL",
            fwd_inv ? "FFT" : "IFFT", n, fwd_inv);
-    printf("  Frames: %d/%d PASS | Inter-Frame Input Gap: 0 cycles (Zero-Bubble MM2S Burst)\r\n",
-           pass_frames, actual_frames);
-    printf("  Worst MSE: %6.2f dB | Total: %.2f us | Avg/Frame: %.2f us | Eff: %.2f MS/s (Peak: 100.0 MS/s)\r\n",
-           worst_mse, total_us, avg_frame_us, throughput_msps);
+    printf("  Frames: %d/%d PASS | Worst MSE: %6.2f dB\r\n", pass_frames, actual_frames, worst_mse);
+    printf("  MM2S  : %d transfers x [data, data, flush] = %d input frames (each transfer = one 3N-sample burst)\r\n",
+           pairs, pairs * 3);
+    printf("  System: DMA total %.2f us | %.2f us per output frame | %.2f MS/s (PS simple-mode DMA + polling)\r\n",
+           total_us, avg_frame_us, throughput_msps);
+    printf("  Core  : %.2f us per frame | %.1f MS/s (1 sample/clock @ FCLK0) -- gaps: see ILA slot_0 TVALID/TREADY\r\n",
+           core_us(n), g_fclk0_hz / 1e6);
 }
 
 static void print_help(void) {
@@ -492,6 +539,7 @@ int main(void) {
     XAxiDma_IntrDisable(&AxiDma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DEVICE_TO_DMA);
 
     printf("[OK] AXI DMA & AXI GPIO initialized. Running Hardware FFT Suite...\r\n");
+    detect_clocks();
     run_full_7_suite();
     print_help();
 
