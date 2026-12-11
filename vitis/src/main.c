@@ -1,4 +1,39 @@
 #include "xaxidma_fft.h"
+#ifdef __arm__
+#include "xil_io.h"
+#include "sleep.h"
+#endif
+
+// AXI GPIO Base Address (Zybo Z7-20 design_1: Ch1=config_tdata[15:0], Ch2[0]=tvalid, Ch2[1]=soft_rst)
+#ifndef XPAR_AXI_GPIO_0_BASEADDR
+#define XPAR_AXI_GPIO_0_BASEADDR 0x41200000U
+#endif
+#define GPIO_CH1_DATA (XPAR_AXI_GPIO_0_BASEADDR + 0x00U)
+#define GPIO_CH1_TRI  (XPAR_AXI_GPIO_0_BASEADDR + 0x04U)
+#define GPIO_CH2_DATA (XPAR_AXI_GPIO_0_BASEADDR + 0x08U)
+#define GPIO_CH2_TRI  (XPAR_AXI_GPIO_0_BASEADDR + 0x0CU)
+
+static void fft_config_runtime(int n, uint16_t scale_sch, int fwd_inv) {
+#ifdef __arm__
+    uint32_t nfft_code = (n == 64) ? 6U : (n == 256) ? 8U : 10U;
+    uint32_t cfg_word  = ((nfft_code & 0x1FU) << 11) |
+                         (((uint32_t)scale_sch & 0x3FFU) << 1) |
+                         ((uint32_t)(fwd_inv & 1));
+    Xil_Out32(GPIO_CH1_TRI,  0x00000000U);
+    Xil_Out32(GPIO_CH2_TRI,  0x00000000U);
+    // Soft reset pulse on GPIO2[1] then latch config on GPIO2[0]
+    Xil_Out32(GPIO_CH2_DATA, 0x00000002U);
+    usleep(10);
+    Xil_Out32(GPIO_CH2_DATA, 0x00000000U);
+    usleep(10);
+    Xil_Out32(GPIO_CH1_DATA, cfg_word);
+    Xil_Out32(GPIO_CH2_DATA, 0x00000001U);
+    usleep(2);
+    Xil_Out32(GPIO_CH2_DATA, 0x00000000U);
+#else
+    (void)n; (void)scale_sch; (void)fwd_inv;
+#endif
+}
 
 int main() {
     printf("=========================================================================\n");
@@ -32,6 +67,7 @@ int main() {
 
     for (int s = 0; s < num_sizes; s++) {
         int n = test_sizes[s];
+        fft_config_runtime(n, 0x3FF, 1); // Configure FFT size N (1024/256/64), Forward, full scaling
         printf("\n*************************************************************************\n");
         printf(" >>> RUNNING DMA EVALUATION FOR FFT SIZE N = %d\n", n);
         printf("*************************************************************************\n");
