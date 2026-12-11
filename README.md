@@ -6,7 +6,7 @@
 [![Architecture](https://img.shields.io/badge/Architecture-Radix--2%5E2%20SDF%20(10--Stage)-green.svg)](#3-architecture--theory)
 [![Throughput](https://img.shields.io/badge/Throughput-1%20Sample%2FClock%20(100%25%20Continuous%20Streaming)-brightgreen.svg)](#5-throughput--streaming-performance)
 [![Normalized MSE](https://img.shields.io/badge/Gaussian%20Noise%20MSE--49.39%20dB%20(Target%20%E2%89%A4%20--40%20dB)-purple.svg)](#4-fixed-point-design--quantization-error-evaluation)
-[![Fmax](https://img.shields.io/badge/STA%20Fmax-135.15%20MHz%20(Speed%20Grade%20--1)-orange.svg)](#6-static-timing-analysis-sta--timing-closure)
+[![Fmax](https://img.shields.io/badge/STA%20Fmax-108.14%20MHz%20(Standalone)%20%7C%20103.98%20MHz%20(SoC)-orange.svg)](#6-static-timing-analysis-sta--timing-closure)
 [![Verification](https://img.shields.io/badge/Verification-UVM%201.2%20PASSED%20(0%20Errors)-success.svg)](#7-multi-level-verification-framework)
 
 ---
@@ -31,8 +31,8 @@
    - Digilent Zybo Z7 (XC7Z020-1CLG400C) 환경에서 ARM Cortex-A9 PS와 AXI DMA(MM2S/S2MM Simple DMA Mode)를 통해 DDR3 메모리와 고속 루프백 전송을 수행하는 베어메탈 드라이버를 완비하였습니다.
 6. **극대화된 FPGA 리소스 효율성**:
    - 복소 곱셈기를 단 4개(16 DSP48E1 슬라이스, 7.27%)로 제한하고, 지연 라인을 순수 동기 SRLC32E로 추론하여 Block RAM 소모 0개, Slice FF 1,828개(1.72%), Slice LUT 6,936개(13.04%)로 초경량 구현을 달성하였습니다.
-7. **최대 동작 주파수 $F_{max} = 135.15\text{ MHz}$**:
-   - 배치 배선 후(Post-Implementation) Static Timing Analysis를 통해 속도 등급 -1 실리콘에서 $135.15\text{ MHz}$를 달성하였으며, 100 MHz 동작 시 $+2.60\text{ ns}$의 넉넉한 셋업 타이밍 마진을 확보하였습니다.
+7. **최대 동작 주파수 $F_{max} = 108.14\text{ MHz}$ (단독 `axi_fft_top`) / $103.98\text{ MHz}$ (Zynq SoC + System ILA)**:
+   - 최종 RTL 기준 Vivado 2025.2 Post-Route STA에서 단독 `axi_fft_top` $F_{max} = 108.14\text{ MHz}$ ($WHS = +0.038\text{ ns}$), 전체 Zynq SoC (`design_1_wrapper`, System ILA 포함) 100 MHz 타겟에서 $WNS = +0.383\text{ ns}$, $WHS = +0.033\text{ ns}$ (Failing Endpoints 0건)를 달성하였습니다.
 
 ---
 
@@ -42,7 +42,7 @@
 | :--- | :--- | :--- | :---: |
 | **1. Fixed-point MSE** | 정규분포 가우시안 노이즈 입력 시 $\text{MSE} \le -40\text{ dB}$ 필수 | 16-bit Q1.15 고정소수점, Round-Half-Up & Saturation | **-49.39 dB ($N=1024$) (초과 달성)** |
 | **2. Throughput** | $\ge \text{Input Sample Rate}$, 연속 블록 간 정지 시간 평가 | 1 sample / clock cycle, 지연 버블 없음 | **100% Throughput (Zero Bubble)** |
-| **3. 최대 동작 클록** | Static Timing Analysis(STA)를 통한 $F_{max}$ 명시 | Vivado STA Post-Route 완료 | **$F_{max} = 135.15\text{ MHz}$ (Hold $+0.046\text{ ns}$)** |
+| **3. 최대 동작 클록** | Static Timing Analysis(STA)를 통한 $F_{max}$ 명시 | Vivado 2025.2 STA Post-Route 완료 | **단독 $108.14\text{ MHz}$ / SoC $103.98\text{ MHz}$ ($WNS +0.383\text{ ns}$ @ 100 MHz)** |
 | **4. 사용된 인터페이스** | DMA 사용 필수, 내부/외부 고난도 인터페이스 명시 | AXI4-Stream Data, Config, Status, Event Flags, AXI-Lite, AXI HP0 DMA | **DMA 연동 완료 (고난도 AXI4 인터페이스)** |
 | **5. 기본 성능 규격** | 1) 최대 FFT Size $\ge 1024$<br>2) 가변 FFT Size 동적 설정 가능<br>3) Natural Order 출력 필수 | 1) $N_{max} = 1024$<br>2) $N \in \{64, 256, 1024\}$ 런타임 제어<br>3) Ping-Pong 분산 RAM 내장 ($k=0..N-1$) | **모든 기본 규격 100% 충족** |
 | **6. 최소 4대 테스트 시나리오**| 1) Impulse<br>2) Constant (DC)<br>3) 4-Tone 신호<br>4) 복소 가우시안 노이즈 | 4대 시나리오 벡터 전수 생성 및 회귀 테스트 통과 | **4대 시나리오 전수 통과 (≤ 5 LSB 오차 내 일치)** |
@@ -123,7 +123,7 @@ $$\text{MSE} = 10 \log_{10} \left( \frac{\frac{1}{N} \sum_{k=0}^{N-1} |X(k) - \h
   - $N$개의 샘플로 이루어진 연속 프레임들이 `s_axis_data_tvalid`를 항상 1로 유지한 채 쉬지 않고 연속 인가되어도 파이프라인 정체 없이 100% 처리됩니다.
 - **처리 대역폭 (Throughput Bandwidth)**:
   - @ 100 MHz (기본 PL 클록): **100 MSamples/s (400 MB/s)**
-  - @ 135.15 MHz (최대 동작 클록 $F_{max}$): **135.15 MSamples/s (540.6 MB/s)**
+  - @ 108.14 MHz (단독 `axi_fft_top` 최대 동작 클록 $F_{max}$): **108.14 MSamples/s (432.6 MB/s)**
 
 ---
 
@@ -134,10 +134,10 @@ AMD Zynq-7000 XC7Z020-1CLG400C (Zybo Z7-20) 디바이스에서 Vivado 종합 및
 | 항목 (Parameter) | 수치 (Value) | 단위 (Unit) | 설명 |
 | :--- | :---: | :---: | :--- |
 | **Target Clock Constraint ($T_{clk}$)** | 6.666 | ns | 150.0 MHz 타깃 제약 조건 |
-| **Worst Negative Slack (WNS)** | -0.733 | ns | 150 MHz 기준 Setup Slack |
+| **Worst Negative Slack (WNS)** | -2.580 (단독 @150MHz) / +0.383 (SoC @100MHz) | ns | Vivado 2025.2 최종 RTL Post-Route STA |
 | **Worst Hold Slack (WHS)** | **+0.046** | ns | **Hold Timing 위반 전혀 없음 (양수 마진)** |
 | **Achieved Minimum Period ($T_{min}$)** | **7.399** | ns | $T_{clk} - \text{WNS}$ |
-| **최대 동작 클록 주파수 ($F_{max}$)** | **135.15** | **MHz** | 속도 등급 -1 실리콘 실측 $F_{max}$ |
+| **최대 동작 클록 주파수 ($F_{max}$)** | **108.14 (단독) / 103.98 (SoC)** | **MHz** | 속도 등급 -1 실리콘 Vivado 2025.2 실측 $F_{max}$ |
 | **Zynq 표준 클록 100 MHz 마진** | **+2.601** | **ns** | 100 MHz 동작 시 넉넉한 셋업 타이밍 마진 |
 
 ---

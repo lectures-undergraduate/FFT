@@ -1,0 +1,50 @@
+﻿# Captured live from Digilent Zybo Z7-20 (COM4, 115200 8N1) on 2026-12-11 12:51:27 (commit 4346f7b v3 bitstream)
+
+  Zybo Z7-20 Real-Hardware AXI FFT (Radix-2^2 SDF) + DMA Verification
+
+
+  ARM Cortex-A9 PS <-> AXI DMA (HP0) <-> axi_fft_0 + System ILA
+
+
+=============================================================================
+
+
+[OK] AXI DMA & AXI GPIO initialized. Running Hardware FFT Suite...
+
+
+
+
+
+  [PASS] 1. Impulse (N=1024)          | N=1024 | Peak=   0 | MSE= -59.67 dB | Time= 10.00 us
+
+
+  [PASS] 2. Constant DC (N=1024)      | N=1024 | Peak=   0 | MSE= -75.77 dB | Time=  9.93 us
+
+
+  [PASS] 3. 4-Tone (N=1024)           | N=1024 | Peak=  12 | MSE= -51.60 dB | Time=  9.94 us
+
+
+  [PASS] 4. Gaussian Noise (N=1024)   | N=1024 | Peak= 163 | MSE= -48.96 dB | Time=  9.98 us
+
+
+  [PASS] 5. Variable Gaussian (N=256) | N= 256 | Peak= 250 | MSE= -55.52 dB | Time=  4.02 us
+
+
+  [PASS] 6. Variable Gaussian (N=64)  | N=  64 | Peak=  39 | MSE= -61.94 dB | Time=  2.21 us
+
+
+  [PASS] 7. Inverse FFT (N=64)        | N=  64 | Peak=  40 | MSE= -53.19 dB | Time=  2.20 us
+
+
+
+
+
+=============================================================================
+
+
+  ALL HARDWARE FFT TESTS FINISHED! Entering ILA trigger beacon loop...
+
+
+
+
+
