@@ -10,12 +10,12 @@
    </db_ref_list>
    <zoom_setting>
       <ZoomStartTime time="0"></ZoomStartTime>
-      <ZoomEndTime time="200"></ZoomEndTime>
-      <Cursor1Time time="2,460"></Cursor1Time>
+      <ZoomEndTime time="4,835"></ZoomEndTime>
+      <Cursor1Time time="0"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="382"></NameColumnWidth>
-      <ValueColumnWidth column_width="108"></ValueColumnWidth>
+      <ValueColumnWidth column_width="103"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="12" />
    <wave_markers>
@@ -205,7 +205,7 @@
       <obj_property name="ElementShortName">FFT_In_Real[15:0]</obj_property>
       <obj_property name="ObjectShortName">FFT_In_Real[15:0]</obj_property>
       <obj_property name="Radix">HEXRADIX</obj_property>
-      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
       <obj_property name="CellHeight">100</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
    </wvobject>
@@ -213,8 +213,8 @@
       <obj_property name="DisplayName">FullPathName</obj_property>
       <obj_property name="ElementShortName">FFT_Out_Real[15:0]</obj_property>
       <obj_property name="ObjectShortName">FFT_Out_Real[15:0]</obj_property>
-      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
-      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
       <obj_property name="CellHeight">100</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="isExpanded"></obj_property>
@@ -232,7 +232,7 @@
       <obj_property name="DisplayName">FullPathName</obj_property>
       <obj_property name="ElementShortName">FFT_Out_Real[15:0]</obj_property>
       <obj_property name="ObjectShortName">FFT_Out_Real[15:0]</obj_property>
-      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
       <obj_property name="isExpanded"></obj_property>
