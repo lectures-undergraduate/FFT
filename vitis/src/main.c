@@ -27,6 +27,9 @@ int main() {
         "Scenario 4: Complex Gaussian Noise"
     };
 
+    int total_pass = 0;
+    int total_fail = 0;
+
     for (int s = 0; s < num_sizes; s++) {
         int n = test_sizes[s];
         printf("\n*************************************************************************\n");
@@ -55,21 +58,27 @@ int main() {
 
             if (status != XST_SUCCESS) {
                 printf("[ERROR] DMA Transfer failed for %s!\n", scenario_names[sc]);
+                total_fail++;
                 continue;
             }
+
+            double mse_db = evaluate_normalized_mse(rx_buffer, golden_buffer, n);
+            int pass = (mse_db <= -40.0);
+            if (pass) total_pass++; else total_fail++;
 
             printf("  [%s]\n", scenario_names[sc]);
             printf("    DMA Transfer:   %d samples (%d bytes)\n", n, n * BYTES_PER_SAMPLE);
             printf("    Execution Time: %.2f us\n", elapsed_us);
             printf("    DMA Throughput: %.2f MSamples/s (%.2f MB/s)\n", 
                    throughput_msps, throughput_msps * 4.0);
-            printf("    Hardware Status: SUCCESS (Zero-Bubble Stream Verified)\n");
+            printf("    Normalized MSE: %.2f dB (Target <= -40.0 dB) | Status: %s\n",
+                   mse_db, pass ? "PASS" : "FAIL");
         }
     }
 
     printf("\n=========================================================================\n");
-    printf("  ALL DMA DRIVER TESTS COMPLETED SUCCESSFULLY!\n");
+    printf("  DMA DRIVER SUMMARY: PASS=%d, FAIL=%d\n", total_pass, total_fail);
     printf("=========================================================================\n");
 
-    return 0;
+    return (total_fail == 0) ? 0 : -1;
 }

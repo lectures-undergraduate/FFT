@@ -461,11 +461,13 @@ module tb_axi_fft_stress;
             dc_i = captured[0][31:16];
             $display("  [INFO] Unscaled DC bin[0] = (%0d, %0d) [expected saturated -32768,-32768], m_axis_status nonzero=%0d/%0d",
                      dc_r, dc_i, cnt_status_nonzero, cnt_status_valid);
-            if (dc_r == -16'sd32768 && dc_i == -16'sd32768 && cap_meta_errors == 0) begin
-                $display("  [PASS] TEST 4: Extreme -32768 Saturation Verified (NOTE: status overflow flag=%0d)", cnt_status_nonzero);
+            if (dc_r == -16'sd32768 && dc_i == -16'sd32768 && cap_meta_errors == 0 && cnt_status_nonzero > 0) begin
+                $display("  [PASS] TEST 4: Extreme -32768 Saturation & Overflow Status Verified (status_nonzero=%0d/%0d)",
+                         cnt_status_nonzero, cnt_status_valid);
                 pass_cnt = pass_cnt + 1;
             end else begin
-                $display("  [FAIL] TEST 4: Saturation unexpected! Got (%0d, %0d)", dc_r, dc_i);
+                $display("  [FAIL] TEST 4: Saturation/status mismatch! Got (%0d, %0d), status_nonzero=%0d",
+                         dc_r, dc_i, cnt_status_nonzero);
                 fail_cnt = fail_cnt + 1;
             end
         end

@@ -22,6 +22,6 @@ typedef struct {
     double max_rel_err;
 } fft_metrics_t;
 
-fft_metrics_t evaluate_accuracy(const cplx_double_t *ref, const cplx16_t *fixed, int n, double input_scale);
+fft_metrics_t evaluate_metrics(const cplx_double_t *ref, const cplx16_t *fixed, int n, bool inverse);
 
 #endif // FFT_MODEL_H

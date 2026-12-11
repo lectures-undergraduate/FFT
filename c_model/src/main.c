@@ -10,16 +10,18 @@ void bit_reverse_reorder16(cplx16_t *data, int n);
 
 // Evaluates metrics according to Term Project Guideline formula:
 // 10 * log10( (1/N * sum |X - X_hat|^2) / (1/N * sum |X|^2) )
-fft_metrics_t evaluate_metrics(const cplx_double_t *ref, const cplx16_t *fixed, int n) {
+fft_metrics_t evaluate_metrics(const cplx_double_t *ref, const cplx16_t *fixed, int n, bool inverse) {
     fft_metrics_t m = {0};
     double sum_err_sq = 0.0;
     double sum_sig_sq = 0.0;
     double max_err = 0.0;
+    // Forward fft_float_reference() is unscaled (needs /n to match 0x3FF);
+    // Inverse fft_float_reference() already divides by n, so do not double-scale.
+    double ref_scale = inverse ? 1.0 : (1.0 / (double)n);
 
     for (int i = 0; i < n; i++) {
-        // Ideal double-precision output scaled by N (matching scale schedule 0x3FF)
-        double ref_r = ref[i].r / (double)n;
-        double ref_i = ref[i].i / (double)n;
+        double ref_r = ref[i].r * ref_scale;
+        double ref_i = ref[i].i * ref_scale;
 
         // Fixed-point output Q1.15
         double fix_r = (double)fixed[i].r / 32768.0;
@@ -78,6 +80,7 @@ int main() {
     int N_vals[] = {1024, 256, 64};
     char filename_in[128];
     char filename_out[128];
+    int all_pass = 1;
 
     for (int s = 0; s < 3; s++) {
         int n = N_vals[s];
@@ -100,7 +103,8 @@ int main() {
         }
         fft_float_reference(f_in, f_out, n, false);
         fft_r22sdf_fixed_simulate(fix_in, fix_out, n, 0x3FF, false);
-        fft_metrics_t m_imp = evaluate_metrics(f_out, fix_out, n);
+        fft_metrics_t m_imp = evaluate_metrics(f_out, fix_out, n, false);
+        if (m_imp.mse > -40.0) all_pass = 0;
         printf("[Scenario 1: Impulse Input]\n");
         printf("  Normalized MSE: %6.2f dB | SQNR: %6.2f dB | Max Err: %.6f | %s\n",
                m_imp.mse, m_imp.sqnr_db, m_imp.max_abs_err, (m_imp.mse <= -40.0) ? "PASS" : "FAIL");
@@ -120,7 +124,8 @@ int main() {
         }
         fft_float_reference(f_in, f_out, n, false);
         fft_r22sdf_fixed_simulate(fix_in, fix_out, n, 0x3FF, false);
-        fft_metrics_t m_dc = evaluate_metrics(f_out, fix_out, n);
+        fft_metrics_t m_dc = evaluate_metrics(f_out, fix_out, n, false);
+        if (m_dc.mse > -40.0) all_pass = 0;
         printf("[Scenario 2: Constant / DC Input]\n");
         printf("  Peak Bin 0 Mag: %6d in Q1.15 (Expected ~%d)\n", fix_out[0].r, (int)(0.75 * 32767.0));
         printf("  Normalized MSE: %6.2f dB | SQNR: %6.2f dB | Max Err: %.6f | %s\n",
@@ -150,7 +155,8 @@ int main() {
         }
         fft_float_reference(f_in, f_out, n, false);
         fft_r22sdf_fixed_simulate(fix_in, fix_out, n, 0x3FF, false);
-        fft_metrics_t m_4t = evaluate_metrics(f_out, fix_out, n);
+        fft_metrics_t m_4t = evaluate_metrics(f_out, fix_out, n, false);
+        if (m_4t.mse > -40.0) all_pass = 0;
         printf("[Scenario 3: 4-Tone Composite Input (k=%d, %d, %d, %d)]\n", k1, k2, k3, k4);
         printf("  Normalized MSE: %6.2f dB | SQNR: %6.2f dB | Max Err: %.6f | %s\n",
                m_4t.mse, m_4t.sqnr_db, m_4t.max_abs_err, (m_4t.mse <= -40.0) ? "PASS" : "FAIL");
@@ -186,7 +192,8 @@ int main() {
         }
         fft_float_reference(f_in, f_out, n, false);
         fft_r22sdf_fixed_simulate(fix_in, fix_out, n, 0x3FF, false);
-        fft_metrics_t m_gauss = evaluate_metrics(f_out, fix_out, n);
+        fft_metrics_t m_gauss = evaluate_metrics(f_out, fix_out, n, false);
+        if (m_gauss.mse > -40.0) all_pass = 0;
         printf("[Scenario 4: Complex Gaussian Noise Input (Guideline Primary Eval)]\n");
         printf("  Normalized MSE: %6.2f dB (Target <= -40 dB) | Status: %s\n",
                m_gauss.mse, (m_gauss.mse <= -40.0) ? ">>> PASSED! <<<" : "FAILED");
@@ -202,8 +209,12 @@ int main() {
     }
 
     printf("=========================================================================\n");
-    printf("  ALL 4 TEST SCENARIOS PASSED WITH NORMALIZED MSE <= -40 dB!\n");
+    if (all_pass) {
+        printf("  ALL 4 TEST SCENARIOS PASSED WITH NORMALIZED MSE <= -40 dB!\n");
+    } else {
+        printf("  [ERROR] ONE OR MORE SCENARIOS FAILED (MSE > -40 dB)!\n");
+    }
     printf("=========================================================================\n");
 
-    return 0;
+    return all_pass ? 0 : 1;
 }

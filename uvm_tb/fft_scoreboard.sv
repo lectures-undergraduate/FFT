@@ -26,15 +26,16 @@ class fft_scoreboard extends uvm_scoreboard;
         in_queue.push_back(item_clone);
     endfunction
 
-    // Cooley-Tukey Reference FFT in SystemVerilog
+    // Complex Reference DFT in SystemVerilog (checks both amplitude and phase)
     function void compute_ref_fft(
         input  bit signed [15:0] in_r[1024],
         input  bit signed [15:0] in_i[1024],
-        output real              ref_mag[1024],
+        output real              ref_r[1024],
+        output real              ref_i[1024],
         output int               peak_bin
     );
         real pi = 3.14159265358979323846;
-        real sum_r, sum_i, angle;
+        real sum_r, sum_i, angle, mag;
         real max_mag = -1.0;
         peak_bin = 0;
 
@@ -47,11 +48,11 @@ class fft_scoreboard extends uvm_scoreboard;
                 sum_i += real'(in_r[n]) * $sin(angle) + real'(in_i[n]) * $cos(angle);
             end
             // Scaled by 1/1024 (schedule 0x3FF)
-            sum_r /= 1024.0;
-            sum_i /= 1024.0;
-            ref_mag[k] = $sqrt(sum_r * sum_r + sum_i * sum_i);
-            if (ref_mag[k] > max_mag) begin
-                max_mag = ref_mag[k];
+            ref_r[k] = sum_r / 1024.0;
+            ref_i[k] = sum_i / 1024.0;
+            mag = $sqrt(ref_r[k] * ref_r[k] + ref_i[k] * ref_i[k]);
+            if (mag > max_mag) begin
+                max_mag = mag;
                 peak_bin = k;
             end
         end
@@ -59,7 +60,8 @@ class fft_scoreboard extends uvm_scoreboard;
 
     function void write_out(fft_out_frame_item out_item);
         fft_frame_item in_item;
-        real ref_mag[1024];
+        real ref_r[1024];
+        real ref_i[1024];
         int  gold_peak_bin;
         real dut_mag[1024];
         real dut_max_mag = -1.0;
@@ -67,9 +69,6 @@ class fft_scoreboard extends uvm_scoreboard;
         real signal_pwr = 0.0;
         real noise_pwr = 0.0;
         real sqnr_db;
-        int  max_diff_r = 0;
-        int  max_diff_i = 0;
-        int  bin_mismatches = 0;
         bit  peak_matched;
 
         if (in_queue.size() == 0) begin
@@ -80,13 +79,15 @@ class fft_scoreboard extends uvm_scoreboard;
         in_item = in_queue.pop_front();
         frame_count++;
 
-        // Compute reference spectrum
-        compute_ref_fft(in_item.data_real, in_item.data_imag, ref_mag, gold_peak_bin);
+        // Compute complex reference spectrum (real + imag)
+        compute_ref_fft(in_item.data_real, in_item.data_imag, ref_r, ref_i, gold_peak_bin);
 
-        // Find DUT peak bin and calculate SQNR
+        // Find DUT peak bin and calculate phase-sensitive complex SQNR
         for (int k = 0; k < 1024; k++) begin
             real dr = real'(out_item.out_real[k]);
             real di = real'(out_item.out_imag[k]);
+            real er = dr - ref_r[k];
+            real ei = di - ref_i[k];
             dut_mag[k] = $sqrt(dr * dr + di * di);
 
             if (dut_mag[k] > dut_max_mag) begin
@@ -94,8 +95,8 @@ class fft_scoreboard extends uvm_scoreboard;
                 dut_peak_bin = k;
             end
 
-            signal_pwr += ref_mag[k] * ref_mag[k];
-            noise_pwr  += (dut_mag[k] - ref_mag[k]) * (dut_mag[k] - ref_mag[k]);
+            signal_pwr += ref_r[k] * ref_r[k] + ref_i[k] * ref_i[k];
+            noise_pwr  += er * er + ei * ei;
         end
 
         if (noise_pwr > 1.0e-12)
@@ -103,18 +104,18 @@ class fft_scoreboard extends uvm_scoreboard;
         else
             sqnr_db = 99.99;
 
-        // Verify Peak Bin (real signals have symmetric peaks at k and 1024-k)
+        // Verify Peak Bin and complex SQNR >= 40 dB (phase-sensitive)
         peak_matched = (dut_peak_bin == gold_peak_bin) || 
                        (dut_peak_bin == ((1024 - gold_peak_bin) % 1024));
 
-        if (!peak_matched) begin
-            `uvm_error("FFT_SCB_PEAK", $sformatf("Peak bin mismatch! Golden=%0d (or %0d), DUT=%0d", 
-                       gold_peak_bin, (1024 - gold_peak_bin) % 1024, dut_peak_bin))
+        if (!peak_matched || sqnr_db < 40.0) begin
+            `uvm_error("FFT_SCB_FAIL", $sformatf("Frame %0d mismatch! PeakBin=%0d (Gold=%0d), Complex SQNR=%0.2fdB", 
+                       frame_count, dut_peak_bin, gold_peak_bin, sqnr_db))
             fail_count++;
         end else begin
             pass_count++;
-            `uvm_info("FFT_SCB_PASS", $sformatf("Frame %0d Verified: Type=%s, PeakBin=%0d (Golden=%0d), SQNR=%0.2fdB, TLAST=%s",
-                      frame_count, in_item.frame_type.name(), dut_peak_bin, gold_peak_bin, sqnr_db,
+            `uvm_info("FFT_SCB_PASS", $sformatf("Frame %0d Verified: PeakBin=%0d (Golden=%0d), Complex SQNR=%0.2fdB, TLAST=%s",
+                      frame_count, dut_peak_bin, gold_peak_bin, sqnr_db,
                       out_item.out_last_at_1023 ? "PASS" : "FAIL"), UVM_LOW)
         end
     endfunction

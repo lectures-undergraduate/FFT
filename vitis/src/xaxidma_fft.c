@@ -65,14 +65,22 @@ int run_fft_dma_transfer(int num_points, uint32_t tx_addr, uint32_t rx_addr) {
         return XST_FAILURE;
     }
 
-    // 3. Poll MM2S completion
+    // 3. Poll MM2S completion with timeout
+    int timeout = 10000000;
     while (XAxiDma_Busy(&AxiDmaInstance, XAXIDMA_DMA_TO_DEVICE)) {
-        // Wait
+        if (--timeout <= 0) {
+            xil_printf("[ERROR] MM2S DMA transfer timeout!\r\n");
+            return XST_FAILURE;
+        }
     }
 
-    // 4. Poll S2MM completion
+    // 4. Poll S2MM completion with timeout
+    timeout = 10000000;
     while (XAxiDma_Busy(&AxiDmaInstance, XAXIDMA_DEVICE_TO_DMA)) {
-        // Wait
+        if (--timeout <= 0) {
+            xil_printf("[ERROR] S2MM DMA transfer timeout!\r\n");
+            return XST_FAILURE;
+        }
     }
 
     // Re-invalidate cache so ARM core reads fresh data from DDR
@@ -139,6 +147,25 @@ void prepare_test_vector(fft_scenario_t scenario, int num_points, cplx16_t *tx_b
                 }
             }
             break;
+        }
+    }
+
+    // Populate scaled DFT reference into golden_buf (matches scale_sch = 0x3FF -> 1/N)
+    if (golden_buf != NULL) {
+        for (int k = 0; k < num_points; k++) {
+            double sr = 0.0, si = 0.0;
+            for (int n_idx = 0; n_idx < num_points; n_idx++) {
+                double angle = -2.0 * pi * (double)k * (double)n_idx / (double)num_points;
+                double c = cos(angle), s = sin(angle);
+                double xr = (double)tx_buf[n_idx].r;
+                double xi = (double)tx_buf[n_idx].i;
+                sr += xr * c - xi * s;
+                si += xr * s + xi * c;
+            }
+            sr /= (double)num_points;
+            si /= (double)num_points;
+            golden_buf[k].r = (int16_t)round(sr);
+            golden_buf[k].i = (int16_t)round(si);
         }
     }
 }

@@ -40,12 +40,12 @@
 
 | 평가 항목 | 가이드라인 요구 기준 | 본 프로젝트 구현 사양 | 달성 및 검증 결과 |
 | :--- | :--- | :--- | :---: |
-| **1. Fixed-point MSE** | 정규분포 가우시안 노이즈 입력 시 $\text{MSE} \le -40\text{ dB}$ 필수 | 16-bit Q1.15 고정소수점, Convergent Rounding | **-49.39 dB ($N=1024$) (초과 달성)** |
+| **1. Fixed-point MSE** | 정규분포 가우시안 노이즈 입력 시 $\text{MSE} \le -40\text{ dB}$ 필수 | 16-bit Q1.15 고정소수점, Round-Half-Up & Saturation | **-49.39 dB ($N=1024$) (초과 달성)** |
 | **2. Throughput** | $\ge \text{Input Sample Rate}$, 연속 블록 간 정지 시간 평가 | 1 sample / clock cycle, 지연 버블 없음 | **100% Throughput (Zero Bubble)** |
 | **3. 최대 동작 클록** | Static Timing Analysis(STA)를 통한 $F_{max}$ 명시 | Vivado STA Post-Route 완료 | **$F_{max} = 135.15\text{ MHz}$ (Hold $+0.046\text{ ns}$)** |
 | **4. 사용된 인터페이스** | DMA 사용 필수, 내부/외부 고난도 인터페이스 명시 | AXI4-Stream Data, Config, Status, Event Flags, AXI-Lite, AXI HP0 DMA | **DMA 연동 완료 (고난도 AXI4 인터페이스)** |
 | **5. 기본 성능 규격** | 1) 최대 FFT Size $\ge 1024$<br>2) 가변 FFT Size 동적 설정 가능<br>3) Natural Order 출력 필수 | 1) $N_{max} = 1024$<br>2) $N \in \{64, 256, 1024\}$ 런타임 제어<br>3) Ping-Pong 분산 RAM 내장 ($k=0..N-1$) | **모든 기본 규격 100% 충족** |
-| **6. 최소 4대 테스트 시나리오**| 1) Impulse<br>2) Constant (DC)<br>3) 4-Tone 신호<br>4) 복소 가우시안 노이즈 | 4대 시나리오 벡터 전수 생성 및 회귀 테스트 통과 | **4대 시나리오 전수 통과 (Exact Bit Match)** |
+| **6. 최소 4대 테스트 시나리오**| 1) Impulse<br>2) Constant (DC)<br>3) 4-Tone 신호<br>4) 복소 가우시안 노이즈 | 4대 시나리오 벡터 전수 생성 및 회귀 테스트 통과 | **4대 시나리오 전수 통과 (≤ 5 LSB 오차 내 일치)** |
 | **7. 검증 환경** | C 고정소수점 모델, RTL 시뮬레이션, UVM 검증 | C Fixed Simulator, XSim Testbench, UVM 1.2 SystemVerilog | **UVM 1.2 통과 (`0 Errors, 0 Fatals`)** |
 | **8. 제출 패키징** | 6대 독립 폴더 분류 후 7-zip 압축 제출 | 1~5 폴더 완비 및 `Term_Project_FFT_Submission.7z` 생성 | **가이드라인 양식 100% 일치** |
 
@@ -207,7 +207,7 @@ flowchart LR
    - 4대 시나리오 $\times$ 3개 크기 ($N=1024, 256, 64$) 전수 통과 (MSE $\le -40\text{ dB}$).
 2. **Level 2: RTL Behavioral Testbench (`tb/tb_axi_fft.v`)**
    - Vivado XSim 환경에서 C 골든 hex 벡터와 RTL 출력 hex 벡터 간 비트 단위 자동 비교.
-   - 6대 회귀 시나리오 100% Exact Bit Match 통과.
+   - 6대 회귀 시나리오 전수 통과 (허용오차 ≤ 5 LSB; 스트레스 TB 7/7 통과).
 3. **Level 3: UVM 1.2 표준 검증 환경 (`uvm_tb/run_uvm.bat`)**
    - SystemVerilog UVM Sequence, Driver, Monitor, Scoreboard 기반 트랜잭션 단위 비동기 패킷 검증.
    - 통과 결과: `UVM_ERROR : 0`, `UVM_FATAL : 0`.
@@ -269,16 +269,14 @@ cd submission/1_High_Level_Simulator
 run('matlab_fft_verify.m')
 ```
 
-### RTL Behavioral 시뮬레이션 실행 (Vivado XSim)
-```bash
-cd tb
-./run_sim.bat
+### RTL Behavioral 시뮬레이션 실행 (Vivado XSim, Windows)
+```cmd
+tb\run_sim.bat
 ```
 
-### UVM 1.2 검증 실행
-```bash
-cd uvm_tb
-./run_uvm.bat
+### UVM 1.2 검증 실행 (Windows)
+```cmd
+uvm_tb\run_uvm.bat
 ```
 
 ### Vivado Zynq 프로젝트 열기

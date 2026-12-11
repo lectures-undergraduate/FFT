@@ -16,7 +16,8 @@ module complex_mult (
     
     // Outputs (Q1.15)
     output reg  signed [15:0] pr,
-    output reg  signed [15:0] pi
+    output reg  signed [15:0] pi,
+    output reg                ovf
 );
 
     // Stage 1: Multiplications (Infers DSP48E1 slices)
@@ -71,13 +72,18 @@ module complex_mult (
         end
     endfunction
 
+    wire ovf_comb = (shifted_real > 18'sh07FFF) || (shifted_real < -18'sh08000) ||
+                    (shifted_imag > 18'sh07FFF) || (shifted_imag < -18'sh08000);
+
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            pr <= 16'd0;
-            pi <= 16'd0;
+            pr  <= 16'd0;
+            pi  <= 16'd0;
+            ovf <= 1'b0;
         end else if (clk_en) begin
-            pr <= sat16(shifted_real);
-            pi <= sat16(shifted_imag);
+            pr  <= sat16(shifted_real);
+            pi  <= sat16(shifted_imag);
+            ovf <= ovf_comb;
         end
     end
 

@@ -14,7 +14,8 @@ module r22sdf_bf2i #(
     input  wire signed [15:0]    din_imag,
     output reg                   dout_valid,
     output reg  signed [15:0]    dout_real,
-    output reg  signed [15:0]    dout_imag
+    output reg  signed [15:0]    dout_imag,
+    output reg                   ovf
 );
 
     localparam ADDR_BITS = $clog2(2 * DELAY);
@@ -72,6 +73,13 @@ module r22sdf_bf2i #(
     wire signed [15:0] diff_r_scaled = scale_round(diff_real, scale);
     wire signed [15:0] diff_i_scaled = scale_round(diff_imag, scale);
 
+    wire ovf_comb = (!scale) && (
+        (sum_real  > 17'sh07FFF) || (sum_real  < -17'sh08000) ||
+        (sum_imag  > 17'sh07FFF) || (sum_imag  < -17'sh08000) ||
+        (diff_real > 17'sh07FFF) || (diff_real < -17'sh08000) ||
+        (diff_imag > 17'sh07FFF) || (diff_imag < -17'sh08000)
+    );
+
     always @(*) begin
         if (is_bf_in) begin
             buf_in_real = diff_r_scaled;
@@ -91,7 +99,9 @@ module r22sdf_bf2i #(
             dout_valid <= 1'b0;
             dout_real  <= 16'd0;
             dout_imag  <= 16'd0;
+            ovf        <= 1'b0;
         end else if (clk_en) begin
+            ovf <= 1'b0;
             if (din_valid) begin
                 // Update fill status
                 if (!started) begin
@@ -111,6 +121,7 @@ module r22sdf_bf2i #(
                     if (is_bf_in) begin
                         dout_real <= sum_r_scaled;
                         dout_imag <= sum_i_scaled;
+                        ovf       <= ovf_comb;
                     end else begin
                         dout_real <= mem_real;
                         dout_imag <= mem_imag;

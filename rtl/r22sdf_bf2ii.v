@@ -20,7 +20,8 @@ module r22sdf_bf2ii #(
     
     // Twiddle interface for subsequent complex multiplier
     output reg  [9:0]            twiddle_addr,
-    output reg                   twiddle_en
+    output reg                   twiddle_en,
+    output reg                   ovf
 );
 
     localparam TOTAL_PERIOD = 4 * DELAY;
@@ -37,8 +38,12 @@ module r22sdf_bf2ii #(
     // Pre-rotation for butterfly input if need_rot (b=2)
     // FFT:  (r + j*i) * (-j) = i - j*r
     // IFFT: (r + j*i) * (+j) = -i + j*r
-    wire signed [15:0] rot_din_real = fwd_inv ? din_imag  : (-din_imag);
-    wire signed [15:0] rot_din_imag = fwd_inv ? (-din_real) : din_real;
+    // Saturate -32768 negation to +32767 to prevent 16-bit wrap-around
+    wire signed [15:0] neg_din_real = (din_real == -16'sh8000) ? 16'sh7FFF : (-din_real);
+    wire signed [15:0] neg_din_imag = (din_imag == -16'sh8000) ? 16'sh7FFF : (-din_imag);
+    wire signed [15:0] rot_din_real = fwd_inv ? din_imag     : neg_din_imag;
+    wire signed [15:0] rot_din_imag = fwd_inv ? neg_din_real : din_real;
+    wire               rot_ovf      = need_rot && (fwd_inv ? (din_real == -16'sh8000) : (din_imag == -16'sh8000));
 
     wire signed [15:0] eff_din_real = need_rot ? rot_din_real : din_real;
     wire signed [15:0] eff_din_imag = need_rot ? rot_din_imag : din_imag;
@@ -88,6 +93,13 @@ module r22sdf_bf2ii #(
     wire signed [15:0] diff_r_scaled = scale_round(diff_real, scale);
     wire signed [15:0] diff_i_scaled = scale_round(diff_imag, scale);
 
+    wire ovf_comb = rot_ovf || ((!scale) && (
+        (sum_real  > 17'sh07FFF) || (sum_real  < -17'sh08000) ||
+        (sum_imag  > 17'sh07FFF) || (sum_imag  < -17'sh08000) ||
+        (diff_real > 17'sh07FFF) || (diff_real < -17'sh08000) ||
+        (diff_imag > 17'sh07FFF) || (diff_imag < -17'sh08000)
+    ));
+
     // Buffer input MUX
     always @(*) begin
         if (!filled || state) begin
@@ -126,7 +138,9 @@ module r22sdf_bf2ii #(
             dout_imag    <= 16'd0;
             twiddle_addr <= 10'd0;
             twiddle_en   <= 1'b0;
+            ovf          <= 1'b0;
         end else if (clk_en) begin
+            ovf <= 1'b0;
             if (din_valid) begin
                 if (!filled) begin
                     if (fill_cnt == DELAY - 1) begin
@@ -141,6 +155,7 @@ module r22sdf_bf2ii #(
                     if (state == 1'b0) begin
                         dout_real <= sum_r_scaled;
                         dout_imag <= sum_i_scaled;
+                        ovf       <= ovf_comb;
                     end else begin
                         dout_real <= mem_real;
                         dout_imag <= mem_imag;

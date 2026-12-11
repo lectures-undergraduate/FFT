@@ -1,5 +1,6 @@
 @echo off
 setlocal
+pushd "%~dp0\.."
 echo Compiling RTL and Testbench...
 call xvlog -sv -i rtl/include rtl/delay_buffer.v rtl/complex_mult.v rtl/twiddle_rom.v rtl/r22sdf_bf2i.v rtl/r22sdf_bf2ii.v rtl/r22sdf_pair.v rtl/r22sdf_core.v rtl/bit_reverse_buffer.v rtl/axis_skid_buffer.v rtl/axi_fft_top.v tb/tb_axi_fft.v
 if %ERRORLEVEL% NEQ 0 (

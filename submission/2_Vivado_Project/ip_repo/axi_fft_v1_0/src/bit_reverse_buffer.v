@@ -2,7 +2,7 @@
 
 // Ping-Pong Bit-Reversal Buffer for Continuous 100% Throughput
 // Reorders Bit-reversed output from R2^2SDF Core into Natural Order (k = 0..N-1)
-// Infers true dual-port / simple dual-port Block RAM (RAMB36E1)
+// Implemented with Ping-Pong Distributed RAM (LUTRAM) banks (0 BRAM)
 // Generates xk_index (tuser) and frame boundary (tlast) for AXI DMA S2MM.
 module bit_reverse_buffer #(
     parameter DATA_WIDTH = 32, // 16-bit Imag + 16-bit Real
@@ -41,9 +41,9 @@ module bit_reverse_buffer #(
         end
     endfunction
 
-    // Two memory banks (Ping-Pong BRAM)
-    (* ram_style = "block" *) reg [DATA_WIDTH-1:0] ram_bank0 [0:N-1];
-    (* ram_style = "block" *) reg [DATA_WIDTH-1:0] ram_bank1 [0:N-1];
+    // Two memory banks (Ping-Pong LUTRAM)
+    reg [DATA_WIDTH-1:0] ram_bank0 [0:N-1];
+    reg [DATA_WIDTH-1:0] ram_bank1 [0:N-1];
 
     integer mem_init_i;
     initial begin
@@ -56,7 +56,6 @@ module bit_reverse_buffer #(
     // Bank toggle and write counter
     reg [LOG2_N-1:0] wr_cnt;
     reg              active_wr_bank;
-    reg              first_frame_buffered;
 
     // Read counter
     reg [LOG2_N-1:0] rd_cnt;
@@ -66,7 +65,7 @@ module bit_reverse_buffer #(
     // Write address
     wire [LOG2_N-1:0] wr_addr = bit_rev(wr_cnt, eff_nfft);
 
-    // Synchronous BRAM memory write (no async reset on RAM arrays)
+    // Synchronous memory write (no async reset on RAM arrays)
     always @(posedge clk) begin
         if (clk_en && core_valid) begin
             if (active_wr_bank == 1'b0)
@@ -79,15 +78,13 @@ module bit_reverse_buffer #(
     // Write control logic
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            wr_cnt               <= {LOG2_N{1'b0}};
-            active_wr_bank       <= 1'b0;
-            first_frame_buffered <= 1'b0;
+            wr_cnt         <= {LOG2_N{1'b0}};
+            active_wr_bank <= 1'b0;
         end else if (clk_en) begin
             if (core_valid) begin
                 if (wr_cnt == cur_limit) begin
-                    wr_cnt               <= {LOG2_N{1'b0}};
-                    active_wr_bank       <= ~active_wr_bank;
-                    first_frame_buffered <= 1'b1;
+                    wr_cnt         <= {LOG2_N{1'b0}};
+                    active_wr_bank <= ~active_wr_bank;
                 end else begin
                     wr_cnt <= wr_cnt + 1'b1;
                 end

@@ -19,13 +19,15 @@ module r22sdf_pair #(
     input  wire signed [15:0]    din_imag,
     output wire                  dout_valid,
     output wire signed [15:0]    dout_real,
-    output wire signed [15:0]    dout_imag
+    output wire signed [15:0]    dout_imag,
+    output wire                  ovf
 );
 
     // BF2I
     wire                  bf1_valid;
     wire signed [15:0]    bf1_real;
     wire signed [15:0]    bf1_imag;
+    wire                  bf1_ovf;
 
     r22sdf_bf2i #(
         .DELAY(D1)
@@ -39,7 +41,8 @@ module r22sdf_pair #(
         .din_imag  (din_imag),
         .dout_valid(bf1_valid),
         .dout_real (bf1_real),
-        .dout_imag (bf1_imag)
+        .dout_imag (bf1_imag),
+        .ovf       (bf1_ovf)
     );
 
     // BF2II
@@ -48,6 +51,7 @@ module r22sdf_pair #(
     wire signed [15:0]    bf2_imag;
     wire [9:0]            tw_addr;
     wire                  tw_en;
+    wire                  bf2_ovf;
 
     r22sdf_bf2ii #(
         .DELAY  (D2),
@@ -65,7 +69,8 @@ module r22sdf_pair #(
         .dout_real   (bf2_real),
         .dout_imag   (bf2_imag),
         .twiddle_addr(tw_addr),
-        .twiddle_en  (tw_en)
+        .twiddle_en  (tw_en),
+        .ovf         (bf2_ovf)
     );
 
     generate
@@ -100,6 +105,7 @@ module r22sdf_pair #(
             // Complex Multiplier (3 clock latency)
             wire signed [15:0] mult_real;
             wire signed [15:0] mult_imag;
+            wire               mult_ovf;
 
             complex_mult u_cmult (
                 .clk   (clk),
@@ -110,7 +116,8 @@ module r22sdf_pair #(
                 .wr    (tw_data[15:0]),
                 .wi    (tw_data[31:16]),
                 .pr    (mult_real),
-                .pi    (mult_imag)
+                .pi    (mult_imag),
+                .ovf   (mult_ovf)
             );
 
             // Valid pipeline alignment (mult latency = 3)
@@ -126,11 +133,13 @@ module r22sdf_pair #(
             assign dout_valid = val_pipe[2];
             assign dout_real  = mult_real;
             assign dout_imag  = mult_imag;
+            assign ovf        = bf1_ovf | bf2_ovf | (val_pipe[2] & mult_ovf);
 
         end else begin : gen_no_mult
             assign dout_valid = bf2_valid;
             assign dout_real  = bf2_real;
             assign dout_imag  = bf2_imag;
+            assign ovf        = bf1_ovf | bf2_ovf;
         end
     endgenerate
 

@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-// Twiddle Factor ROM for 1024-Point FFT (Synthesizable inline ROM)
+// Twiddle Factor ROM for 1024-Point FFT (Synthesizable inline LUT ROM)
 // Output format: [31:16] = Imaginary, [15:0] = Real (Q1.15)
 module twiddle_rom (
     input  wire        clk,
@@ -10,7 +10,7 @@ module twiddle_rom (
     output reg  [31:0] dout
 );
 
-    (* rom_style = "block" *) reg [31:0] rom_word;
+    reg [31:0] rom_word;
     always @(*) begin
         case (addr)
             10'd0: rom_word = 32'h00007FFF;
@@ -1043,7 +1043,8 @@ module twiddle_rom (
 
     wire signed [15:0] raw_real = rom_word[15:0];
     wire signed [15:0] raw_imag = rom_word[31:16];
-    wire signed [15:0] eff_imag = fwd_inv ? raw_imag : (-raw_imag);
+    wire signed [15:0] neg_imag = (raw_imag == -16'sh8000) ? 16'sh7FFF : (-raw_imag);
+    wire signed [15:0] eff_imag = fwd_inv ? raw_imag : neg_imag;
 
     always @(posedge clk) begin
         if (clk_en) begin

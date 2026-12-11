@@ -64,9 +64,18 @@ set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {2}] $ic
 # 7. Instantiate Proc Sys Reset
 set rst [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 rst_ps7_0_100M]
 
-# 8. Instantiate Slice for config_tvalid from GPIO2[0]
+# 8. Instantiate Slices & Reset Logic for GPIO2[0]=config_tvalid and GPIO2[1]=soft_reset
 set slice_valid [create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 slice_valid]
 set_property -dict [list CONFIG.DIN_WIDTH {2} CONFIG.DIN_FROM {0} CONFIG.DIN_TO {0}] $slice_valid
+
+set slice_srst [create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 slice_srst]
+set_property -dict [list CONFIG.DIN_WIDTH {2} CONFIG.DIN_FROM {1} CONFIG.DIN_TO {1}] $slice_srst
+
+set inv_srst [create_bd_cell -type ip -vlnv xilinx.com:ip:util_vector_logic:2.0 inv_srst]
+set_property -dict [list CONFIG.C_SIZE {1} CONFIG.C_OPERATION {not}] $inv_srst
+
+set and_fftrst [create_bd_cell -type ip -vlnv xilinx.com:ip:util_vector_logic:2.0 and_fftrst]
+set_property -dict [list CONFIG.C_SIZE {1} CONFIG.C_OPERATION {and}] $and_fftrst
 
 # ================= Clocks & Resets =================
 connect_bd_net [get_bd_pins ps7_0/FCLK_CLK0] \
@@ -88,13 +97,19 @@ connect_bd_net [get_bd_pins ps7_0/FCLK_RESET0_N] [get_bd_pins rst_ps7_0_100M/ext
 
 connect_bd_net [get_bd_pins rst_ps7_0_100M/peripheral_aresetn] \
     [get_bd_pins axi_dma_0/axi_resetn] \
-    [get_bd_pins axi_fft_0/aresetn] \
+    [get_bd_pins and_fftrst/Op1] \
     [get_bd_pins axi_gpio_0/s_axi_aresetn] \
     [get_bd_pins axi_smc/aresetn] \
     [get_bd_pins ps7_0_axi_periph/ARESETN] \
     [get_bd_pins ps7_0_axi_periph/S00_ARESETN] \
     [get_bd_pins ps7_0_axi_periph/M00_ARESETN] \
     [get_bd_pins ps7_0_axi_periph/M01_ARESETN]
+
+# Soft reset gating: axi_fft_0/aresetn = peripheral_aresetn & (~GPIO2[1])
+connect_bd_net [get_bd_pins axi_gpio_0/gpio2_io_o] [get_bd_pins slice_srst/Din]
+connect_bd_net [get_bd_pins slice_srst/Dout] [get_bd_pins inv_srst/Op1]
+connect_bd_net [get_bd_pins inv_srst/Res] [get_bd_pins and_fftrst/Op2]
+connect_bd_net [get_bd_pins and_fftrst/Res] [get_bd_pins axi_fft_0/aresetn]
 
 # ================= AXI GP0 (Register Control) =================
 connect_bd_intf_net [get_bd_intf_pins ps7_0/M_AXI_GP0] [get_bd_intf_pins ps7_0_axi_periph/S00_AXI]
@@ -173,17 +188,21 @@ if {[file exists $proj_dir/${proj_name}.runs/impl_1/design_1_wrapper.ltx]} {
     close $fp
 }
 
-# Generate BOOT.bin using bootgen
-catch {
-    set fp [open "./submission/4_Boot_Artifacts/boot.bif" "w"]
-    puts $fp "//arch = zynq; split = false; format = BIN"
-    puts $fp "the_ROM_image:"
-    puts $fp "{"
-    puts $fp "    \[destination_device = pl\] ./submission/4_Boot_Artifacts/axi_fft_zynq.bit"
-    puts $fp "}"
-    close $fp
-    exec bootgen -image ./submission/4_Boot_Artifacts/boot.bif -arch zynq -process_bitstream bin -w on -o ./submission/4_Boot_Artifacts/BOOT.bin
-    puts "BOOT.bin successfully created in submission/4_Boot_Artifacts/BOOT.bin"
+# Generate boot.bif template (full PS+PL BOOT.bin requires FSBL + application ELF from Vitis)
+set fp [open "./submission/4_Boot_Artifacts/boot.bif" "w"]
+puts $fp "//arch = zynq; split = false; format = BIN"
+puts $fp "the_ROM_image:"
+puts $fp "{"
+puts $fp "    \[bootloader\] ./submission/4_Boot_Artifacts/fsbl.elf"
+puts $fp "    ./submission/4_Boot_Artifacts/axi_fft_zynq.bit"
+puts $fp "    ./submission/4_Boot_Artifacts/fft_hw_test.elf"
+puts $fp "}"
+close $fp
+if {[file exists "./submission/4_Boot_Artifacts/fsbl.elf"] && [file exists "./submission/4_Boot_Artifacts/fft_hw_test.elf"]} {
+    exec bootgen -image ./submission/4_Boot_Artifacts/boot.bif -arch zynq -w on -o ./submission/4_Boot_Artifacts/BOOT.bin
+    puts "Full PS+PL BOOT.bin successfully created in submission/4_Boot_Artifacts/BOOT.bin"
+} else {
+    puts "NOTE: Build fsbl.elf and fft_hw_test.elf in Vitis first, then run bootgen with boot.bif to create BOOT.bin."
 }
 
 puts "=========================================================="

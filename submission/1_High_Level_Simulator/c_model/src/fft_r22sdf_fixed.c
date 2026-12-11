@@ -6,6 +6,10 @@
 
 extern cplx16_t twiddle_rom_1024[1024];
 
+static inline int16_t neg_sat16(int16_t x) {
+    return (x == (int16_t)-32768) ? (int16_t)32767 : (int16_t)(-x);
+}
+
 // Bit reverse array helper
 void bit_reverse_reorder16(cplx16_t *data, int n) {
     int bits = 0;
@@ -84,9 +88,9 @@ void fft_r22sdf_fixed_simulate(const cplx16_t *in, cplx16_t *out, int n, uint16_
                 cplx16_t v_rot;
                 if (!inverse) {
                     v_rot.r = v.i;
-                    v_rot.i = -v.r;
+                    v_rot.i = neg_sat16(v.r);
                 } else {
-                    v_rot.r = -v.i;
+                    v_rot.r = neg_sat16(v.i);
                     v_rot.i = v.r;
                 }
 
@@ -116,7 +120,7 @@ void fft_r22sdf_fixed_simulate(const cplx16_t *in, cplx16_t *out, int n, uint16_
                         } else {
                             cplx16_t w = twiddle_rom_1024[tw_k];
                             if (inverse) {
-                                w.i = -w.i;
+                                w.i = neg_sat16(w.i);
                             }
                             buf[idx] = cplx_mult16(buf[idx], w);
                         }
