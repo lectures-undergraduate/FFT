@@ -699,11 +699,49 @@ static void cmd_custom_interactive(void) {
     XTime_GetTime(&t1);
     Xil_DCacheInvalidateRange((UINTPTR)custom_rx, frames * frame_bytes);
 
-    printf("[CUSTOM] N=%d frames=%d %s DMA time %.2f us\r\n",
-           n, frames, fwd_inv ? "FFT" : "IFFT", ticks_to_us(t0, t1));
-    // The dump is 2*frames*N lines over 115200 baud (~11520 B/s),
-    // so a 4-frame N=1024 dump takes roughly half a minute. Say so
-    // up front so the pause is not mistaken for a hang.
+    double dma_us = ticks_to_us(t0, t1);
+    double avg_us = dma_us / (double)frames;
+    double sys_msps = ((double)n * (double)frames) / dma_us;
+    uint16_t cfg_word = ((uint16_t)(active_nfft_code & 0x1F) << 11) |
+                        ((sc_sch & 0x3FFU) << 1) | (uint16_t)(fwd_inv & 1);
+    double div_s = fwd_inv ? (double)n : 4.0;
+
+    printf("\r\n=========================================================================\r\n");
+    printf("  [CUSTOM] N=%d | Frames=%d | %s | Config=0x%04X (scale=0x%03X)\r\n",
+           n, frames, fwd_inv ? "FFT" : "IFFT", (unsigned)cfg_word, (unsigned)sc_sch);
+    printf("  System : DMA total %.2f us | %.2f us/frame | %.2f MS/s (1 single burst)\r\n",
+           dma_us, avg_us, sys_msps);
+    printf("  Core   : %.2f us/frame | %.1f MS/s (1 sample/clock @ FCLK0=%.2f MHz)\r\n",
+           core_us(n), g_fclk0_hz / 1e6, g_fclk0_hz / 1e6);
+    printf("-------------------------------------------------------------------------\r\n");
+    printf("  Frame | PeakIdx |  Peak (Re, Im)    |   MSE (dB)  | MaxErr(LSB) | Status\r\n");
+    printf("-------------------------------------------------------------------------\r\n");
+
+    int pass_cnt = 0;
+    double worst_mse = -999.0;
+    for (int fr = 0; fr < frames; fr++) {
+        int pk = 0;
+        double max_e = 0.0;
+        compute_ref_fft_scaled(&custom_tx[fr * n], n, fwd_inv, div_s, ref_r, ref_i);
+        double mse_db = calc_mse_and_peak(&custom_rx[fr * n], ref_r, ref_i, n, &pk, &max_e);
+        if (mse_db > worst_mse) worst_mse = mse_db;
+        int ok = (mse_db <= -40.0);
+        if (ok) pass_cnt++;
+        printf("  %5d | %7d | (%6d, %6d) | %10.2f | %11.2f | [%s]\r\n",
+               fr, pk, custom_rx[fr * n + pk].r, custom_rx[fr * n + pk].i,
+               mse_db, max_e, ok ? "PASS" : "FAIL");
+    }
+    printf("=========================================================================\r\n");
+    printf("  Summary: %d/%d PASS | Worst MSE = %.2f dB (target <= -40.00 dB)\r\n",
+           pass_cnt, frames, worst_mse);
+    printf("=========================================================================\r\n");
+
+    prompt_line("Dump all points over UART for file compare? (y/n): ", line, sizeof(line));
+    if (tolower((unsigned char)line[0]) != 'y') {
+        printf("[CUSTOM] Skipped UART point dump.\r\n");
+        return;
+    }
+
     printf("[CUSTOM] dumping %d lines, about %d s at 115200 baud...\r\n",
            2 * frames * n, (2 * frames * n * 46) / 11520 + 1);
     printf("----- BEGIN BOARD ALL POINTS -----\r\n");
