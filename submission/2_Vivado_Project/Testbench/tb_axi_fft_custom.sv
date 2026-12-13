@@ -150,7 +150,7 @@ module tb_axi_fft_custom;
             end
             if (dut.u_r22sdf_core.p0_valid &&
                 stage_total[0] < cfg_frames*cfg_n) begin
-                if (stage_fd != 0)
+                if (stage_fd != 0 && cfg_n == 1024)
                     $fwrite(stage_fd,
                             "[stage0] frame=%0d idx=%0d Re=%0d Im=%0d hex=%08X\n",
                             stage_total[0] / cfg_n,
@@ -168,9 +168,10 @@ module tb_axi_fft_custom;
             end
             if (dut.u_r22sdf_core.p1_valid &&
                 stage_total[1] < cfg_frames*cfg_n) begin
-                if (stage_fd != 0)
+                if (stage_fd != 0 && cfg_n >= 256)
                     $fwrite(stage_fd,
-                            "[stage1] frame=%0d idx=%0d Re=%0d Im=%0d hex=%08X\n",
+                            "[stage%0d] frame=%0d idx=%0d Re=%0d Im=%0d hex=%08X\n",
+                            1 - ((cfg_n == 1024) ? 0 : 1),
                             stage_total[1] / cfg_n,
                             stage_total[1] % cfg_n,
                             $signed(dut.u_r22sdf_core.p1_real),
@@ -188,7 +189,8 @@ module tb_axi_fft_custom;
                 stage_total[2] < cfg_frames*cfg_n) begin
                 if (stage_fd != 0)
                     $fwrite(stage_fd,
-                            "[stage2] frame=%0d idx=%0d Re=%0d Im=%0d hex=%08X\n",
+                            "[stage%0d] frame=%0d idx=%0d Re=%0d Im=%0d hex=%08X\n",
+                            2 - ((cfg_n == 1024) ? 0 : (cfg_n == 256) ? 1 : 2),
                             stage_total[2] / cfg_n,
                             stage_total[2] % cfg_n,
                             $signed(dut.u_r22sdf_core.p2_real),
@@ -206,7 +208,8 @@ module tb_axi_fft_custom;
                 stage_total[3] < cfg_frames*cfg_n) begin
                 if (stage_fd != 0)
                     $fwrite(stage_fd,
-                            "[stage3] frame=%0d idx=%0d Re=%0d Im=%0d hex=%08X\n",
+                            "[stage%0d] frame=%0d idx=%0d Re=%0d Im=%0d hex=%08X\n",
+                            3 - ((cfg_n == 1024) ? 0 : (cfg_n == 256) ? 1 : 2),
                             stage_total[3] / cfg_n,
                             stage_total[3] % cfg_n,
                             $signed(dut.u_r22sdf_core.p3_real),
@@ -224,7 +227,8 @@ module tb_axi_fft_custom;
                 stage_total[4] < cfg_frames*cfg_n) begin
                 if (stage_fd != 0)
                     $fwrite(stage_fd,
-                            "[stage4] frame=%0d idx=%0d Re=%0d Im=%0d hex=%08X\n",
+                            "[stage%0d] frame=%0d idx=%0d Re=%0d Im=%0d hex=%08X\n",
+                            4 - ((cfg_n == 1024) ? 0 : (cfg_n == 256) ? 1 : 2),
                             stage_total[4] / cfg_n,
                             stage_total[4] % cfg_n,
                             $signed(dut.u_r22sdf_core.dout_real),

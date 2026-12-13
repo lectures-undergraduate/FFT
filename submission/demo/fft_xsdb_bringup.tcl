@@ -1,11 +1,12 @@
 # fft_xsdb_bringup.tcl - Zybo Z7-20 one-click JTAG bring-up for FFT demo
 # Invoked by run_xsdb_bringup.bat with FFT_ROOT pointing to repo root (parent of submission/)
 
-set fft_root [file normalize $env(FFT_ROOT)]
-set sub_dir  [file join $fft_root "submission"]
-set bit_file [file join $sub_dir "4_Boot_Artifacts" "axi_fft_zynq.bit"]
-set elf_file [file join $sub_dir "4_Boot_Artifacts" "fft_hw_test.elf"]
-set ps7_glob [glob -nocomplain [file join $sub_dir "2_Vivado_Project" "axi_fft_zynq.gen" "sources_1" "bd" "design_1" "ip" "*ps7*" "ps7_init.tcl"]]
+# Resolve submission root directly from this script's parent directory (works inside repo OR extracted 7z anywhere)
+set script_dir [file dirname [file normalize [info script]]]
+set sub_dir    [file normalize [file join $script_dir ".."]]
+set bit_file   [file join $sub_dir "4_Boot_Artifacts" "axi_fft_zynq.bit"]
+set elf_file   [file join $sub_dir "4_Boot_Artifacts" "fft_hw_test.elf"]
+set ps7_glob   [glob -nocomplain [file join $sub_dir "2_Vivado_Project" "axi_fft_zynq.gen" "sources_1" "bd" "design_1" "ip" "*ps7*" "ps7_init.tcl"]]
 
 if {[llength $ps7_glob] == 0} {
     puts "ERROR: ps7_init.tcl not found under $sub_dir/2_Vivado_Project/"
