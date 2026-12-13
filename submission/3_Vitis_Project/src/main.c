@@ -1,4 +1,4 @@
-﻿#include <stdio.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
@@ -487,6 +487,244 @@ static void cmd_continuous_frames(int total_frames, int fwd_inv) {
            core_us(n), g_fclk0_hz / 1e6);
 }
 
+// =========================================================================
+// CUSTOM: evaluator-chosen per-frame signals, continuous DMA, all-points
+// UART dump. Mirrors the C simulator prompts (fft_sim_custom.c) so the
+// same values can be entered on the board and compared point by point
+// against demo/custom_all_points.txt with compare_points.py.
+// =========================================================================
+#define CUSTOM_MAX_FRAMES 16
+static cplx16_t custom_tx[(CUSTOM_MAX_FRAMES + 1) * MAX_N]
+    __attribute__((aligned(64)));
+static cplx16_t custom_rx[CUSTOM_MAX_FRAMES * MAX_N]
+    __attribute__((aligned(64)));
+
+static int read_uart_line(char *buf, int maxlen);  // defined below
+
+static void prompt_line(const char *prompt, char *buf, int maxlen) {
+    printf("%s", prompt);
+    read_uart_line(buf, maxlen);
+}
+
+static int16_t clamp16_fw(long v) {
+    if (v > 32767) return 32767;
+    if (v < -32768) return -32768;
+    return (int16_t)v;
+}
+
+// Deterministic PRNG (xorshift32), same algorithm as the C simulator
+// side should use for random frames so seeds reproduce across tools.
+static uint32_t xs_state;
+static double xs_uniform(void) {
+    xs_state ^= xs_state << 13;
+    xs_state ^= xs_state >> 17;
+    xs_state ^= xs_state << 5;
+    return (double)(xs_state >> 8) / 16777216.0;
+}
+
+static void cmd_custom_interactive(void) {
+    const double pi = 3.14159265358979323846;
+    char line[128];
+    int n;
+
+    // Ask N first, mirroring the C simulator prompt order, so the
+    // board run cannot silently use a stale SIZE while the C golden
+    // file was generated for a different N.
+    while (1) {
+        prompt_line("FFT size N (1024 / 256 / 64): ", line, sizeof(line));
+        n = atoi(line);
+        if (n == 1024 || n == 256 || n == 64) break;
+        printf("[invalid] N must be 1024, 256 or 64\r\n");
+    }
+    active_n = n;
+    active_nfft_code = (n == 1024) ? 10 : (n == 256) ? 8 : 6;
+
+    prompt_line("Frames (1..16): ", line, sizeof(line));
+    int frames = atoi(line);
+    if (frames < 1 || frames > CUSTOM_MAX_FRAMES) {
+        printf("[invalid] frames must be 1..%d\r\n", CUSTOM_MAX_FRAMES);
+        return;
+    }
+    prompt_line("FFT or IFFT (fft / ifft): ", line, sizeof(line));
+    for (char *p = line; *p; p++) *p = (char)tolower((unsigned char)*p);
+    int fwd_inv = (strstr(line, "ifft") != NULL) ? 0 : 1;
+
+    memset(custom_tx, 0, (frames + 1) * n * sizeof(cplx16_t));
+    for (int fr = 0; fr < frames; fr++) {
+        cplx16_t *buf = &custom_tx[fr * n];
+        printf("--- Frame %d ---\r\n", fr);
+        prompt_line("  Signal type (tone / impulse / constant / random): ",
+                    line, sizeof(line));
+        for (char *p = line; *p; p++) *p = (char)tolower((unsigned char)*p);
+
+        if (strstr(line, "impulse") != NULL) {
+            prompt_line("  Impulse position n0: ", line, sizeof(line));
+            int n0 = atoi(line);
+            if (n0 < 0 || n0 >= n) {
+                printf("[invalid] position out of range\r\n");
+                return;
+            }
+            buf[n0].r = clamp16_fw(llround(0.999 * 32767.0));
+        } else if (strstr(line, "constant") != NULL) {
+            double v = 0.0;
+            while (1) {
+                prompt_line("  Constant value (-0.999..0.999): ",
+                            line, sizeof(line));
+                v = strtod(line, NULL);
+                if (v >= -0.999 && v <= 0.999) break;
+                printf("  [invalid] constant must stay in Q1.15 range\r\n");
+            }
+            for (int i = 0; i < n; i++)
+                buf[i].r = clamp16_fw(llround(v * 32767.0));
+        } else if (strstr(line, "random") != NULL) {
+            prompt_line("  Random Gaussian seed: ", line, sizeof(line));
+            int seed = atoi(line);
+            xs_state = seed ? (uint32_t)seed : 1U;
+            double sigma = 0.2;
+            for (int i = 0; i < n; i++) {
+                double u1 = xs_uniform() * 0.999999 + 0.0000005;
+                double u2 = xs_uniform();
+                double radius = sigma * sqrt(-2.0 * log(u1));
+                double theta = 2.0 * pi * u2;
+                buf[i].r = clamp16_fw(llround(radius * cos(theta) * 32767.0));
+                buf[i].i = clamp16_fw(llround(radius * sin(theta) * 32767.0));
+            }
+        } else {
+            int ks[4], num_k = 0;
+            prompt_line("  Tone positions k (up to 4, space separated): ",
+                        line, sizeof(line));
+            char *tok = strtok(line, " \t");
+            while (tok && num_k < 4) {
+                int k = atoi(tok);
+                if (k < 0 || k >= n) {
+                    printf("[invalid] k=%d out of range for N=%d\r\n", k, n);
+                    return;
+                }
+                ks[num_k++] = k;
+                tok = strtok(NULL, " \t");
+            }
+            if (num_k == 0) {
+                printf("[invalid] need at least one k\r\n");
+                return;
+            }
+            prompt_line("  Phase of this frame (degrees): ",
+                        line, sizeof(line));
+            double phase = strtod(line, NULL) * pi / 180.0;
+            double amp_scale = 1.0;
+            while (1) {
+                prompt_line("  Amplitude scale of this frame: ",
+                            line, sizeof(line));
+                amp_scale = strtod(line, NULL);
+                if (amp_scale > 0.0 && 0.88 * amp_scale <= 0.999) break;
+                printf("  [invalid] amplitude must be > 0 and <= 1.135\r\n");
+            }
+            if (fwd_inv) {
+                double amp = 0.88 / num_k * amp_scale;
+                for (int i = 0; i < n; i++) {
+                    double v = 0.0;
+                    for (int j = 0; j < num_k; j++)
+                        v += amp * cos(2.0 * pi * ks[j] * i / n + phase);
+                    buf[i].r = clamp16_fw(llround(v * 32767.0));
+                    buf[i].i = 0;
+                }
+            } else {
+                // Keep spike in double, exactly as the C simulator
+                // does; truncating to int first can shift a spike
+                // sample by 1 LSB vs the golden input.
+                double spike = 16000.0 / num_k * amp_scale;
+                for (int j = 0; j < num_k; j++) {
+                    int k = ks[j];
+                    int m = (n - k) % n;
+                    buf[k].r = clamp16_fw(buf[k].r +
+                        llround(spike * cos(phase)));
+                    buf[k].i = clamp16_fw(buf[k].i +
+                        llround(spike * sin(phase)));
+                    if (m != k) {
+                        buf[m].r = clamp16_fw(buf[m].r +
+                            llround(spike * cos(phase)));
+                        buf[m].i = clamp16_fw(buf[m].i -
+                            llround(spike * sin(phase)));
+                    }
+                }
+            }
+        }
+    }
+    // Flush frame stays zero (already memset).
+
+    uint16_t sc_sch = fwd_inv ? 0x3FF : 0x003;
+    fft_reset_and_config(active_nfft_code, sc_sch, (uint8_t)fwd_inv);
+
+    int frame_bytes = n * (int)sizeof(cplx16_t);
+    memset(custom_rx, 0, frames * frame_bytes);
+    Xil_DCacheFlushRange((UINTPTR)custom_tx, (frames + 1) * frame_bytes);
+    Xil_DCacheFlushRange((UINTPTR)custom_rx, frames * frame_bytes);
+
+    XTime t0, t1;
+    XTime_GetTime(&t0);
+    int status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)&custom_rx[0],
+                                        frame_bytes,
+                                        XAXIDMA_DEVICE_TO_DMA);
+    if (status != XST_SUCCESS) {
+        printf("[FAIL] S2MM arm failed\r\n");
+        return;
+    }
+    status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)custom_tx,
+                                    (frames + 1) * frame_bytes,
+                                    XAXIDMA_DMA_TO_DEVICE);
+    if (status != XST_SUCCESS) {
+        printf("[FAIL] MM2S launch failed\r\n");
+        return;
+    }
+    for (int fr = 0; fr < frames; fr++) {
+        int to = 4000000;
+        while (XAxiDma_Busy(&AxiDma, XAXIDMA_DEVICE_TO_DMA) && --to > 0) {}
+        if (to == 0) {
+            printf("[FAIL] S2MM timeout frame %d\r\n", fr);
+            return;
+        }
+        if (fr + 1 < frames) {
+            status = XAxiDma_SimpleTransfer(
+                &AxiDma, (UINTPTR)&custom_rx[(fr + 1) * n], frame_bytes,
+                XAXIDMA_DEVICE_TO_DMA);
+            if (status != XST_SUCCESS) {
+                printf("[FAIL] S2MM re-arm failed frame %d\r\n", fr + 1);
+                return;
+            }
+        }
+    }
+    int to = 4000000;
+    while (XAxiDma_Busy(&AxiDma, XAXIDMA_DMA_TO_DEVICE) && --to > 0) {}
+    XTime_GetTime(&t1);
+    Xil_DCacheInvalidateRange((UINTPTR)custom_rx, frames * frame_bytes);
+
+    printf("[CUSTOM] N=%d frames=%d %s DMA time %.2f us\r\n",
+           n, frames, fwd_inv ? "FFT" : "IFFT", ticks_to_us(t0, t1));
+    // The dump is 2*frames*N lines over 115200 baud (~11520 B/s),
+    // so a 4-frame N=1024 dump takes roughly half a minute. Say so
+    // up front so the pause is not mistaken for a hang.
+    printf("[CUSTOM] dumping %d lines, about %d s at 115200 baud...\r\n",
+           2 * frames * n, (2 * frames * n * 46) / 11520 + 1);
+    printf("----- BEGIN BOARD ALL POINTS -----\r\n");
+    for (int fr = 0; fr < frames; fr++) {
+        for (int i = 0; i < n; i++) {
+            cplx16_t v = custom_tx[fr * n + i];
+            uint32_t raw = ((uint32_t)(uint16_t)v.i << 16) | (uint16_t)v.r;
+            printf("[input] frame=%d idx=%d Re=%d Im=%d hex=%08X\r\n",
+                   fr, i, v.r, v.i, (unsigned)raw);
+        }
+    }
+    for (int fr = 0; fr < frames; fr++) {
+        for (int i = 0; i < n; i++) {
+            cplx16_t v = custom_rx[fr * n + i];
+            uint32_t raw = ((uint32_t)(uint16_t)v.i << 16) | (uint16_t)v.r;
+            printf("[output] frame=%d idx=%d Re=%d Im=%d hex=%08X\r\n",
+                   fr, i, v.r, v.i, (unsigned)raw);
+        }
+    }
+    printf("----- END BOARD ALL POINTS -----\r\n");
+}
+
+
 static void print_help(void) {
     printf("\r\n================ Interactive Zybo Z7-20 FFT Demo Console ================\r\n");
     printf("  TONE  k1 [k2 k3 k4]  : Custom k Forward FFT (e.g. TONE 20 100 300 500)\r\n");
@@ -496,6 +734,7 @@ static void print_help(void) {
     printf("  SIZE  <1024|256|64>  : Switch active FFT size N (current N=%d)\r\n", active_n);
     printf("  RUN7                 : Re-run full 7-test hardware verification suite\r\n");
     printf("  BEACON               : Run 10x 4-Tone FFT pulses for live ILA trigger\r\n");
+    printf("  CUSTOM               : Evaluator-chosen per-frame signals, all-points dump\r\n");
     printf("  HELP                 : Show this command menu\r\n");
     printf("=========================================================================\r\n");
 }
@@ -591,6 +830,8 @@ int main(void) {
                 usleep(500000);
             }
             printf("[DONE] Beacon complete.\r\n");
+        } else if (strcmp(tok, "CUSTOM") == 0) {
+            cmd_custom_interactive();
         } else if (strcmp(tok, "HELP") == 0) {
             print_help();
         } else {
