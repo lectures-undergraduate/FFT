@@ -7,14 +7,17 @@ module r22sdf_bf2i #(
 )(
     input  wire                  clk,
     input  wire                  rst_n,
+    input  wire                  sync_flush,
     input  wire                  clk_en,
     input  wire                  scale,
     input  wire                  din_valid,
     input  wire signed [15:0]    din_real,
     input  wire signed [15:0]    din_imag,
+    input  wire                  din_ovf,
     output reg                   dout_valid,
     output reg  signed [15:0]    dout_real,
-    output reg  signed [15:0]    dout_imag
+    output reg  signed [15:0]    dout_imag,
+    output reg                   dout_ovf
 );
 
     localparam ADDR_BITS = $clog2(2 * DELAY);
@@ -27,21 +30,23 @@ module r22sdf_bf2i #(
     // in_cnt >= DELAY: butterfly! feedback diff to FIFO
     wire is_bf_in = started ? (in_cnt >= DELAY) : (fill_cnt >= DELAY);
 
-    // Delay buffer
+    // Delay buffer (33-bit: 1-bit aligned overflow sideband + 16-bit imag + 16-bit real)
     wire signed [15:0] mem_real;
     wire signed [15:0] mem_imag;
+    wire               mem_ovf;
     reg  signed [15:0] buf_in_real;
     reg  signed [15:0] buf_in_imag;
+    reg                buf_in_ovf;
 
     delay_buffer #(
-        .DATA_WIDTH (32),
+        .DATA_WIDTH (33),
         .DELAY_DEPTH(DELAY)
     ) u_delay (
         .clk   (clk),
         .rst_n (rst_n),
         .clk_en(clk_en && din_valid),
-        .din   ({buf_in_imag, buf_in_real}),
-        .dout  ({mem_imag, mem_real})
+        .din   ({buf_in_ovf, buf_in_imag, buf_in_real}),
+        .dout  ({mem_ovf, mem_imag, mem_real})
     );
 
     // Butterfly arithmetic
@@ -72,13 +77,22 @@ module r22sdf_bf2i #(
     wire signed [15:0] diff_r_scaled = scale_round(diff_real, scale);
     wire signed [15:0] diff_i_scaled = scale_round(diff_imag, scale);
 
+    wire ovf_comb = (!scale) && (
+        (sum_real  > 17'sh07FFF) || (sum_real  < -17'sh08000) ||
+        (sum_imag  > 17'sh07FFF) || (sum_imag  < -17'sh08000) ||
+        (diff_real > 17'sh07FFF) || (diff_real < -17'sh08000) ||
+        (diff_imag > 17'sh07FFF) || (diff_imag < -17'sh08000)
+    );
+
     always @(*) begin
         if (is_bf_in) begin
             buf_in_real = diff_r_scaled;
             buf_in_imag = diff_i_scaled;
+            buf_in_ovf  = mem_ovf | din_ovf | ovf_comb;
         end else begin
             buf_in_real = din_real;
             buf_in_imag = din_imag;
+            buf_in_ovf  = din_ovf;
         end
     end
 
@@ -91,6 +105,13 @@ module r22sdf_bf2i #(
             dout_valid <= 1'b0;
             dout_real  <= 16'd0;
             dout_imag  <= 16'd0;
+            dout_ovf   <= 1'b0;
+        end else if (sync_flush) begin
+            in_cnt     <= {ADDR_BITS{1'b0}};
+            fill_cnt   <= {ADDR_BITS{1'b0}};
+            started    <= 1'b0;
+            dout_valid <= 1'b0;
+            dout_ovf   <= 1'b0;
         end else if (clk_en) begin
             if (din_valid) begin
                 // Update fill status
@@ -103,6 +124,7 @@ module r22sdf_bf2i #(
                         fill_cnt <= fill_cnt + 1'b1;
                     end
                     dout_valid <= 1'b0;
+                    dout_ovf   <= 1'b0;
                 end else begin
                     dout_valid <= 1'b1;
                     
@@ -111,9 +133,11 @@ module r22sdf_bf2i #(
                     if (is_bf_in) begin
                         dout_real <= sum_r_scaled;
                         dout_imag <= sum_i_scaled;
+                        dout_ovf  <= mem_ovf | din_ovf | ovf_comb;
                     end else begin
                         dout_real <= mem_real;
                         dout_imag <= mem_imag;
+                        dout_ovf  <= mem_ovf;
                     end
 
                     if (in_cnt == 2 * DELAY - 1)
@@ -123,6 +147,7 @@ module r22sdf_bf2i #(
                 end
             end else begin
                 dout_valid <= 1'b0;
+                dout_ovf   <= 1'b0;
             end
         end
     end

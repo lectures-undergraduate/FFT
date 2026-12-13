@@ -24,7 +24,7 @@
         "parameters": {
           "CLK_DOMAIN": {
             "value": "design_1_ps7_0_0_FCLK_CLK0",
-            "value_src": "default_prop"
+            "value_src": "default"
           },
           "FREQ_HZ": {
             "value": "100000000",
@@ -90,7 +90,7 @@
         "parameters": {
           "CLK_DOMAIN": {
             "value": "design_1_ps7_0_0_FCLK_CLK0",
-            "value_src": "default_prop"
+            "value_src": "default"
           },
           "FREQ_HZ": {
             "value": "100000000",

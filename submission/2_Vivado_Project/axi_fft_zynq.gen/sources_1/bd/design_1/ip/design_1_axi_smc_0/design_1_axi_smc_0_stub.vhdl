@@ -2,10 +2,10 @@
 -- Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
--- Date        : Mon Dec  7 20:15:50 2026
+-- Date        : Sun Dec 13 22:54:11 2026
 -- Host        : hp_26nov running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode synth_stub
---               w:/sub_build/2_Vivado_Project/axi_fft_zynq.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/design_1_axi_smc_0_stub.vhdl
+--               w:/FFT/submission/2_Vivado_Project/axi_fft_zynq.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/design_1_axi_smc_0_stub.vhdl
 -- Design      : design_1_axi_smc_0
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xc7z020clg400-1

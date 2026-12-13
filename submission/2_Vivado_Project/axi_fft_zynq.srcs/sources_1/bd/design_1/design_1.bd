@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xCC6CFA53F622E079",
+      "boundary_crc": "0xCC6CFA53B4580162",
       "device": "xc7z020clg400-1",
       "gen_directory": "../../../../axi_fft_zynq.gen/sources_1/bd/design_1",
       "name": "design_1",
@@ -557,6 +557,9 @@
           },
           "c_s_axis_s2mm_tdata_width": {
             "value": "32"
+          },
+          "c_sg_length_width": {
+            "value": "23"
           }
         },
         "interface_ports": {

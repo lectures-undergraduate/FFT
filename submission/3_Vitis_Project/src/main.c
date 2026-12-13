@@ -45,8 +45,6 @@ typedef struct {
 static cplx16_t tx_buf[MAX_N]       __attribute__((aligned(64)));
 static cplx16_t flush_buf[MAX_N]    __attribute__((aligned(64)));
 static cplx16_t rx_buf[MAX_N]       __attribute__((aligned(64)));
-static cplx16_t cont_tx[3 * MAX_N]  __attribute__((aligned(64)));
-static cplx16_t cont_rx[2 * MAX_N]  __attribute__((aligned(64)));
 static double   ref_r[MAX_N];
 static double   ref_i[MAX_N];
 
@@ -202,58 +200,6 @@ static int run_fft_dma_2frame(int n, cplx16_t *data_frame, cplx16_t *flush_frame
 
     XTime_GetTime(&t1);
     Xil_DCacheInvalidateRange((UINTPTR)out_frame, bytes);
-
-    if (elapsed_us) {
-        *elapsed_us = ticks_to_us(t0, t1);   // Global Timer @ CPU_3x2x (detected from SLCR)
-    }
-    return XST_SUCCESS;
-}
-
-// =========================================================================
-// Zero-Bubble Back-to-Back 2-Data-Frame + 1-Flush-Frame Continuous Burst
-//   Sends 3*N samples (<= 12,288 bytes) in ONE MM2S DMA transfer so
-//   slot_0 TVALID stays continuously HIGH with 0-cycle inter-frame gap!
-// =========================================================================
-static int run_fft_dma_back2back_pair(int n, cplx16_t *tx_3frames, cplx16_t *rx_2frames, double *elapsed_us) {
-    int frame_bytes = n * (int)sizeof(cplx16_t);
-    int tx_bytes    = 3 * frame_bytes;
-    int status;
-    XTime t0, t1;
-
-    memset(rx_2frames, 0, 2 * frame_bytes);
-    Xil_DCacheFlushRange((UINTPTR)tx_3frames, tx_bytes);
-    Xil_DCacheFlushRange((UINTPTR)rx_2frames, 2 * frame_bytes);
-
-    XTime_GetTime(&t0);
-
-    // Arm S2MM for Output Frame 0
-    status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)&rx_2frames[0], frame_bytes, XAXIDMA_DEVICE_TO_DMA);
-    if (status != XST_SUCCESS) return XST_FAILURE;
-
-    // Launch ONE continuous 3-frame MM2S stream (0-cycle gap between frames!)
-    status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)tx_3frames, tx_bytes, XAXIDMA_DMA_TO_DEVICE);
-    if (status != XST_SUCCESS) return XST_FAILURE;
-
-    // Wait for Output Frame 0
-    int to = 4000000;
-    while (XAxiDma_Busy(&AxiDma, XAXIDMA_DEVICE_TO_DMA) && --to > 0) {}
-    if (to == 0) return XST_FAILURE;
-
-    // Immediately arm S2MM for Output Frame 1
-    status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)&rx_2frames[n], frame_bytes, XAXIDMA_DEVICE_TO_DMA);
-    if (status != XST_SUCCESS) return XST_FAILURE;
-
-    // Wait for Output Frame 1 and MM2S completion
-    to = 4000000;
-    while (XAxiDma_Busy(&AxiDma, XAXIDMA_DEVICE_TO_DMA) && --to > 0) {}
-    if (to == 0) return XST_FAILURE;
-
-    to = 4000000;
-    while (XAxiDma_Busy(&AxiDma, XAXIDMA_DMA_TO_DEVICE) && --to > 0) {}
-    if (to == 0) return XST_FAILURE;
-
-    XTime_GetTime(&t1);
-    Xil_DCacheInvalidateRange((UINTPTR)rx_2frames, 2 * frame_bytes);
 
     if (elapsed_us) {
         *elapsed_us = ticks_to_us(t0, t1);   // Global Timer @ CPU_3x2x (detected from SLCR)
@@ -438,49 +384,110 @@ static void cmd_custom_tone(int *ks, int num_k, int fwd_inv) {
 //   CONT  <frames> : Back-to-back continuous Forward FFT
 //   ICONT <frames> : Back-to-back continuous Inverse FFT (fwd_inv=0)
 // =========================================================================
+// =========================================================================
+// Shared large contiguous buffers for true multi-frame single-burst DMA
+// (Supported up to 8 MB via axi_dma_0 c_sg_length_width = 23)
+// =========================================================================
+#define CUSTOM_MAX_FRAMES 16
+static cplx16_t custom_tx[(CUSTOM_MAX_FRAMES + 1) * MAX_N]
+    __attribute__((aligned(64)));
+static cplx16_t custom_rx[CUSTOM_MAX_FRAMES * MAX_N]
+    __attribute__((aligned(64)));
+
+static int run_fft_dma_multi_burst(int n, int frames, cplx16_t *tx_frames_plus_flush, cplx16_t *rx_frames, double *elapsed_us) {
+    int frame_bytes = n * (int)sizeof(cplx16_t);
+    int tx_bytes    = (frames + 1) * frame_bytes;
+    int rx_bytes    = frames * frame_bytes;
+    int status;
+    XTime t0, t1;
+
+    memset(rx_frames, 0, rx_bytes);
+    Xil_DCacheFlushRange((UINTPTR)tx_frames_plus_flush, tx_bytes);
+    Xil_DCacheFlushRange((UINTPTR)rx_frames, rx_bytes);
+
+    XTime_GetTime(&t0);
+
+    // Arm S2MM for Output Frame 0
+    status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)&rx_frames[0], frame_bytes, XAXIDMA_DEVICE_TO_DMA);
+    if (status != XST_SUCCESS) return XST_FAILURE;
+
+    // Launch ONE single continuous (frames + 1) MM2S stream (c_sg_length_width=23 -> up to 8 MB)
+    status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)tx_frames_plus_flush, tx_bytes, XAXIDMA_DMA_TO_DEVICE);
+    if (status != XST_SUCCESS) return XST_FAILURE;
+
+    for (int fr = 0; fr < frames; fr++) {
+        int to = 4000000;
+        while (XAxiDma_Busy(&AxiDma, XAXIDMA_DEVICE_TO_DMA) && --to > 0) {}
+        if (to == 0) return XST_FAILURE;
+        if (fr + 1 < frames) {
+            status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)&rx_frames[(fr + 1) * n], frame_bytes, XAXIDMA_DEVICE_TO_DMA);
+            if (status != XST_SUCCESS) return XST_FAILURE;
+        }
+    }
+
+    int to = 4000000;
+    while (XAxiDma_Busy(&AxiDma, XAXIDMA_DMA_TO_DEVICE) && --to > 0) {}
+    if (to == 0) return XST_FAILURE;
+
+    XTime_GetTime(&t1);
+    Xil_DCacheInvalidateRange((UINTPTR)rx_frames, rx_bytes);
+
+    if (elapsed_us) {
+        *elapsed_us = ticks_to_us(t0, t1);
+    }
+    return XST_SUCCESS;
+}
+
 static void cmd_continuous_frames(int total_frames, int fwd_inv) {
     int n = active_n;
-    if (total_frames < 2) total_frames = 2;
+    if (total_frames < 1) total_frames = 1;
     if (total_frames > 100) total_frames = 100;
-    int pairs = (total_frames + 1) / 2;
-    int actual_frames = pairs * 2;
 
     uint16_t sc_sch = fwd_inv ? 0x3FFU : 0x003U;
     double   div_s  = fwd_inv ? (double)n : 4.0;
 
-    // Prepare 2 data frames + 1 flush frame contiguously in DDR (0-cycle MM2S gap!)
-    gen_scenario(fwd_inv ? 2 : 4, n, &cont_tx[0]);
-    gen_scenario(fwd_inv ? 2 : 4, n, &cont_tx[n]);
-    memset(&cont_tx[2 * n], 0, n * sizeof(cplx16_t));
-    compute_ref_fft_scaled(&cont_tx[0], n, fwd_inv, div_s, ref_r, ref_i);
+    // Reference for a single frame (all frames share the same scenario)
+    gen_scenario(fwd_inv ? 2 : 4, n, &custom_tx[0]);
+    compute_ref_fft_scaled(&custom_tx[0], n, fwd_inv, div_s, ref_r, ref_i);
 
     int pass_frames = 0;
+    int num_bursts = 0;
     double total_us = 0.0;
     double worst_mse = -99.99;
 
-    for (int p = 0; p < pairs; p++) {
+    int remaining = total_frames;
+    while (remaining > 0) {
+        int chunk = (remaining > CUSTOM_MAX_FRAMES) ? CUSTOM_MAX_FRAMES : remaining;
+        for (int f = 0; f < chunk; f++) {
+            if (f > 0) memcpy(&custom_tx[f * n], &custom_tx[0], n * sizeof(cplx16_t));
+        }
+        memset(&custom_tx[chunk * n], 0, n * sizeof(cplx16_t));
+
         double dt = 0.0;
         fft_reset_and_config(active_nfft_code, sc_sch, (uint8_t)fwd_inv);
-        if (run_fft_dma_back2back_pair(n, cont_tx, cont_rx, &dt) != XST_SUCCESS) {
-            printf("[FAIL] Continuous %s DMA error at pair %d\r\n", fwd_inv ? "FFT" : "IFFT", p);
+        if (run_fft_dma_multi_burst(n, chunk, custom_tx, custom_rx, &dt) != XST_SUCCESS) {
+            printf("[FAIL] Continuous %s DMA error at burst %d (chunk=%d)\r\n",
+                   fwd_inv ? "FFT" : "IFFT", num_bursts, chunk);
             break;
         }
         total_us += dt;
-        for (int f = 0; f < 2; f++) {
-            double mse = calc_mse_and_peak(&cont_rx[f * n], ref_r, ref_i, n, NULL, NULL);
+        num_bursts++;
+        for (int f = 0; f < chunk; f++) {
+            double mse = calc_mse_and_peak(&custom_rx[f * n], ref_r, ref_i, n, NULL, NULL);
             if (mse > worst_mse) worst_mse = mse;
             if (mse <= -40.0) pass_frames++;
         }
+        remaining -= chunk;
     }
 
-    double avg_frame_us = total_us / (double)actual_frames;
-    double throughput_msps = ((double)n * (double)actual_frames) / total_us;
+    double avg_frame_us = (total_us > 0.0) ? (total_us / (double)total_frames) : 0.0;
+    double throughput_msps = (total_us > 0.0) ? (((double)n * (double)total_frames) / total_us) : 0.0;
     printf("\r\n[%s] Continuous Back-to-Back %s (N=%d, fwd_inv=%d)\r\n",
-           (pass_frames == actual_frames) ? "PASS" : "FAIL",
+           (pass_frames == total_frames) ? "PASS" : "FAIL",
            fwd_inv ? "FFT" : "IFFT", n, fwd_inv);
-    printf("  Frames: %d/%d PASS | Worst MSE: %6.2f dB\r\n", pass_frames, actual_frames, worst_mse);
-    printf("  MM2S  : %d transfers x [data, data, flush] = %d input frames (each transfer = one 3N-sample burst)\r\n",
-           pairs, pairs * 3);
+    printf("  Frames: %d/%d PASS | Worst MSE: %6.2f dB\r\n", pass_frames, total_frames, worst_mse);
+    printf("  MM2S  : %d single-burst transfer(s) (%d data + %d flush = %d frames, c_sg_length_width=23)\r\n",
+           num_bursts, total_frames, num_bursts, total_frames + num_bursts);
     printf("  System: DMA total %.2f us | %.2f us per output frame | %.2f MS/s (PS simple-mode DMA + polling)\r\n",
            total_us, avg_frame_us, throughput_msps);
     printf("  Core  : %.2f us per frame | %.1f MS/s (1 sample/clock @ FCLK0) -- gaps: see ILA slot_0 TVALID/TREADY\r\n",
@@ -493,11 +500,6 @@ static void cmd_continuous_frames(int total_frames, int fwd_inv) {
 // same values can be entered on the board and compared point by point
 // against demo/custom_all_points.txt with compare_points.py.
 // =========================================================================
-#define CUSTOM_MAX_FRAMES 16
-static cplx16_t custom_tx[(CUSTOM_MAX_FRAMES + 1) * MAX_N]
-    __attribute__((aligned(64)));
-static cplx16_t custom_rx[CUSTOM_MAX_FRAMES * MAX_N]
-    __attribute__((aligned(64)));
 
 static int read_uart_line(char *buf, int maxlen);  // defined below
 
