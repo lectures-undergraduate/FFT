@@ -6,7 +6,7 @@
 [![Architecture](https://img.shields.io/badge/Architecture-Radix--2%5E2%20SDF%20(10--Stage)-green.svg)](#3-architecture--theory)
 [![Throughput](https://img.shields.io/badge/Throughput-1%20Sample%2FClock%20(100%25%20Continuous%20Streaming)-brightgreen.svg)](#5-throughput--streaming-performance)
 [![Normalized MSE](https://img.shields.io/badge/Gaussian%20Noise%20MSE--49.39%20dB%20(Target%20%E2%89%A4%20--40%20dB)-purple.svg)](#4-fixed-point-design--quantization-error-evaluation)
-[![Fmax](https://img.shields.io/badge/STA%20Fmax-108.14%20MHz%20(Standalone)%20%7C%20103.98%20MHz%20(SoC)-orange.svg)](#6-static-timing-analysis-sta--timing-closure)
+[![Fmax](https://img.shields.io/badge/STA%20Fmax-108.14%20MHz%20(Standalone)%20%7C%20103.42%20MHz%20(SG%20SoC)-orange.svg)](#6-static-timing-analysis-sta--timing-closure)
 [![Verification](https://img.shields.io/badge/Verification-UVM%201.2%20PASSED%20(0%20Errors)-success.svg)](#7-multi-level-verification-framework)
 
 ---
@@ -27,12 +27,13 @@
    - 최대 크기 $N=1024$를 지원함과 동시에, 하드웨어 리셋 없이 AXI4-Stream Config 채널을 통해 $N=256$, $N=64$ 서브 FFT 모드로 실시간 전환할 수 있습니다.
 4. **Natural Order 자동 정렬 출력 (핑퐁 비트 반전 버퍼 내장)**:
    - 별도의 외부 소프트웨어 비트 반전 없이, 코어 내부에 내장된 핑퐁 분산 RAM을 통해 주파수 성분이 $k = 0, 1, \dots, N-1$ 선형 순서(Natural Order)로 즉시 출력됩니다.
-5. **AXI DMA 및 Zynq-7000 DDR 메모리 연동**:
-   - Digilent Zybo Z7 (XC7Z020-1CLG400C) 환경에서 ARM Cortex-A9 PS와 AXI DMA(MM2S/S2MM Simple DMA Mode)를 통해 DDR3 메모리와 고속 루프백 전송을 수행하는 베어메탈 드라이버를 완비하였습니다.
+5. **AXI DMA Scatter-Gather 및 Zynq-7000 DDR3 고속 연동**:
+   - Digilent Zybo Z7-20 (XC7Z020-1CLG400C) 환경에서 ARM Cortex-A9 PS와 **AXI DMA v7.1 Scatter-Gather Mode**(`c_include_sg=1`, 64-bit HP0, `burst=64`, `c_increase_throughput=1`, 3-Port SmartConnect `MM2S/S2MM/SG`, PG021 64-byte BD 링)를 연동하여 프레임 간 CPU 폴링을 제거했습니다.
+   - Vivado 2025.2 AXI VIP Behavioral Simulation에서 Steady-State **`99.56 MS/s`** (프레임 간 stall `5 cycles`), Zybo Z7-20 실보드(`FCLK0=100 MHz`)에서 `CONT 10` **`80.14 MS/s`**, `CONT 100` **`96.73 MS/s`** (Steady-State **`99.01 MS/s`**, 이론 한계의 99.0%)을 실측 검증했습니다.
 6. **극대화된 FPGA 리소스 효율성**:
-   - 복소 곱셈기를 단 4개(16 DSP48E1 슬라이스, 7.27%)로 제한하고, 지연 라인을 순수 동기 SRLC32E로 추론하여 Block RAM 소모 0개, Slice FF 1,828개(1.72%), Slice LUT 6,936개(13.04%)로 초경량 구현을 달성하였습니다.
-7. **최대 동작 주파수 $F_{max} = 108.14\text{ MHz}$ (단독 `axi_fft_top`) / $103.98\text{ MHz}$ (Zynq SoC + System ILA)**:
-   - 최종 RTL 기준 Vivado 2025.2 Post-Route STA에서 단독 `axi_fft_top` $F_{max} = 108.14\text{ MHz}$ ($WHS = +0.038\text{ ns}$), 전체 Zynq SoC (`design_1_wrapper`, System ILA 포함) 100 MHz 타겟에서 $WNS = +0.383\text{ ns}$, $WHS = +0.033\text{ ns}$ (Failing Endpoints 0건)를 달성하였습니다.
+   - 복소 곱셈기를 단 4개(16 DSP48E1 슬라이스, 7.27%)로 제한하고, 지연 라인을 순수 동기 SRLC32E로 추론하여 단독 코어 기준 Block RAM 소모 0개, Slice FF 1,743개(1.64%), Slice LUT 6,944개(13.05%)로 초경량 구현을 달성하였습니다. (전체 SG DMA SoC + System ILA 4096-depth 포함: LUT 16,372 / 30.77%, FF 16,125 / 15.16%, BRAM 21.5 / 15.36%, DSP 16 / 7.27%)
+7. **최대 동작 주파수 $F_{max} = 108.14\text{ MHz}$ (단독 `axi_fft_top`) / $103.42\text{ MHz}$ (Zynq SG SoC + System ILA)**:
+   - 최종 RTL 기준 Vivado 2025.2 Post-Route STA에서 단독 `axi_fft_top` $F_{max} = 108.14\text{ MHz}$ ($WHS = +0.038\text{ ns}$), 전체 Zynq SG SoC (`design_1_wrapper`, System ILA 4096-depth 포함) 100 MHz 타겟에서 $WNS = +0.331\text{ ns}$, $WHS = +0.019\text{ ns}$ (Failing Endpoints 0건)를 달성하였습니다.
 
 ---
 
@@ -41,9 +42,9 @@
 | 평가 항목 | 가이드라인 요구 기준 | 본 프로젝트 구현 사양 | 달성 및 검증 결과 |
 | :--- | :--- | :--- | :---: |
 | **1. Fixed-point MSE** | 정규분포 가우시안 노이즈 입력 시 $\text{MSE} \le -40\text{ dB}$ 필수 | 16-bit Q1.15 고정소수점, Round-Half-Up & Saturation | **-49.39 dB ($N=1024$) (초과 달성)** |
-| **2. Throughput** | $\ge \text{Input Sample Rate}$, 연속 블록 간 정지 시간 평가 | 1 sample / clock cycle, 지연 버블 없음 | **100% Throughput (Zero Bubble)** |
-| **3. 최대 동작 클록** | Static Timing Analysis(STA)를 통한 $F_{max}$ 명시 | Vivado 2025.2 STA Post-Route 완료 | **단독 $108.14\text{ MHz}$ / SoC $103.98\text{ MHz}$ ($WNS +0.383\text{ ns}$ @ 100 MHz)** |
-| **4. 사용된 인터페이스** | DMA 사용 필수, 내부/외부 고난도 인터페이스 명시 | AXI4-Stream Data, Config, Status, Event Flags, AXI-Lite, AXI HP0 DMA | **DMA 연동 완료 (고난도 AXI4 인터페이스)** |
+| **2. Throughput** | $\ge \text{Input Sample Rate}$, 연속 블록 간 정지 시간 평가 | 1 sample / clock cycle + **AXI DMA Scatter-Gather** (`c_include_sg=1`) | **코어 100 MS/s / VIP SG 99.56 MS/s / 실보드 `CONT 100` 96.73 MS/s** |
+| **3. 최대 동작 클록** | Static Timing Analysis(STA)를 통한 $F_{max}$ 명시 | Vivado 2025.2 STA Post-Route 완료 | **단독 $108.14\text{ MHz}$ / SG SoC $103.42\text{ MHz}$ ($WNS +0.331\text{ ns}$ @ 100 MHz)** |
+| **4. 사용된 인터페이스** | DMA 사용 필수, 내부/외부 고난도 인터페이스 명시 | AXI4-Stream Data/Config/Status/Events, AXI-Lite, **AXI4 64-bit SG DMA (HP0 3-Port SmartConnect)**, System ILA 4096 | **Scatter-Gather DMA 연동 완료 (고난도 AXI4 인터페이스)** |
 | **5. 기본 성능 규격** | 1) 최대 FFT Size $\ge 1024$<br>2) 가변 FFT Size 동적 설정 가능<br>3) Natural Order 출력 필수 | 1) $N_{max} = 1024$<br>2) $N \in \{64, 256, 1024\}$ 런타임 제어<br>3) Ping-Pong 분산 RAM 내장 ($k=0..N-1$) | **모든 기본 규격 100% 충족** |
 | **6. 최소 4대 테스트 시나리오**| 1) Impulse<br>2) Constant (DC)<br>3) 4-Tone 신호<br>4) 복소 가우시안 노이즈 | 4대 시나리오 벡터 전수 생성 및 회귀 테스트 통과 | **4대 시나리오 전수 통과 (≤ 5 LSB 오차 내 일치)** |
 | **7. 검증 환경** | C 고정소수점 모델, RTL 시뮬레이션, UVM 검증 | C Fixed Simulator, XSim Testbench, UVM 1.2 SystemVerilog | **UVM 1.2 통과 (`0 Errors, 0 Fatals`)** |

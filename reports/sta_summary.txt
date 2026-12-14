@@ -1,9 +1,11 @@
-﻿Vivado 2025.2 Post-Implementation STA Summary (xc7z020clg400-1)
-===============================================================
-1. Standalone axi_fft_top Core (150 MHz target, T=6.667 ns):
-   WNS = -2.580 ns | WHS = +0.038 ns | Tmin = 9.247 ns | Fmax = 108.14 MHz
-   Util: LUT 6,944 (13.05%) | FF 1,743 (1.64%) | BRAM 0 | DSP 16
-
-2. Full Zynq SoC + AXI DMA (c_sg_length_width=23) + System ILA 4096 (100 MHz target, T=10.000 ns):
-   WNS = +0.501 ns | WHS = +0.029 ns | Tmin = 9.499 ns | Fmax = 105.27 MHz (0 Failing Endpoints)
-   Util: LUT 14,466 (27.19%) | FF 12,954 (12.17%) | BRAM 17.5 (12.50%) | DSP 16 (7.27%)
+﻿Vivado 2025.2 Post-Implementation Static Timing Analysis Summary (Scatter-Gather DMA SoC)
+==========================================================================================
+Target Device       : xc7z020clg400-1 (Digilent Zybo Z7-20)
+Design              : design_1_wrapper (PS7 + AXI DMA v7.1 SG + 3-Port SmartConnect + axi_fft_0 + System ILA 4096-depth)
+Target Clock        : clk_fpga_0 = 100.000 MHz (Period = 10.000 ns)
+WNS (Setup)         : +0.331 ns  (TNS = 0.000 ns, 0 / 58,429 failing endpoints)
+WHS (Hold)          : +0.019 ns  (THS = 0.000 ns, 0 / 58,429 failing endpoints)
+WPWS (Pulse Width)  : +3.750 ns  (TPWS = 0.000 ns, 0 / 20,835 failing endpoints)
+Achieved SoC Fmax   : 103.42 MHz (Tmin = 9.669 ns, All user timing constraints MET)
+Standalone FFT Core : 108.14 MHz (Tmin = 9.247 ns, WNS = +0.753 ns @ 100 MHz)
+SoC Utilization     : Slice LUTs 16,372 / 53,200 (30.77%) | FFs 16,125 / 106,400 (15.16%) | BRAM 21.5 / 140 (15.36%) | DSP 16 / 220 (7.27%)

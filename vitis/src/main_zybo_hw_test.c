@@ -10,7 +10,6 @@
 #include "xil_io.h"
 #include "xil_printf.h"
 #include "xparameters.h"
-#include "xaxidma.h"
 #include "xiltimer.h"
 #include "sleep.h"
 
@@ -36,21 +35,70 @@ extern void outbyte(char c);
 #define GPIO_CH2_DATA 0x08U
 #define GPIO_CH2_TRI  0x0CU
 
-#define MAX_N 1024
+// PG021 AXI DMA v7.1 Scatter-Gather Register Offsets
+#define DMA_MM2S_DMACR     0x00U
+#define DMA_MM2S_DMASR     0x04U
+#define DMA_MM2S_CURDESC   0x08U
+#define DMA_MM2S_TAILDESC  0x10U
+#define DMA_S2MM_DMACR     0x30U
+#define DMA_S2MM_DMASR     0x34U
+#define DMA_S2MM_CURDESC   0x38U
+#define DMA_S2MM_TAILDESC  0x40U
+
+#define DMACR_RS           0x00000001U
+#define DMACR_RESET        0x00000004U
+#define DMASR_HALTED       0x00000001U
+#define DMASR_IDLE         0x00000002U
+#define DMASR_SGINCLD      0x00000008U
+#define DMASR_ERR_MASK     0x00004770U
+
+#define BD_CTRL_TXSOF      (1U << 27)
+#define BD_CTRL_TXEOF      (1U << 26)
+#define BD_CTRL_LEN_MASK   0x007FFFFFU   // c_sg_length_width = 23 (up to 8 MB/BD)
+#define BD_STS_CMPLT       (1U << 31)
+#define BD_STS_ERR_MASK    0x70000000U
+
+// 64-byte aligned PG021 Scatter-Gather Buffer Descriptor (32-bit Zynq-7000)
+typedef struct {
+    uint32_t nxtdesc;          // 0x00: Next Descriptor Pointer (64B aligned)
+    uint32_t nxtdesc_msb;      // 0x04: Upper 32 bits (0)
+    uint32_t buffer_addr;      // 0x08: Data Buffer Physical Address
+    uint32_t buffer_addr_msb;  // 0x0C: Upper 32 bits (0)
+    uint32_t reserved0;        // 0x10
+    uint32_t reserved1;        // 0x14
+    uint32_t control;          // 0x18: [27]=TXSOF, [26]=TXEOF, [22:0]=Bytes
+    uint32_t status;           // 0x1C: [31]=Cmplt, [30:28]=Err, [22:0]=Xferred
+    uint32_t app[5];           // 0x20..0x30: APP0..APP4
+    uint32_t pad[3];           // 0x34..0x3C: Pad to 64 bytes
+} sg_bd_t;
+
+_Static_assert(sizeof(sg_bd_t) == 64, "PG021 SG BD must be exactly 64 bytes");
+
+#define MAX_N             1024
+#define CUSTOM_MAX_FRAMES 16
+#define SG_MAX_FRAMES     100
+
 typedef struct {
     int16_t r;
     int16_t i;
 } cplx16_t;
 
-static cplx16_t tx_buf[MAX_N]       __attribute__((aligned(64)));
-static cplx16_t flush_buf[MAX_N]    __attribute__((aligned(64)));
-static cplx16_t rx_buf[MAX_N]       __attribute__((aligned(64)));
+static cplx16_t tx_buf[MAX_N]                           __attribute__((aligned(64)));
+static cplx16_t flush_buf[MAX_N]                        __attribute__((aligned(64)));
+static cplx16_t rx_buf[MAX_N]                           __attribute__((aligned(64)));
+static cplx16_t custom_tx[(CUSTOM_MAX_FRAMES + 1) * MAX_N] __attribute__((aligned(64)));
+static cplx16_t sg_rx_buf[SG_MAX_FRAMES * MAX_N]        __attribute__((aligned(64)));
+
+static sg_bd_t  sg_mm2s_bds[SG_MAX_FRAMES + 1]          __attribute__((aligned(64)));
+static sg_bd_t  sg_s2mm_bds[SG_MAX_FRAMES]              __attribute__((aligned(64)));
+
 static double   ref_r[MAX_N];
 static double   ref_i[MAX_N];
 
-static XAxiDma AxiDma;
 static int     active_n = 1024;
 static uint8_t active_nfft_code = 10;
+static uint32_t last_mm2s_sr = 0;
+static uint32_t last_s2mm_sr = 0;
 
 // =========================================================================
 // Clock detection from Zynq SLCR registers (PS_CLK = 33.333 MHz on Zybo Z7)
@@ -90,7 +138,7 @@ static inline double core_us(int n) {   // Ideal core streaming time: 1 sample /
 }
 
 // =========================================================================
-// Fast O(N log N) Floating-Point Reference FFT / IFFT (scaled by 1/N)
+// Fast O(N log N) Floating-Point Reference FFT / IFFT (scaled by div_scale)
 // =========================================================================
 static void compute_ref_fft_scaled(const cplx16_t *in, int n, int fwd_inv, double div_scale, double *out_r, double *out_i) {
     const double pi = 3.14159265358979323846;
@@ -141,22 +189,30 @@ static void compute_ref_fft(const cplx16_t *in, int n, int fwd_inv, double *out_
 }
 
 // =========================================================================
-// Hardware FFT Soft Reset + Dynamic Configuration via AXI GPIO
+// Direct PG021 AXI DMA Reset + Hardware FFT Soft Reset & Config via GPIO
 // =========================================================================
+static int dma_sg_reset(void) {
+    Xil_Out32(DMA_BASEADDR + DMA_MM2S_DMACR, DMACR_RESET);
+    int to = 200000;
+    while ((Xil_In32(DMA_BASEADDR + DMA_MM2S_DMACR) & DMACR_RESET) && --to > 0) {}
+    return (to > 0) ? XST_SUCCESS : XST_FAILURE;
+}
+
 static void fft_reset_and_config(uint8_t nfft_code, uint16_t scale_sch, uint8_t fwd_inv) {
     uint16_t cfg_word = ((uint16_t)(nfft_code & 0x1F) << 11) |
                         ((uint16_t)(scale_sch & 0x3FF) << 1) |
                         (uint16_t)(fwd_inv & 0x1);
 
+    // Assert FFT soft reset (GPIO2[1])
     Xil_Out32(GPIO_BASEADDR + GPIO_CH2_DATA, 0x2U);
     usleep(10);
     Xil_Out32(GPIO_BASEADDR + GPIO_CH2_DATA, 0x0U);
     usleep(10);
 
-    XAxiDma_Reset(&AxiDma);
-    int to = 100000;
-    while (!XAxiDma_ResetIsDone(&AxiDma) && --to > 0) {}
+    // Reset AXI DMA SG engine
+    dma_sg_reset();
 
+    // Latch FFT config word (GPIO1 -> s_axis_config_tdata, GPIO2[0] -> tvalid)
     Xil_Out32(GPIO_BASEADDR + GPIO_CH1_DATA, (uint32_t)cfg_word);
     Xil_Out32(GPIO_BASEADDR + GPIO_CH2_DATA, 0x1U);
     usleep(2);
@@ -165,46 +221,115 @@ static void fft_reset_and_config(uint8_t nfft_code, uint16_t scale_sch, uint8_t 
 }
 
 // =========================================================================
-// Deadlock-Free 2-Frame AXI DMA Transfer (Frame 1: Data, Frame 2: Flush)
+// Autonomous Scatter-Gather AXI DMA Engine (1..SG_MAX_FRAMES in ONE chain)
+//   - MM2S BD ring: `frames` data BDs + 1 trailing zero-flush BD (each SOF+EOF)
+//   - S2MM BD ring: `frames` output BDs (hardware advances seamlessly, ~5 cyc gap)
+//   - Zero CPU polling between frames!
+//   - If `tx_same_frame != 0`, all `frames` MM2S BDs gather from `tx_base` (zero-copy).
+//     Otherwise, MM2S BD `f` reads `&tx_base[f * n]`.
 // =========================================================================
-static int run_fft_dma_2frame(int n, cplx16_t *data_frame, cplx16_t *flush_frame, cplx16_t *out_frame, double *elapsed_us) {
-    int bytes = n * (int)sizeof(cplx16_t);
-    int status;
+static int run_fft_sg_chain(int n, int frames,
+                            const cplx16_t *tx_base, int tx_same_frame,
+                            const cplx16_t *flush_frame,
+                            cplx16_t *rx_contiguous,
+                            double *elapsed_us) {
+    if (frames < 1 || frames > SG_MAX_FRAMES) return XST_FAILURE;
+    uint32_t frame_bytes = (uint32_t)(n * (int)sizeof(cplx16_t));
+    uint32_t rx_total_bytes = (uint32_t)frames * frame_bytes;
     XTime t0, t1;
 
-    memset(out_frame, 0, bytes);
-    Xil_DCacheFlushRange((UINTPTR)data_frame, bytes);
-    Xil_DCacheFlushRange((UINTPTR)flush_frame, bytes);
-    Xil_DCacheFlushRange((UINTPTR)out_frame, bytes);
+    // 1. Prepare RX buffer & flush TX/RX data caches so DDR3 is coherent
+    memset(rx_contiguous, 0, rx_total_bytes);
+    if (tx_same_frame) {
+        Xil_DCacheFlushRange((UINTPTR)tx_base, frame_bytes);
+    } else {
+        Xil_DCacheFlushRange((UINTPTR)tx_base, (uint32_t)frames * frame_bytes);
+    }
+    Xil_DCacheFlushRange((UINTPTR)flush_frame, frame_bytes);
+    Xil_DCacheFlushRange((UINTPTR)rx_contiguous, rx_total_bytes);
 
+    // 2. Build MM2S BD ring: frames data BDs + 1 flush BD (TXSOF|TXEOF per frame)
+    int total_mm2s = frames + 1;
+    memset(sg_mm2s_bds, 0, (size_t)total_mm2s * sizeof(sg_bd_t));
+    for (int f = 0; f < total_mm2s; f++) {
+        sg_bd_t *nxt = (f == total_mm2s - 1) ? &sg_mm2s_bds[0] : &sg_mm2s_bds[f + 1];
+        const cplx16_t *src;
+        if (f < frames) {
+            src = tx_same_frame ? tx_base : &tx_base[f * n];
+        } else {
+            src = flush_frame;
+        }
+        sg_mm2s_bds[f].nxtdesc     = (uint32_t)(UINTPTR)nxt;
+        sg_mm2s_bds[f].buffer_addr = (uint32_t)(UINTPTR)src;
+        sg_mm2s_bds[f].control     = BD_CTRL_TXSOF | BD_CTRL_TXEOF | (frame_bytes & BD_CTRL_LEN_MASK);
+        sg_mm2s_bds[f].status      = 0U;
+    }
+
+    // 3. Build S2MM BD ring: frames output BDs
+    memset(sg_s2mm_bds, 0, (size_t)frames * sizeof(sg_bd_t));
+    for (int f = 0; f < frames; f++) {
+        sg_bd_t *nxt = (f == frames - 1) ? &sg_s2mm_bds[0] : &sg_s2mm_bds[f + 1];
+        sg_s2mm_bds[f].nxtdesc     = (uint32_t)(UINTPTR)nxt;
+        sg_s2mm_bds[f].buffer_addr = (uint32_t)(UINTPTR)&rx_contiguous[f * n];
+        sg_s2mm_bds[f].control     = (frame_bytes & BD_CTRL_LEN_MASK);
+        sg_s2mm_bds[f].status      = 0U;
+    }
+
+    // Flush both BD rings to DDR3 before arming AXI DMA SG fetchers
+    Xil_DCacheFlushRange((UINTPTR)sg_mm2s_bds, (uint32_t)total_mm2s * sizeof(sg_bd_t));
+    Xil_DCacheFlushRange((UINTPTR)sg_s2mm_bds, (uint32_t)frames * sizeof(sg_bd_t));
+
+    // 4. Arm S2MM first (CURDESC -> RS=1 -> TAILDESC)
+    Xil_Out32(DMA_BASEADDR + DMA_S2MM_CURDESC,  (uint32_t)(UINTPTR)&sg_s2mm_bds[0]);
+    Xil_Out32(DMA_BASEADDR + DMA_S2MM_DMACR,    DMACR_RS);
+    Xil_Out32(DMA_BASEADDR + DMA_S2MM_TAILDESC, (uint32_t)(UINTPTR)&sg_s2mm_bds[frames - 1]);
+
+    // 5. Arm MM2S (CURDESC -> RS=1 -> Start Timer -> TAILDESC)
+    Xil_Out32(DMA_BASEADDR + DMA_MM2S_CURDESC,  (uint32_t)(UINTPTR)&sg_mm2s_bds[0]);
+    Xil_Out32(DMA_BASEADDR + DMA_MM2S_DMACR,    DMACR_RS);
     XTime_GetTime(&t0);
+    Xil_Out32(DMA_BASEADDR + DMA_MM2S_TAILDESC, (uint32_t)(UINTPTR)&sg_mm2s_bds[total_mm2s - 1]);
 
-    status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)out_frame, bytes, XAXIDMA_DEVICE_TO_DMA);
-    if (status != XST_SUCCESS) return XST_FAILURE;
-
-    status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)data_frame, bytes, XAXIDMA_DMA_TO_DEVICE);
-    if (status != XST_SUCCESS) return XST_FAILURE;
-    int to = 2000000;
-    while (XAxiDma_Busy(&AxiDma, XAXIDMA_DMA_TO_DEVICE) && --to > 0) {}
-    if (to == 0) return XST_FAILURE;
-
-    status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)flush_frame, bytes, XAXIDMA_DMA_TO_DEVICE);
-    if (status != XST_SUCCESS) return XST_FAILURE;
-    to = 2000000;
-    while (XAxiDma_Busy(&AxiDma, XAXIDMA_DMA_TO_DEVICE) && --to > 0) {}
-    if (to == 0) return XST_FAILURE;
-
-    to = 2000000;
-    while (XAxiDma_Busy(&AxiDma, XAXIDMA_DEVICE_TO_DMA) && --to > 0) {}
-    if (to == 0) return XST_FAILURE;
-
+    // 6. Wait for both S2MM and MM2S SG chains to reach Idle (autonomous hardware transfer)
+    uint32_t s2mm_sr = 0, mm2s_sr = 0;
+    int to = 20000000;
+    while (--to > 0) {
+        s2mm_sr = Xil_In32(DMA_BASEADDR + DMA_S2MM_DMASR);
+        mm2s_sr = Xil_In32(DMA_BASEADDR + DMA_MM2S_DMASR);
+        if ((s2mm_sr & DMASR_ERR_MASK) || (mm2s_sr & DMASR_ERR_MASK)) {
+            last_mm2s_sr = mm2s_sr;
+            last_s2mm_sr = s2mm_sr;
+            return XST_FAILURE;
+        }
+        if ((s2mm_sr & DMASR_IDLE) && (mm2s_sr & DMASR_IDLE)) {
+            break;
+        }
+    }
     XTime_GetTime(&t1);
-    Xil_DCacheInvalidateRange((UINTPTR)out_frame, bytes);
+    last_mm2s_sr = mm2s_sr;
+    last_s2mm_sr = s2mm_sr;
+    if (to == 0) return XST_FAILURE;
+
+    // 7. Invalidate D-cache for S2MM BD statuses & received FFT output frames
+    Xil_DCacheInvalidateRange((UINTPTR)sg_s2mm_bds, (uint32_t)frames * sizeof(sg_bd_t));
+    Xil_DCacheInvalidateRange((UINTPTR)rx_contiguous, rx_total_bytes);
+
+    for (int f = 0; f < frames; f++) {
+        uint32_t st = sg_s2mm_bds[f].status;
+        if (!(st & BD_STS_CMPLT) || (st & BD_STS_ERR_MASK) ||
+            ((st & BD_CTRL_LEN_MASK) != frame_bytes)) {
+            return XST_FAILURE;
+        }
+    }
 
     if (elapsed_us) {
-        *elapsed_us = ticks_to_us(t0, t1);   // Global Timer @ CPU_3x2x (detected from SLCR)
+        *elapsed_us = ticks_to_us(t0, t1);
     }
     return XST_SUCCESS;
+}
+
+static int run_fft_dma_2frame(int n, cplx16_t *data_frame, cplx16_t *flush_frame, cplx16_t *out_frame, double *elapsed_us) {
+    return run_fft_sg_chain(n, 1, data_frame, 1, flush_frame, out_frame, elapsed_us);
 }
 
 static void gen_scenario(int sc, int n, cplx16_t *buf) {
@@ -272,7 +397,8 @@ static void run_and_verify(const char *name, uint8_t nfft_code, int n, uint8_t f
     fft_reset_and_config(nfft_code, 0x3FF, fwd_inv);
     int st = run_fft_dma_2frame(n, tx_buf, flush_buf, rx_buf, &elapsed_us);
     if (st != XST_SUCCESS) {
-        printf("  [FAIL] %-28s | DMA ERROR\r\n", name);
+        printf("  [FAIL] %-28s | SG DMA ERROR (MM2S=0x%08X S2MM=0x%08X)\r\n",
+               name, (unsigned)last_mm2s_sr, (unsigned)last_s2mm_sr);
         return;
     }
 
@@ -280,20 +406,20 @@ static void run_and_verify(const char *name, uint8_t nfft_code, int n, uint8_t f
     double mse_db = calc_mse_and_peak(rx_buf, ref_r, ref_i, n, &peak_bin, &max_err);
     const char *verdict = (mse_db <= -40.0) ? "PASS" : "FAIL";
 
-    printf("  [%s] %-28s | N=%4d | Peak=%4d | MSE=%7.2f dB | DMA=%6.2f us | Core=%5.2f us\r\n",
+    printf("  [%s] %-28s | N=%4d | Peak=%4d | MSE=%7.2f dB | SG_DMA=%6.2f us | Core=%5.2f us\r\n",
            verdict, name, n, peak_bin, mse_db, elapsed_us, core_us(n));
 }
 
 static void print_time_legend(void) {
     printf("  Clocks (SLCR): CPU=%.2f MHz | GlobalTimer(XTime)=%.2f MHz | FCLK0(PL)=%.2f MHz\r\n",
            g_cpu_hz / 1e6, g_gt_hz / 1e6, g_fclk0_hz / 1e6);
-    printf("  DMA  = PS wall-clock: S2MM arm -> MM2S data frame + MM2S flush frame -> S2MM done\r\n");
-    printf("         (2 input frames + pipeline latency + PS DMA setup/polling; excludes MSE & UART)\r\n");
-    printf("  Core = N / FCLK0 = ideal FFT core streaming time per frame (1 sample/clock)\r\n");
+    printf("  SG_DMA = PS wall-clock: MM2S TAILDESC write -> S2MM & MM2S Idle (2-BD SG chain: data+flush)\r\n");
+    printf("           (excludes MSE & UART; for sustained streaming throughput run CONT 10 / CONT 100)\r\n");
+    printf("  Core   = N / FCLK0 = ideal FFT core streaming time per frame (1 sample/clock)\r\n");
 }
 
 static void run_full_7_suite(void) {
-    printf("\r\n--- Running 7-Test Hardware Verification Suite ---\r\n");
+    printf("\r\n--- Running 7-Test Hardware Verification Suite (Scatter-Gather DMA) ---\r\n");
     print_time_legend();
     run_and_verify("1. Impulse (N=1024)",          10, 1024, 1, 0);
     run_and_verify("2. Constant DC (N=1024)",      10, 1024, 1, 1);
@@ -320,7 +446,6 @@ static void cmd_custom_tone(int *ks, int num_k, int fwd_inv) {
     memset(flush_buf, 0, n * sizeof(cplx16_t));
 
     if (fwd_inv) {
-        // Forward FFT: x[n] = sum_j (amp * cos(2*pi*k_j*n/N))
         double amp = 0.88 / (double)num_k;
         for (int i = 0; i < n; i++) {
             double v = 0.0;
@@ -331,7 +456,6 @@ static void cmd_custom_tone(int *ks, int num_k, int fwd_inv) {
             tx_buf[i].i = 0;
         }
     } else {
-        // Inverse FFT: place symmetric conjugate spikes at k and (N-k) -> real time-domain tones
         int16_t spike = (int16_t)(16000 / num_k);
         for (int j = 0; j < num_k; j++) {
             int k = ks[j] % n;
@@ -341,20 +465,21 @@ static void cmd_custom_tone(int *ks, int num_k, int fwd_inv) {
         }
     }
 
-    uint16_t sc_sch = fwd_inv ? 0x3FFU : 0x003U; // For sparse IFFT spectrum, 1/4 scale keeps high SNR without overflow
+    uint16_t sc_sch = fwd_inv ? 0x3FFU : 0x003U;
     double   div_s  = fwd_inv ? (double)n : 4.0;
     uint16_t cfg_word = ((uint16_t)(active_nfft_code & 0x1F) << 11) | ((sc_sch & 0x3FFU) << 1) | (uint16_t)(fwd_inv & 1);
     fft_reset_and_config(active_nfft_code, sc_sch, (uint8_t)fwd_inv);
     int st = run_fft_dma_2frame(n, tx_buf, flush_buf, rx_buf, &elapsed_us);
     if (st != XST_SUCCESS) {
-        printf("[FAIL] DMA transfer error!\r\n");
+        printf("[FAIL] SG DMA transfer error (MM2S=0x%08X S2MM=0x%08X)!\r\n",
+               (unsigned)last_mm2s_sr, (unsigned)last_s2mm_sr);
         return;
     }
 
     compute_ref_fft_scaled(tx_buf, n, fwd_inv, div_s, ref_r, ref_i);
     double mse_db = calc_mse_and_peak(rx_buf, ref_r, ref_i, n, &peak_bin, &max_err);
 
-    printf("\r\n[%s] Custom %s (N=%d, Config=0x%04X, fwd_inv=%d) | MSE=%6.2f dB | MaxErr=%.2f LSB | DMA=%.2f us | Core=%.2f us\r\n",
+    printf("\r\n[%s] Custom %s (N=%d, Config=0x%04X, fwd_inv=%d) | MSE=%6.2f dB | MaxErr=%.2f LSB | SG_DMA=%.2f us | Core=%.2f us\r\n",
            (mse_db <= -40.0) ? "PASS" : "FAIL",
            fwd_inv ? "FFT TONE" : "IFFT TONE",
            n, (unsigned)cfg_word, fwd_inv, mse_db, max_err, elapsed_us, core_us(n));
@@ -380,128 +505,63 @@ static void cmd_custom_tone(int *ks, int num_k, int fwd_inv) {
 }
 
 // =========================================================================
-// Interactive Command 2: Continuous Multi-Frame Back-to-Back Streaming
-//   CONT  <frames> : Back-to-back continuous Forward FFT
-//   ICONT <frames> : Back-to-back continuous Inverse FFT (fwd_inv=0)
+// Interactive Command 2: Continuous Multi-Frame Scatter-Gather Streaming
+//   CONT  <frames> : 1..100 frames in ONE autonomous SG BD chain (FFT)
+//   ICONT <frames> : 1..100 frames in ONE autonomous SG BD chain (IFFT)
 // =========================================================================
-// =========================================================================
-// Shared large contiguous buffers for true multi-frame single-burst DMA
-// (Supported up to 8 MB via axi_dma_0 c_sg_length_width = 23)
-// =========================================================================
-#define CUSTOM_MAX_FRAMES 16
-static cplx16_t custom_tx[(CUSTOM_MAX_FRAMES + 1) * MAX_N]
-    __attribute__((aligned(64)));
-static cplx16_t custom_rx[CUSTOM_MAX_FRAMES * MAX_N]
-    __attribute__((aligned(64)));
-
-static int run_fft_dma_multi_burst(int n, int frames, cplx16_t *tx_frames_plus_flush, cplx16_t *rx_frames, double *elapsed_us) {
-    int frame_bytes = n * (int)sizeof(cplx16_t);
-    int tx_bytes    = (frames + 1) * frame_bytes;
-    int rx_bytes    = frames * frame_bytes;
-    int status;
-    XTime t0, t1;
-
-    memset(rx_frames, 0, rx_bytes);
-    Xil_DCacheFlushRange((UINTPTR)tx_frames_plus_flush, tx_bytes);
-    Xil_DCacheFlushRange((UINTPTR)rx_frames, rx_bytes);
-
-    XTime_GetTime(&t0);
-
-    // Arm S2MM for Output Frame 0
-    status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)&rx_frames[0], frame_bytes, XAXIDMA_DEVICE_TO_DMA);
-    if (status != XST_SUCCESS) return XST_FAILURE;
-
-    // Launch ONE single continuous (frames + 1) MM2S stream (c_sg_length_width=23 -> up to 8 MB)
-    status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)tx_frames_plus_flush, tx_bytes, XAXIDMA_DMA_TO_DEVICE);
-    if (status != XST_SUCCESS) return XST_FAILURE;
-
-    for (int fr = 0; fr < frames; fr++) {
-        int to = 4000000;
-        while (XAxiDma_Busy(&AxiDma, XAXIDMA_DEVICE_TO_DMA) && --to > 0) {}
-        if (to == 0) return XST_FAILURE;
-        if (fr + 1 < frames) {
-            status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)&rx_frames[(fr + 1) * n], frame_bytes, XAXIDMA_DEVICE_TO_DMA);
-            if (status != XST_SUCCESS) return XST_FAILURE;
-        }
-    }
-
-    int to = 4000000;
-    while (XAxiDma_Busy(&AxiDma, XAXIDMA_DMA_TO_DEVICE) && --to > 0) {}
-    if (to == 0) return XST_FAILURE;
-
-    XTime_GetTime(&t1);
-    Xil_DCacheInvalidateRange((UINTPTR)rx_frames, rx_bytes);
-
-    if (elapsed_us) {
-        *elapsed_us = ticks_to_us(t0, t1);
-    }
-    return XST_SUCCESS;
-}
-
 static void cmd_continuous_frames(int total_frames, int fwd_inv) {
     int n = active_n;
     if (total_frames < 1) total_frames = 1;
-    if (total_frames > 100) total_frames = 100;
+    if (total_frames > SG_MAX_FRAMES) total_frames = SG_MAX_FRAMES;
 
     uint16_t sc_sch = fwd_inv ? 0x3FFU : 0x003U;
     double   div_s  = fwd_inv ? (double)n : 4.0;
 
-    // Reference for a single frame (all frames share the same scenario)
-    gen_scenario(fwd_inv ? 2 : 4, n, &custom_tx[0]);
-    compute_ref_fft_scaled(&custom_tx[0], n, fwd_inv, div_s, ref_r, ref_i);
+    gen_scenario(fwd_inv ? 2 : 4, n, tx_buf);
+    memset(flush_buf, 0, n * sizeof(cplx16_t));
+    compute_ref_fft_scaled(tx_buf, n, fwd_inv, div_s, ref_r, ref_i);
 
-    int pass_frames = 0;
-    int num_bursts = 0;
     double total_us = 0.0;
-    double worst_mse = -99.99;
-
-    int remaining = total_frames;
-    while (remaining > 0) {
-        int chunk = (remaining > CUSTOM_MAX_FRAMES) ? CUSTOM_MAX_FRAMES : remaining;
-        for (int f = 0; f < chunk; f++) {
-            if (f > 0) memcpy(&custom_tx[f * n], &custom_tx[0], n * sizeof(cplx16_t));
-        }
-        memset(&custom_tx[chunk * n], 0, n * sizeof(cplx16_t));
-
-        double dt = 0.0;
-        fft_reset_and_config(active_nfft_code, sc_sch, (uint8_t)fwd_inv);
-        if (run_fft_dma_multi_burst(n, chunk, custom_tx, custom_rx, &dt) != XST_SUCCESS) {
-            printf("[FAIL] Continuous %s DMA error at burst %d (chunk=%d)\r\n",
-                   fwd_inv ? "FFT" : "IFFT", num_bursts, chunk);
-            break;
-        }
-        total_us += dt;
-        num_bursts++;
-        for (int f = 0; f < chunk; f++) {
-            double mse = calc_mse_and_peak(&custom_rx[f * n], ref_r, ref_i, n, NULL, NULL);
-            if (mse > worst_mse) worst_mse = mse;
-            if (mse <= -40.0) pass_frames++;
-        }
-        remaining -= chunk;
+    fft_reset_and_config(active_nfft_code, sc_sch, (uint8_t)fwd_inv);
+    int st = run_fft_sg_chain(n, total_frames, tx_buf, 1, flush_buf, sg_rx_buf, &total_us);
+    if (st != XST_SUCCESS) {
+        printf("[FAIL] Continuous SG %s DMA error (frames=%d, MM2S=0x%08X S2MM=0x%08X)\r\n",
+               fwd_inv ? "FFT" : "IFFT", total_frames,
+               (unsigned)last_mm2s_sr, (unsigned)last_s2mm_sr);
+        return;
     }
 
-    double avg_frame_us = (total_us > 0.0) ? (total_us / (double)total_frames) : 0.0;
+    int pass_frames = 0;
+    double worst_mse = -99.99;
+    for (int f = 0; f < total_frames; f++) {
+        double mse = calc_mse_and_peak(&sg_rx_buf[f * n], ref_r, ref_i, n, NULL, NULL);
+        if (mse > worst_mse) worst_mse = mse;
+        if (mse <= -40.0) pass_frames++;
+    }
+
+    double avg_frame_us    = (total_us > 0.0) ? (total_us / (double)total_frames) : 0.0;
     double throughput_msps = (total_us > 0.0) ? (((double)n * (double)total_frames) / total_us) : 0.0;
-    printf("\r\n[%s] Continuous Back-to-Back %s (N=%d, fwd_inv=%d)\r\n",
+    double efficiency_pct  = (g_fclk0_hz > 0.0) ? (100.0 * throughput_msps / (g_fclk0_hz / 1e6)) : 0.0;
+
+    printf("\r\n[%s] Continuous Back-to-Back %s via Scatter-Gather DMA (N=%d, fwd_inv=%d)\r\n",
            (pass_frames == total_frames) ? "PASS" : "FAIL",
            fwd_inv ? "FFT" : "IFFT", n, fwd_inv);
-    printf("  Frames: %d/%d PASS | Worst MSE: %6.2f dB\r\n", pass_frames, total_frames, worst_mse);
-    printf("  MM2S  : %d single-burst transfer(s) (%d data + %d flush = %d frames, c_sg_length_width=23)\r\n",
-           num_bursts, total_frames, num_bursts, total_frames + num_bursts);
-    printf("  System: DMA total %.2f us | %.2f us per output frame | %.2f MS/s (PS simple-mode DMA + polling)\r\n",
-           total_us, avg_frame_us, throughput_msps);
-    printf("  Core  : %.2f us per frame | %.1f MS/s (1 sample/clock @ FCLK0) -- gaps: see ILA slot_0 TVALID/TREADY\r\n",
+    printf("  Frames : %d/%d PASS | Worst MSE: %6.2f dB | DMASR: MM2S=0x%08X S2MM=0x%08X\r\n",
+           pass_frames, total_frames, worst_mse, (unsigned)last_mm2s_sr, (unsigned)last_s2mm_sr);
+    printf("  SG Ring: 1 autonomous BD chain (%d MM2S BDs [%d data + 1 flush] + %d S2MM BDs, 0 CPU polls/frame)\r\n",
+           total_frames + 1, total_frames, total_frames);
+    printf("  System : Total %.2f us | %.2f us/frame | %.2f MS/s (%.1f%% of %.1f MHz FCLK0)\r\n",
+           total_us, avg_frame_us, throughput_msps, efficiency_pct, g_fclk0_hz / 1e6);
+    printf("  Core   : %.2f us/frame | %.1f MS/s (1 sample/clock @ FCLK0) -- gaps: see ILA slot_0/slot_1\r\n",
            core_us(n), g_fclk0_hz / 1e6);
 }
 
 // =========================================================================
-// CUSTOM: evaluator-chosen per-frame signals, continuous DMA, all-points
-// UART dump. Mirrors the C simulator prompts (fft_sim_custom.c) so the
-// same values can be entered on the board and compared point by point
-// against demo/custom_all_points.txt with compare_points.py.
+// CUSTOM: evaluator-chosen per-frame signals, autonomous SG DMA, all-points
+// UART dump. Mirrors fft_sim_custom.c so board output matches demo/custom_all_points.txt
+// with 0 LSB difference via compare_points.py.
 // =========================================================================
-
-static int read_uart_line(char *buf, int maxlen);  // defined below
+static int read_uart_line(char *buf, int maxlen);
 
 static void prompt_line(const char *prompt, char *buf, int maxlen) {
     printf("%s", prompt);
@@ -514,8 +574,6 @@ static int16_t clamp16_fw(long v) {
     return (int16_t)v;
 }
 
-// Deterministic PRNG (xorshift32), same algorithm as the C simulator
-// side should use for random frames so seeds reproduce across tools.
 static uint32_t xs_state;
 static double xs_uniform(void) {
     xs_state ^= xs_state << 13;
@@ -529,9 +587,6 @@ static void cmd_custom_interactive(void) {
     char line[128];
     int n;
 
-    // Ask N first, mirroring the C simulator prompt order, so the
-    // board run cannot silently use a stale SIZE while the C golden
-    // file was generated for a different N.
     while (1) {
         prompt_line("FFT size N (1024 / 256 / 64): ", line, sizeof(line));
         n = atoi(line);
@@ -552,7 +607,7 @@ static void cmd_custom_interactive(void) {
     int fwd_inv = (strstr(line, "ifft") != NULL) ? 0 : 1;
 
     int has_const = 0, has_rand = 0;
-    memset(custom_tx, 0, (frames + 1) * n * sizeof(cplx16_t));
+    memset(custom_tx, 0, (size_t)(frames + 1) * (size_t)n * sizeof(cplx16_t));
     for (int fr = 0; fr < frames; fr++) {
         cplx16_t *buf = &custom_tx[fr * n];
         printf("--- Frame %d ---\r\n", fr);
@@ -633,87 +688,43 @@ static void cmd_custom_interactive(void) {
                     buf[i].i = 0;
                 }
             } else {
-                // Keep spike in double, exactly as the C simulator
-                // does; truncating to int first can shift a spike
-                // sample by 1 LSB vs the golden input.
                 double spike = 16000.0 / num_k * amp_scale;
                 for (int j = 0; j < num_k; j++) {
                     int k = ks[j];
                     int m = (n - k) % n;
-                    buf[k].r = clamp16_fw(buf[k].r +
-                        llround(spike * cos(phase)));
-                    buf[k].i = clamp16_fw(buf[k].i +
-                        llround(spike * sin(phase)));
+                    buf[k].r = clamp16_fw(buf[k].r + llround(spike * cos(phase)));
+                    buf[k].i = clamp16_fw(buf[k].i + llround(spike * sin(phase)));
                     if (m != k) {
-                        buf[m].r = clamp16_fw(buf[m].r +
-                            llround(spike * cos(phase)));
-                        buf[m].i = clamp16_fw(buf[m].i -
-                            llround(spike * sin(phase)));
+                        buf[m].r = clamp16_fw(buf[m].r + llround(spike * cos(phase)));
+                        buf[m].i = clamp16_fw(buf[m].i - llround(spike * sin(phase)));
                     }
                 }
             }
         }
     }
-    // Flush frame stays zero (already memset).
 
     uint16_t sc_sch;
     double div_s;
     if (fwd_inv) {
         sc_sch = 0x3FF; div_s = (double)n;
     } else if (has_const) {
-        sc_sch = 0x3FF; div_s = (double)n;          // 1/N full scale (prevents DC IFFT overflow)
+        sc_sch = 0x3FF; div_s = (double)n;
     } else if (has_rand) {
-        sc_sch = 0x155; div_s = sqrt((double)n);    // 1/sqrt(N) unitary scale (prevents Gaussian IFFT overflow)
+        sc_sch = 0x155; div_s = sqrt((double)n);
     } else {
-        sc_sch = 0x003; div_s = 4.0;                // 1/4 scale for sparse tone/impulse IFFT
+        sc_sch = 0x003; div_s = 4.0;
     }
     fft_reset_and_config(active_nfft_code, sc_sch, (uint8_t)fwd_inv);
 
-    int frame_bytes = n * (int)sizeof(cplx16_t);
-    memset(custom_rx, 0, frames * frame_bytes);
-    Xil_DCacheFlushRange((UINTPTR)custom_tx, (frames + 1) * frame_bytes);
-    Xil_DCacheFlushRange((UINTPTR)custom_rx, frames * frame_bytes);
-
-    XTime t0, t1;
-    XTime_GetTime(&t0);
-    int status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)&custom_rx[0],
-                                        frame_bytes,
-                                        XAXIDMA_DEVICE_TO_DMA);
-    if (status != XST_SUCCESS) {
-        printf("[FAIL] S2MM arm failed\r\n");
+    double dma_us = 0.0;
+    int st = run_fft_sg_chain(n, frames, custom_tx, 0, &custom_tx[frames * n], sg_rx_buf, &dma_us);
+    if (st != XST_SUCCESS) {
+        printf("[FAIL] CUSTOM SG DMA failed (MM2S=0x%08X S2MM=0x%08X)\r\n",
+               (unsigned)last_mm2s_sr, (unsigned)last_s2mm_sr);
         return;
     }
-    status = XAxiDma_SimpleTransfer(&AxiDma, (UINTPTR)custom_tx,
-                                    (frames + 1) * frame_bytes,
-                                    XAXIDMA_DMA_TO_DEVICE);
-    if (status != XST_SUCCESS) {
-        printf("[FAIL] MM2S launch failed\r\n");
-        return;
-    }
-    for (int fr = 0; fr < frames; fr++) {
-        int to = 4000000;
-        while (XAxiDma_Busy(&AxiDma, XAXIDMA_DEVICE_TO_DMA) && --to > 0) {}
-        if (to == 0) {
-            printf("[FAIL] S2MM timeout frame %d\r\n", fr);
-            return;
-        }
-        if (fr + 1 < frames) {
-            status = XAxiDma_SimpleTransfer(
-                &AxiDma, (UINTPTR)&custom_rx[(fr + 1) * n], frame_bytes,
-                XAXIDMA_DEVICE_TO_DMA);
-            if (status != XST_SUCCESS) {
-                printf("[FAIL] S2MM re-arm failed frame %d\r\n", fr + 1);
-                return;
-            }
-        }
-    }
-    int to = 4000000;
-    while (XAxiDma_Busy(&AxiDma, XAXIDMA_DMA_TO_DEVICE) && --to > 0) {}
-    XTime_GetTime(&t1);
-    Xil_DCacheInvalidateRange((UINTPTR)custom_rx, frames * frame_bytes);
 
-    double dma_us = ticks_to_us(t0, t1);
-    double avg_us = dma_us / (double)frames;
+    double avg_us   = dma_us / (double)frames;
     double sys_msps = ((double)n * (double)frames) / dma_us;
     uint16_t cfg_word = ((uint16_t)(active_nfft_code & 0x1F) << 11) |
                         ((sc_sch & 0x3FFU) << 1) | (uint16_t)(fwd_inv & 1);
@@ -721,7 +732,7 @@ static void cmd_custom_interactive(void) {
     printf("\r\n=========================================================================\r\n");
     printf("  [CUSTOM] N=%d | Frames=%d | %s | Config=0x%04X (scale=0x%03X)\r\n",
            n, frames, fwd_inv ? "FFT" : "IFFT", (unsigned)cfg_word, (unsigned)sc_sch);
-    printf("  System : DMA total %.2f us | %.2f us/frame | %.2f MS/s (1 single burst)\r\n",
+    printf("  System : SG DMA total %.2f us | %.2f us/frame | %.2f MS/s (1 autonomous SG chain)\r\n",
            dma_us, avg_us, sys_msps);
     printf("  Core   : %.2f us/frame | %.1f MS/s (1 sample/clock @ FCLK0=%.2f MHz)\r\n",
            core_us(n), g_fclk0_hz / 1e6, g_fclk0_hz / 1e6);
@@ -735,12 +746,12 @@ static void cmd_custom_interactive(void) {
         int pk = 0;
         double max_e = 0.0;
         compute_ref_fft_scaled(&custom_tx[fr * n], n, fwd_inv, div_s, ref_r, ref_i);
-        double mse_db = calc_mse_and_peak(&custom_rx[fr * n], ref_r, ref_i, n, &pk, &max_e);
+        double mse_db = calc_mse_and_peak(&sg_rx_buf[fr * n], ref_r, ref_i, n, &pk, &max_e);
         if (mse_db > worst_mse) worst_mse = mse_db;
         int ok = (mse_db <= -40.0);
         if (ok) pass_cnt++;
         printf("  %5d | %7d | (%6d, %6d) | %10.2f | %11.2f | [%s]\r\n",
-               fr, pk, custom_rx[fr * n + pk].r, custom_rx[fr * n + pk].i,
+               fr, pk, sg_rx_buf[fr * n + pk].r, sg_rx_buf[fr * n + pk].i,
                mse_db, max_e, ok ? "PASS" : "FAIL");
     }
     printf("=========================================================================\r\n");
@@ -769,7 +780,7 @@ static void cmd_custom_interactive(void) {
     }
     for (int fr = 0; fr < frames; fr++) {
         for (int i = 0; i < n; i++) {
-            cplx16_t v = custom_rx[fr * n + i];
+            cplx16_t v = sg_rx_buf[fr * n + i];
             uint32_t raw = ((uint32_t)(uint16_t)v.i << 16) | (uint16_t)v.r;
             printf("[output] frame=%d idx=%d Re=%d Im=%d hex=%08X\r\n",
                    fr, i, v.r, v.i, (unsigned)raw);
@@ -778,13 +789,12 @@ static void cmd_custom_interactive(void) {
     printf("----- END BOARD ALL POINTS -----\r\n");
 }
 
-
 static void print_help(void) {
     printf("\r\n================ Interactive Zybo Z7-20 FFT Demo Console ================\r\n");
     printf("  TONE  k1 [k2 k3 k4]  : Custom k Forward FFT (e.g. TONE 20 100 300 500)\r\n");
     printf("  ITONE k1 [k2 k3 k4]  : Custom k Inverse FFT (e.g. ITONE 20 100 300 500)\r\n");
-    printf("  CONT  <frames>       : Back-to-back continuous FFT  (e.g. CONT 10)\r\n");
-    printf("  ICONT <frames>       : Back-to-back continuous IFFT (e.g. ICONT 10)\r\n");
+    printf("  CONT  <1..100>       : Autonomous SG DMA continuous FFT  (e.g. CONT 10 / CONT 100)\r\n");
+    printf("  ICONT <1..100>       : Autonomous SG DMA continuous IFFT (e.g. ICONT 10 / ICONT 100)\r\n");
     printf("  SIZE  <1024|256|64>  : Switch active FFT size N (current N=%d)\r\n", active_n);
     printf("  RUN7                 : Re-run full 7-test hardware verification suite\r\n");
     printf("  BEACON               : Run 10x 4-Tone FFT pulses for live ILA trigger\r\n");
@@ -816,22 +826,26 @@ int main(void) {
     setvbuf(stdout, NULL, _IONBF, 0);
 
     printf("\r\n=============================================================================\r\n");
-    printf("  Zybo Z7-20 Real-Hardware AXI FFT (Radix-2^2 SDF) + DMA Verification\r\n");
-    printf("  ARM Cortex-A9 PS <-> AXI DMA (HP0) <-> axi_fft_0 + System ILA\r\n");
+    printf("  Zybo Z7-20 Real-Hardware AXI FFT (Radix-2^2 SDF) + Scatter-Gather DMA\r\n");
+    printf("  ARM Cortex-A9 PS <-> AXI DMA SG (HP0) <-> axi_fft_0 + System ILA\r\n");
     printf("=============================================================================\r\n");
 
     Xil_Out32(GPIO_BASEADDR + GPIO_CH1_TRI, 0x0U);
     Xil_Out32(GPIO_BASEADDR + GPIO_CH2_TRI, 0x0U);
 
-    XAxiDma_Config *cfg = XAxiDma_LookupConfig(DMA_BASEADDR);
-    if (!cfg || XAxiDma_CfgInitialize(&AxiDma, cfg) != XST_SUCCESS) {
-        printf("[FATAL] AXI DMA initialization failed!\r\n");
+    if (dma_sg_reset() != XST_SUCCESS) {
+        printf("[FATAL] AXI DMA reset timeout!\r\n");
         return -1;
     }
-    XAxiDma_IntrDisable(&AxiDma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DMA_TO_DEVICE);
-    XAxiDma_IntrDisable(&AxiDma, XAXIDMA_IRQ_ALL_MASK, XAXIDMA_DEVICE_TO_DMA);
+    uint32_t m_sr = Xil_In32(DMA_BASEADDR + DMA_MM2S_DMASR);
+    uint32_t s_sr = Xil_In32(DMA_BASEADDR + DMA_S2MM_DMASR);
+    if (!(m_sr & DMASR_SGINCLD) || !(s_sr & DMASR_SGINCLD)) {
+        printf("[FATAL] AXI DMA Scatter-Gather not enabled in bitstream (MM2S=0x%08X S2MM=0x%08X)!\r\n",
+               (unsigned)m_sr, (unsigned)s_sr);
+        return -1;
+    }
 
-    printf("[OK] AXI DMA & AXI GPIO initialized. Running Hardware FFT Suite...\r\n");
+    printf("[OK] AXI DMA (Scatter-Gather Mode, SGIncld=1) & AXI GPIO initialized.\r\n");
     detect_clocks();
     run_full_7_suite();
     print_help();

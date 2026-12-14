@@ -29,15 +29,21 @@ set_property -dict [list \
     CONFIG.PCW_UIPARAM_DDR_BUS_WIDTH {32 Bit} \
 ] $ps7
 
-# 2. Instantiate AXI DMA
+# 2. Instantiate AXI DMA (Scatter-Gather Mode — verified 99.56 MS/s steady-state)
 set dma [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_dma:7.1 axi_dma_0]
 set_property -dict [list \
-    CONFIG.c_include_sg {0} \
+    CONFIG.c_include_sg {1} \
     CONFIG.c_sg_include_stscntrl_strm {0} \
+    CONFIG.c_sg_length_width {23} \
+    CONFIG.c_m_axi_mm2s_data_width {64} \
+    CONFIG.c_m_axi_s2mm_data_width {64} \
     CONFIG.c_m_axis_mm2s_tdata_width {32} \
     CONFIG.c_s_axis_s2mm_tdata_width {32} \
-    CONFIG.c_mm2s_burst_size {256} \
-    CONFIG.c_s2mm_burst_size {256} \
+    CONFIG.c_mm2s_burst_size {64} \
+    CONFIG.c_s2mm_burst_size {64} \
+    CONFIG.c_include_mm2s_sf {0} \
+    CONFIG.c_include_s2mm_sf {0} \
+    CONFIG.c_increase_throughput {1} \
 ] $dma
 
 # 3. Instantiate AXI GPIO (Dynamic FFT Runtime Configuration)
@@ -53,9 +59,9 @@ set_property -dict [list \
 # 4. Instantiate Custom AXI FFT IP
 set fft [create_bd_cell -type ip -vlnv kookmin.ac.kr:user:axi_fft:1.0 axi_fft_0]
 
-# 5. Instantiate SmartConnect for High-Performance DDR Access (HP0)
+# 5. Instantiate SmartConnect for High-Performance DDR Access (HP0: MM2S + S2MM + SG)
 set smc [create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:1.0 axi_smc]
-set_property -dict [list CONFIG.NUM_SI {2} CONFIG.NUM_MI {1}] $smc
+set_property -dict [list CONFIG.NUM_SI {3} CONFIG.NUM_MI {1}] $smc
 
 # 6. Instantiate AXI Interconnect for GP0 (Control Registers)
 set ic [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 ps7_0_axi_periph]
@@ -82,6 +88,7 @@ connect_bd_net [get_bd_pins ps7_0/FCLK_CLK0] \
     [get_bd_pins ps7_0/M_AXI_GP0_ACLK] \
     [get_bd_pins ps7_0/S_AXI_HP0_ACLK] \
     [get_bd_pins axi_dma_0/s_axi_lite_aclk] \
+    [get_bd_pins axi_dma_0/m_axi_sg_aclk] \
     [get_bd_pins axi_dma_0/m_axi_mm2s_aclk] \
     [get_bd_pins axi_dma_0/m_axi_s2mm_aclk] \
     [get_bd_pins axi_fft_0/aclk] \
@@ -116,9 +123,10 @@ connect_bd_intf_net [get_bd_intf_pins ps7_0/M_AXI_GP0] [get_bd_intf_pins ps7_0_a
 connect_bd_intf_net [get_bd_intf_pins ps7_0_axi_periph/M00_AXI] [get_bd_intf_pins axi_dma_0/S_AXI_LITE]
 connect_bd_intf_net [get_bd_intf_pins ps7_0_axi_periph/M01_AXI] [get_bd_intf_pins axi_gpio_0/S_AXI]
 
-# ================= AXI HP0 (High Throughput DMA) =================
+# ================= AXI HP0 (High Throughput SG DMA) =================
 connect_bd_intf_net [get_bd_intf_pins axi_dma_0/M_AXI_MM2S] [get_bd_intf_pins axi_smc/S00_AXI]
 connect_bd_intf_net [get_bd_intf_pins axi_dma_0/M_AXI_S2MM] [get_bd_intf_pins axi_smc/S01_AXI]
+connect_bd_intf_net [get_bd_intf_pins axi_dma_0/M_AXI_SG]   [get_bd_intf_pins axi_smc/S02_AXI]
 connect_bd_intf_net [get_bd_intf_pins axi_smc/M00_AXI] [get_bd_intf_pins ps7_0/S_AXI_HP0]
 
 # ================= AXI4-Stream Data Path =================

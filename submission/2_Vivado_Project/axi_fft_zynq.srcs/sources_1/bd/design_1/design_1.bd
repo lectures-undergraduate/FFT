@@ -543,26 +543,60 @@
         "inst_hier_path": "axi_dma_0",
         "has_run_ip_tcl": "true",
         "parameters": {
-          "c_include_sg": {
+          "c_include_mm2s_sf": {
             "value": "0"
+          },
+          "c_include_s2mm_sf": {
+            "value": "0"
+          },
+          "c_include_sg": {
+            "value": "1"
+          },
+          "c_increase_throughput": {
+            "value": "1"
+          },
+          "c_m_axi_mm2s_data_width": {
+            "value": "64"
+          },
+          "c_m_axi_s2mm_data_width": {
+            "value": "64"
           },
           "c_m_axis_mm2s_tdata_width": {
             "value": "32"
           },
           "c_mm2s_burst_size": {
-            "value": "256"
+            "value": "64"
           },
           "c_s2mm_burst_size": {
-            "value": "256"
+            "value": "64"
           },
           "c_s_axis_s2mm_tdata_width": {
             "value": "32"
+          },
+          "c_sg_include_stscntrl_strm": {
+            "value": "0"
           },
           "c_sg_length_width": {
             "value": "23"
           }
         },
         "interface_ports": {
+          "M_AXI_SG": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "END_POINT",
+                "value_src": "auto"
+              }
+            },
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "mode": "Master",
+            "address_space_ref": "Data_SG",
+            "base_address": {
+              "minimum": "0x00000000",
+              "maximum": "0xFFFFFFFF",
+              "width": "32"
+            }
+          },
           "M_AXI_MM2S": {
             "bd_attributes": {
               "TYPE": {
@@ -603,6 +637,10 @@
               "width": "32"
             },
             "Data_S2MM": {
+              "range": "4G",
+              "width": "32"
+            },
+            "Data_SG": {
               "range": "4G",
               "width": "32"
             }
@@ -654,7 +692,7 @@
             "value": "1"
           },
           "NUM_SI": {
-            "value": "2"
+            "value": "3"
           }
         },
         "interface_ports": {
@@ -694,6 +732,32 @@
               },
               "NUM_WRITE_OUTSTANDING": {
                 "value": "16"
+              }
+            },
+            "bridges": [
+              "M00_AXI"
+            ],
+            "bd_attributes": {
+              "BRIDGES": {
+                "value": "M00_AXI",
+                "value_src": "auto"
+              },
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
+          },
+          "S02_AXI": {
+            "mode": "Slave",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "parameters": {
+              "NUM_READ_OUTSTANDING": {
+                "value": "2"
+              },
+              "NUM_WRITE_OUTSTANDING": {
+                "value": "2"
               }
             },
             "bridges": [
@@ -1000,6 +1064,12 @@
           "axi_smc/S01_AXI"
         ]
       },
+      "axi_dma_0_M_AXI_SG": {
+        "interface_ports": [
+          "axi_dma_0/M_AXI_SG",
+          "axi_smc/S02_AXI"
+        ]
+      },
       "axi_fft_0_m_axis_data": {
         "interface_ports": [
           "axi_fft_0/m_axis_data",
@@ -1108,7 +1178,8 @@
           "axi_smc/aclk",
           "axi_gp_smc/aclk",
           "system_ila_0/clk",
-          "rst_ps7_0_100M/slowest_sync_clk"
+          "rst_ps7_0_100M/slowest_sync_clk",
+          "axi_dma_0/m_axi_sg_aclk"
         ]
       },
       "ps7_0_FCLK_RESET0_N": {
@@ -1173,6 +1244,15 @@
             }
           },
           "Data_S2MM": {
+            "segments": {
+              "SEG_ps7_0_HP0_DDR_LOWOCM": {
+                "address_block": "/ps7_0/S_AXI_HP0/HP0_DDR_LOWOCM",
+                "offset": "0x00000000",
+                "range": "1G"
+              }
+            }
+          },
+          "Data_SG": {
             "segments": {
               "SEG_ps7_0_HP0_DDR_LOWOCM": {
                 "address_block": "/ps7_0/S_AXI_HP0/HP0_DDR_LOWOCM",

@@ -1,16 +1,146 @@
-﻿=============================================================================
-  Zybo Z7-20 Real-Hardware AXI FFT (Radix-2^2 SDF) + DMA Verification
-  ARM Cortex-A9 PS <-> AXI DMA (HP0, c_sg_length_width=23) <-> axi_fft_0 + System ILA
+﻿
 =============================================================================
---- Running 7-Test Hardware Verification Suite ---
+  Zybo Z7-20 Real-Hardware AXI FFT (Radix-2^2 SDF) + Scatter-Gather DMA
+  ARM Cortex-A9 PS <-> AXI DMA SG (HP0) <-> axi_fft_0 + System ILA
+=============================================================================
+[OK] AXI DMA (Scatter-Gather Mode, SGIncld=1) & AXI GPIO initialized.
+
+--- Running 7-Test Hardware Verification Suite (Scatter-Gather DMA) ---
   Clocks (SLCR): CPU=666.67 MHz | GlobalTimer(XTime)=333.33 MHz | FCLK0(PL)=100.00 MHz
-  DMA  = PS wall-clock: S2MM arm -> MM2S data frame + MM2S flush frame -> S2MM done
-  Core = N / FCLK0 = ideal FFT core streaming time per frame (1 sample/clock)
-  [PASS] 1. Impulse (N=1024)          | N=1024 | Peak=   0 | MSE= -59.67 dB | DMA= 39.74 us | Core=10.24 us
-  [PASS] 2. Constant DC (N=1024)      | N=1024 | Peak=   0 | MSE= -75.77 dB | DMA= 39.50 us | Core=10.24 us
-  [PASS] 3. 4-Tone (N=1024)           | N=1024 | Peak=  12 | MSE= -51.60 dB | DMA= 39.49 us | Core=10.24 us
-  [PASS] 4. Gaussian Noise (N=1024)   | N=1024 | Peak= 163 | MSE= -48.96 dB | DMA= 39.72 us | Core=10.24 us
-  [PASS] 5. Variable Gaussian (N=256) | N= 256 | Peak= 250 | MSE= -55.52 dB | DMA= 15.90 us | Core= 2.56 us
-  [PASS] 6. Variable Gaussian (N=64)  | N=  64 | Peak=  39 | MSE= -61.94 dB | DMA=  8.83 us | Core= 0.64 us
-  [PASS] 7. Inverse FFT (N=64)        | N=  64 | Peak=  40 | MSE= -53.19 dB | DMA=  8.88 us | Core= 0.64 us
---- 7-Test Suite Complete (7/7 PASS) ---
+  SG_DMA = PS wall-clock: MM2S TAILDESC write -> S2MM & MM2S Idle (2-BD SG chain: data+flush)
+           (excludes MSE & UART; for sustained streaming throughput run CONT 10 / CONT 100)
+  Core   = N / FCLK0 = ideal FFT core streaming time per frame (1 sample/clock)
+  [PASS] 1. Impulse (N=1024)          | N=1024 | Peak=   0 | MSE= -59.67 dB | SG_DMA= 34.88 us | Core=10.24 us
+  [PASS] 2. Constant DC (N=1024)      | N=1024 | Peak=   0 | MSE= -75.77 dB | SG_DMA= 34.85 us | Core=10.24 us
+  [PASS] 3. 4-Tone (N=1024)           | N=1024 | Peak=  12 | MSE= -51.60 dB | SG_DMA= 34.94 us | Core=10.24 us
+  [PASS] 4. Gaussian Noise (N=1024)   | N=1024 | Peak= 163 | MSE= -48.96 dB | SG_DMA= 34.93 us | Core=10.24 us
+  [PASS] 5. Variable Gaussian (N=256) | N= 256 | Peak= 250 | MSE= -55.52 dB | SG_DMA= 12.08 us | Core= 2.56 us
+  [PASS] 6. Variable Gaussian (N=64)  | N=  64 | Peak=  39 | MSE= -61.94 dB | SG_DMA=  5.95 us | Core= 0.64 us
+  [PASS] 7. Inverse FFT (N=64)        | N=  64 | Peak=  40 | MSE= -53.19 dB | SG_DMA=  5.90 us | Core= 0.64 us
+--- 7-Test Suite Complete ---
+
+================ Interactive Zybo Z7-20 FFT Demo Console ================
+  TONE  k1 [k2 k3 k4]  : Custom k Forward FFT (e.g. TONE 20 100 300 500)
+  ITONE k1 [k2 k3 k4]  : Custom k Inverse FFT (e.g. ITONE 20 100 300 500)
+  CONT  <1..100>       : Autonomous SG DMA continuous FFT  (e.g. CONT 10 / CONT 100)
+  ICONT <1..100>       : Autonomous SG DMA continuous IFFT (e.g. ICONT 10 / ICONT 100)
+  SIZE  <1024|256|64>  : Switch active FFT size N (current N=1024)
+  RUN7                 : Re-run full 7-test hardware verification suite
+  BEACON               : Run 10x 4-Tone FFT pulses for live ILA trigger
+  CUSTOM               : Evaluator-chosen per-frame signals, all-points dump
+  HELP                 : Show this command menu
+=========================================================================
+
+FFT[N=1024]> TONE 20 100 300 500
+
+[PASS] Custom FFT TONE (N=1024, Config=0x57FF, fwd_inv=1) | MSE=-60.38 dB | MaxErr=1.43 LSB | SG_DMA=34.88 us | Core=10.24 us
+  Requested k bins & Mirror (N-k) Hardware Outputs (TDATA = {Im, Re}):
+    k=  20: Re=  3605 Im=    1 (0x00010E15) | Mirror 1004: Re=  3604 Im=    1 (0x00010E14)
+    k= 100: Re=  3605 Im=    0 (0x00000E15) | Mirror  924: Re=  3604 Im=    1 (0x00010E14)
+    k= 300: Re=  3604 Im=    0 (0x00000E14) | Mirror  724: Re=  3605 Im=    0 (0x00000E15)
+    k= 500: Re=  3605 Im=    0 (0x00000E15) | Mirror  524: Re=  3604 Im=    0 (0x00000E14)
+
+FFT[N=1024]> ITONE 20 100 300 500
+
+[PASS] Custom IFFT TONE (N=1024, Config=0x5006, fwd_inv=0) | MSE=-66.14 dB | MaxErr=4.12 LSB | SG_DMA=34.87 us | Core=10.24 us
+  Time-Domain IFFT Output Samples x[0..7] (HW vs Float Ref):
+    x[0]: HW=(  8000,     0) | Ref=( 8000.0,    0.0)
+    x[1]: HW=(  1092,     0) | Ref=( 1092.1,   -0.0)
+    x[2]: HW=(  2876,     0) | Ref=( 2876.7,   -0.0)
+    x[3]: HW=(   828,     0) | Ref=(  829.6,   -0.0)
+    x[4]: HW=(  3074,     0) | Ref=( 3074.5,    0.0)
+    x[5]: HW=( -4180,     0) | Ref=(-4176.8,    0.0)
+    x[6]: HW=(  1672,     0) | Ref=( 1672.6,    0.0)
+    x[7]: HW=(   656,     0) | Ref=(  654.7,    0.0)
+
+FFT[N=1024]> CONT 10
+
+[PASS] Continuous Back-to-Back FFT via Scatter-Gather DMA (N=1024, fwd_inv=1)
+  Frames : 10/10 PASS | Worst MSE: -51.60 dB | DMASR: MM2S=0x0001100A S2MM=0x0001100A
+  SG Ring: 1 autonomous BD chain (11 MM2S BDs [10 data + 1 flush] + 10 S2MM BDs, 0 CPU polls/frame)
+  System : Total 127.77 us | 12.78 us/frame | 80.14 MS/s (80.1% of 100.0 MHz FCLK0)
+  Core   : 10.24 us/frame | 100.0 MS/s (1 sample/clock @ FCLK0) -- gaps: see ILA slot_0/slot_1
+
+FFT[N=1024]> ICONT 10
+
+[PASS] Continuous Back-to-Back IFFT via Scatter-Gather DMA (N=1024, fwd_inv=0)
+  Frames : 10/10 PASS | Worst MSE: -72.80 dB | DMASR: MM2S=0x0001100A S2MM=0x0001100A
+  SG Ring: 1 autonomous BD chain (11 MM2S BDs [10 data + 1 flush] + 10 S2MM BDs, 0 CPU polls/frame)
+  System : Total 128.40 us | 12.84 us/frame | 79.75 MS/s (79.8% of 100.0 MHz FCLK0)
+  Core   : 10.24 us/frame | 100.0 MS/s (1 sample/clock @ FCLK0) -- gaps: see ILA slot_0/slot_1
+
+FFT[N=1024]> CONT 100
+
+[PASS] Continuous Back-to-Back FFT via Scatter-Gather DMA (N=1024, fwd_inv=1)
+  Frames : 100/100 PASS | Worst MSE: -51.60 dB | DMASR: MM2S=0x0001100A S2MM=0x0001100A
+  SG Ring: 1 autonomous BD chain (101 MM2S BDs [100 data + 1 flush] + 100 S2MM BDs, 0 CPU polls/frame)
+  System : Total 1058.61 us | 10.59 us/frame | 96.73 MS/s (96.7% of 100.0 MHz FCLK0)
+  Core   : 10.24 us/frame | 100.0 MS/s (1 sample/clock @ FCLK0) -- gaps: see ILA slot_0/slot_1
+
+FFT[N=1024]> ICONT 100
+
+[PASS] Continuous Back-to-Back IFFT via Scatter-Gather DMA (N=1024, fwd_inv=0)
+  Frames : 100/100 PASS | Worst MSE: -72.80 dB | DMASR: MM2S=0x0001100A S2MM=0x0001100A
+  SG Ring: 1 autonomous BD chain (101 MM2S BDs [100 data + 1 flush] + 100 S2MM BDs, 0 CPU polls/frame)
+  System : Total 1058.62 us | 10.59 us/frame | 96.73 MS/s (96.7% of 100.0 MHz FCLK0)
+  Core   : 10.24 us/frame | 100.0 MS/s (1 sample/clock @ FCLK0) -- gaps: see ILA slot_0/slot_1
+
+FFT[N=1024]> SIZE 256
+[OK] Active FFT size set to N=256 (nfft_code=8)
+
+FFT[N=256]> CONT 10
+
+[PASS] Continuous Back-to-Back FFT via Scatter-Gather DMA (N=256, fwd_inv=1)
+  Frames : 10/10 PASS | Worst MSE: -57.64 dB | DMASR: MM2S=0x0001100A S2MM=0x0001100A
+  SG Ring: 1 autonomous BD chain (11 MM2S BDs [10 data + 1 flush] + 10 S2MM BDs, 0 CPU polls/frame)
+  System : Total 35.65 us | 3.56 us/frame | 71.82 MS/s (71.8% of 100.0 MHz FCLK0)
+  Core   : 2.56 us/frame | 100.0 MS/s (1 sample/clock @ FCLK0) -- gaps: see ILA slot_0/slot_1
+
+FFT[N=256]> CONT 100
+
+[PASS] Continuous Back-to-Back FFT via Scatter-Gather DMA (N=256, fwd_inv=1)
+  Frames : 100/100 PASS | Worst MSE: -57.64 dB | DMASR: MM2S=0x0001100A S2MM=0x0001100A
+  SG Ring: 1 autonomous BD chain (101 MM2S BDs [100 data + 1 flush] + 100 S2MM BDs, 0 CPU polls/frame)
+  System : Total 275.04 us | 2.75 us/frame | 93.08 MS/s (93.1% of 100.0 MHz FCLK0)
+  Core   : 2.56 us/frame | 100.0 MS/s (1 sample/clock @ FCLK0) -- gaps: see ILA slot_0/slot_1
+
+FFT[N=256]> SIZE 1024
+[OK] Active FFT size set to N=1024 (nfft_code=10)
+
+FFT[N=1024]> CUSTOM
+FFT size N (1024 / 256 / 64): 1024
+Frames (1..16): 4
+FFT or IFFT (fft / ifft): fft
+--- Frame 0 ---
+  Signal type (tone / impulse / constant / random): tone
+  Tone positions k (up to 4, space separated): 20 100 300 500
+  Phase of this frame (degrees): 0
+  Amplitude scale of this frame: 1
+--- Frame 1 ---
+  Signal type (tone / impulse / constant / random): random
+  Random Gaussian seed: 1
+--- Frame 2 ---
+  Signal type (tone / impulse / constant / random): impulse
+  Impulse position n0: 5
+--- Frame 3 ---
+  Signal type (tone / impulse / constant / random): constant
+  Constant value (-0.999..0.999): 0.5
+
+=========================================================================
+  [CUSTOM] N=1024 | Frames=4 | FFT | Config=0x57FF (scale=0x3FF)
+  System : SG DMA total 66.01 us | 16.50 us/frame | 62.05 MS/s (1 autonomous SG chain)
+  Core   : 10.24 us/frame | 100.0 MS/s (1 sample/clock @ FCLK0=100.00 MHz)
+-------------------------------------------------------------------------
+  Frame | PeakIdx |  Peak (Re, Im)    |   MSE (dB)  | MaxErr(LSB) | Status
+-------------------------------------------------------------------------
+      0 |      20 | (  3605,      1) |     -60.38 |        1.43 | [PASS]
+      1 |    1006 | (   806,     63) |     -49.48 |        3.19 | [PASS]
+      2 |     191 | (    30,     14) |     -34.45 |        1.35 | [FAIL]
+      3 |       0 | ( 16384,      0) |     -99.99 |        0.00 | [PASS]
+=========================================================================
+  Summary: 3/4 PASS | Worst MSE = -34.45 dB (target <= -40.00 dB)
+=========================================================================
+Dump all points over UART for file compare? (y/n): n
+[CUSTOM] Skipped UART point dump.
+
+FFT[N=1024]> 
