@@ -167,7 +167,30 @@ int main(int argc, char **argv) {
     cplx16_t *out = malloc(n * sizeof(cplx16_t));
     cplx_double_t *f_in  = malloc(n * sizeof(cplx_double_t));
     cplx_double_t *f_out = malloc(n * sizeof(cplx_double_t));
-    uint16_t scale_sch = inverse ? 0x003 : 0x3FF;
+    int has_const = 0, has_rand = 0;
+    for (int fr = 0; fr < frames; fr++) {
+        if (frame_type[fr] == 2) has_const = 1;
+        if (frame_type[fr] == 3) has_rand  = 1;
+    }
+    uint16_t scale_sch;
+    double div_s;
+    if (!inverse) {
+        scale_sch = 0x3FF; div_s = (double)n;
+    } else if (has_const) {
+        scale_sch = 0x3FF; div_s = (double)n;          // 1/N full scale (prevents DC IFFT overflow)
+    } else if (has_rand) {
+        scale_sch = 0x155; div_s = sqrt((double)n);    // 1/sqrt(N) unitary scale (prevents Gaussian IFFT overflow)
+    } else {
+        scale_sch = 0x003; div_s = 4.0;                // 1/4 scale for sparse tone/impulse IFFT
+    }
+    {
+        FILE *mf = fopen("../../demo/custom_all_points.txt", "w");
+        if (mf) {
+            fprintf(mf, "# META N=%d frames=%d mode=%s scale_sch=0x%03X div=%.6f\n",
+                    n, frames, inverse ? "ifft" : "fft", (unsigned)scale_sch, div_s);
+            fclose(mf);
+        }
+    }
     double worst_mse = -999.0;
     int peak_idx = 0;
 
@@ -249,7 +272,7 @@ int main(int argc, char **argv) {
             }
         }
 
-        append_section("input", fr, in, n, fr == 0);
+        append_section("input", fr, in, n, 0);
         fft_r22sdf_fixed_simulate_stage_frame(in, out, n, scale_sch,
                                               inverse, "custom_stage", fr);
         append_section("output", fr, out, n, 0);
@@ -260,10 +283,10 @@ int main(int argc, char **argv) {
         double sum_sig = 0.0, sum_err = 0.0;
         long long peak_mag = -1;
         for (int i = 0; i < n; i++) {
-            double rr = inverse ? f_out[i].r * n / 4.0 * 32768.0
-                                : f_out[i].r / n * 32768.0;
-            double ri = inverse ? f_out[i].i * n / 4.0 * 32768.0
-                                : f_out[i].i / n * 32768.0;
+            double rr = inverse ? f_out[i].r * n / div_s * 32768.0
+                                : f_out[i].r / div_s * 32768.0;
+            double ri = inverse ? f_out[i].i * n / div_s * 32768.0
+                                : f_out[i].i / div_s * 32768.0;
             sum_sig += rr * rr + ri * ri;
             sum_err += (out[i].r - rr) * (out[i].r - rr) +
                        (out[i].i - ri) * (out[i].i - ri);
@@ -280,12 +303,12 @@ int main(int argc, char **argv) {
 
     FILE *cfg = fopen("custom_config.txt", "w");
     if (!cfg) { fprintf(stderr, "cannot write custom_config.txt\n"); return 1; }
-    fprintf(cfg, "%d %d %d\n", n, frames, inverse ? 1 : 0);
+    fprintf(cfg, "%d %d %d %u\n", n, frames, inverse ? 1 : 0, (unsigned)scale_sch);
     fclose(cfg);
 
     printf("=========================================================\n");
-    printf("  N=%d frames=%d %s (per-frame values entered separately)\n",
-           n, frames, inverse ? "IFFT" : "FFT");
+    printf("  N=%d frames=%d %s scale_sch=0x%03X (div=%.0f)\n",
+           n, frames, inverse ? "IFFT" : "FFT", (unsigned)scale_sch, div_s);
     printf("  worst MSE vs float reference = %.2f dB (target <= -40)\n",
            worst_mse);
     printf("  wrote custom_input/golden/stage*.hex, custom_config.txt,\n");

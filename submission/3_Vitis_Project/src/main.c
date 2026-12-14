@@ -551,6 +551,7 @@ static void cmd_custom_interactive(void) {
     for (char *p = line; *p; p++) *p = (char)tolower((unsigned char)*p);
     int fwd_inv = (strstr(line, "ifft") != NULL) ? 0 : 1;
 
+    int has_const = 0, has_rand = 0;
     memset(custom_tx, 0, (frames + 1) * n * sizeof(cplx16_t));
     for (int fr = 0; fr < frames; fr++) {
         cplx16_t *buf = &custom_tx[fr * n];
@@ -568,6 +569,7 @@ static void cmd_custom_interactive(void) {
             }
             buf[n0].r = clamp16_fw(llround(0.999 * 32767.0));
         } else if (strstr(line, "constant") != NULL) {
+            has_const = 1;
             double v = 0.0;
             while (1) {
                 prompt_line("  Constant value (-0.999..0.999): ",
@@ -579,6 +581,7 @@ static void cmd_custom_interactive(void) {
             for (int i = 0; i < n; i++)
                 buf[i].r = clamp16_fw(llround(v * 32767.0));
         } else if (strstr(line, "random") != NULL) {
+            has_rand = 1;
             prompt_line("  Random Gaussian seed: ", line, sizeof(line));
             int seed = atoi(line);
             xs_state = seed ? (uint32_t)seed : 1U;
@@ -653,7 +656,17 @@ static void cmd_custom_interactive(void) {
     }
     // Flush frame stays zero (already memset).
 
-    uint16_t sc_sch = fwd_inv ? 0x3FF : 0x003;
+    uint16_t sc_sch;
+    double div_s;
+    if (fwd_inv) {
+        sc_sch = 0x3FF; div_s = (double)n;
+    } else if (has_const) {
+        sc_sch = 0x3FF; div_s = (double)n;          // 1/N full scale (prevents DC IFFT overflow)
+    } else if (has_rand) {
+        sc_sch = 0x155; div_s = sqrt((double)n);    // 1/sqrt(N) unitary scale (prevents Gaussian IFFT overflow)
+    } else {
+        sc_sch = 0x003; div_s = 4.0;                // 1/4 scale for sparse tone/impulse IFFT
+    }
     fft_reset_and_config(active_nfft_code, sc_sch, (uint8_t)fwd_inv);
 
     int frame_bytes = n * (int)sizeof(cplx16_t);
@@ -704,7 +717,6 @@ static void cmd_custom_interactive(void) {
     double sys_msps = ((double)n * (double)frames) / dma_us;
     uint16_t cfg_word = ((uint16_t)(active_nfft_code & 0x1F) << 11) |
                         ((sc_sch & 0x3FFU) << 1) | (uint16_t)(fwd_inv & 1);
-    double div_s = fwd_inv ? (double)n : 4.0;
 
     printf("\r\n=========================================================================\r\n");
     printf("  [CUSTOM] N=%d | Frames=%d | %s | Config=0x%04X (scale=0x%03X)\r\n",
@@ -745,6 +757,8 @@ static void cmd_custom_interactive(void) {
     printf("[CUSTOM] dumping %d lines, about %d s at 115200 baud...\r\n",
            2 * frames * n, (2 * frames * n * 46) / 11520 + 1);
     printf("----- BEGIN BOARD ALL POINTS -----\r\n");
+    printf("# META N=%d frames=%d mode=%s scale_sch=0x%03X div=%.6f\r\n",
+           n, frames, fwd_inv ? "fft" : "ifft", (unsigned)sc_sch, div_s);
     for (int fr = 0; fr < frames; fr++) {
         for (int i = 0; i < n; i++) {
             cplx16_t v = custom_tx[fr * n + i];

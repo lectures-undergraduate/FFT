@@ -72,7 +72,7 @@ module tb_axi_fft_custom;
 
     always #5 aclk = ~aclk;   // 100 MHz
 
-    integer cfg_n, cfg_frames, cfg_inverse;
+    integer cfg_n, cfg_frames, cfg_inverse, cfg_scale;
     string stage_base;
     reg [31:0] in_frame [0:MAX_FRAMES-1][0:MAX_N-1];
     reg [31:0] golden   [0:MAX_FRAMES-1][0:MAX_N-1];
@@ -312,14 +312,17 @@ module tb_axi_fft_custom;
             $display("       (files belong in c_model/, no copying)");
             $finish;
         end
-        code = $fscanf(fd, "%d %d %d", cfg_n, cfg_frames, cfg_inverse);
+        cfg_scale = -1;
+        code = $fscanf(fd, "%d %d %d %d", cfg_n, cfg_frames, cfg_inverse, cfg_scale);
         $fclose(fd);
-        if (code != 3) begin
+        if (code < 3) begin
             $display("[FAIL] %s is empty or malformed (read %0d values).",
                      config_path, code);
             $display("       Re-run fft_sim_custom.exe in c_model/");
             $finish;
         end
+        if (code < 4 || cfg_scale < 0)
+            cfg_scale = cfg_inverse ? 10'h003 : 10'h3FF;
         begin
             reg [31:0] tmp_in [0:MAX_FRAMES*MAX_N-1];
             reg [31:0] tmp_gold [0:MAX_FRAMES*MAX_N-1];
@@ -339,8 +342,7 @@ module tb_axi_fft_custom;
                     cfg_n, cfg_frames, cfg_inverse ? "IFFT" : "FFT");
         nfft_code = (cfg_n == 1024) ? 5'd10 :
                     (cfg_n == 256)  ? 5'd8  : 5'd6;
-        cfg_word = cfg_inverse ? {nfft_code, 10'h003, 1'b0}
-                               : {nfft_code, 10'h3FF, 1'b1};
+        cfg_word = {nfft_code, cfg_scale[9:0], cfg_inverse ? 1'b0 : 1'b1};
 
         $display("=========================================================");
         $display("  Custom signal: N=%0d frames=%0d %s config=0x%04X",

@@ -87,15 +87,34 @@ def main():
         raise SystemExit(__doc__)
     path = sys.argv[1]
     inverse = len(sys.argv) > 2 and sys.argv[2].lower() == "ifft"
+    meta_scale = None
+    meta_div = None
+    with open(path, encoding="utf-8", errors="replace") as mf:
+        for line in mf:
+            if line.startswith("# META "):
+                mm = re.search(r"mode=(\w+)", line)
+                ms = re.search(r"scale_sch=(0x[0-9A-Fa-f]+)", line)
+                md = re.search(r"div=([0-9.]+)", line)
+                if mm and len(sys.argv) <= 2:
+                    inverse = (mm.group(1).lower() == "ifft")
+                if ms:
+                    meta_scale = ms.group(1)
+                if md:
+                    meta_div = float(md.group(1))
+                break
     frames = parse(path)
     frame_ids = sorted({fr for sec, fr in frames if sec == "input"})
     if not frame_ids:
         raise SystemExit(f"no [input] points found in {path}")
 
     print(f"file: {path}")
-    print("reference: ideal double-precision "
-          + ("IDFT(x)/4  (IFFT, scale_sch=0x003)" if inverse
-             else "DFT(x)/N   (FFT, scale_sch=0x3FF)"))
+    if meta_scale and meta_div:
+        print(f"reference: ideal double-precision {'IDFT' if inverse else 'DFT'}(x)/{meta_div:g}   "
+              f"({'IFFT' if inverse else 'FFT'}, scale_sch={meta_scale})")
+    else:
+        print("reference: ideal double-precision "
+              + ("IDFT(x)/4  (IFFT, scale_sch=0x003)" if inverse
+                 else "DFT(x)/N   (FFT, scale_sch=0x3FF)"))
     worst = None
     for fr in frame_ids:
         inp = frames[("input", fr)]
@@ -108,7 +127,7 @@ def main():
         x = [inp[i] for i in range(n)]
         y = [out[i] for i in range(n)]
         ref = dft(x, inverse)
-        div = 4.0 if inverse else float(n)
+        div = meta_div if meta_div else (4.0 if inverse else float(n))
         ref = [v / div for v in ref]
         sig = sum(abs(v) ** 2 for v in ref)
         err = sum(abs(y[i] - ref[i]) ** 2 for i in range(n))
