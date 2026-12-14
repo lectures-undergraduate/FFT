@@ -97,24 +97,39 @@ def parse_ila(path):
     if missing:
         raise SystemExit(f"ILA CSV missing columns: {sorted(missing)}")
 
-    def hx(row, key):
+    radix_row = rows[1] if len(rows) > 1 else []
+
+    def col_base(key, default=16):
+        idx = col[key]
+        if idx < len(radix_row):
+            r = radix_row[idx].strip().upper()
+            if "UNSIGNED" in r or "SIGNED" in r or "DEC" in r:
+                return 10
+            if "BIN" in r:
+                return 2
+            if "HEX" in r:
+                return 16
+        return default
+
+    base_in_data  = col_base("in_data", 16)
+    base_out_data = col_base("out_data", 16)
+    base_out_user = col_base("out_user", 16)
+
+    def parse_int(row, key, base):
         try:
-            return int(row[col[key]].strip(), 16)
+            return int(row[col[key]].strip(), base)
         except (ValueError, IndexError):
             return None
 
     inputs, outputs = [], {}
     for row in rows[2:]:  # row 1 is the Radix line
-        if hx(row, "in_valid") == 1 and hx(row, "in_ready") == 1:
-            d = hx(row, "in_data")
+        if parse_int(row, "in_valid", 16) == 1 and parse_int(row, "in_ready", 16) == 1:
+            d = parse_int(row, "in_data", base_in_data)
             if d is not None:
                 inputs.append((s16(d & 0xFFFF), s16((d >> 16) & 0xFFFF)))
-        if hx(row, "out_valid") == 1 and hx(row, "out_ready") == 1:
-            d = hx(row, "out_data")
-            try:  # TUSER radix is UNSIGNED (decimal) in Vivado CSV exports
-                u = int(row[col["out_user"]].strip(), 10)
-            except (ValueError, IndexError):
-                u = None
+        if parse_int(row, "out_valid", 16) == 1 and parse_int(row, "out_ready", 16) == 1:
+            d = parse_int(row, "out_data", base_out_data)
+            u = parse_int(row, "out_user", base_out_user)
             if d is not None and u is not None and u not in outputs:
                 outputs[u] = (s16(d & 0xFFFF), s16((d >> 16) & 0xFFFF))
     return inputs, outputs
