@@ -54,11 +54,18 @@ static void append_section(const char *section, int frame,
     fclose(f);
 }
 
-static int wrap_k(int k, int n) { int r = k % n; return r < 0 ? r + n : r; }
 static int16_t clamp16(long v) {
     if (v > 32767) return 32767;
     if (v < -32768) return -32768;
     return (int16_t)v;
+}
+
+static int read_line_trimmed(char *buf, size_t sz) {
+    if (!fgets(buf, (int)sz, stdin)) return 0;
+    size_t len = strlen(buf);
+    while (len > 0 && (buf[len - 1] == '\n' || buf[len - 1] == '\r'))
+        buf[--len] = '\0';
+    return 1;
 }
 
 int main(int argc, char **argv) {
@@ -79,22 +86,21 @@ int main(int argc, char **argv) {
     printf("  C fixed-point FFT simulator (custom signal)\n");
     printf("=========================================================\n");
     printf("FFT size N (1024 / 256 / 64) : ");
-    if (scanf("%d", &n) != 1) return 1;
+    if (!read_line_trimmed(line, sizeof(line)) || sscanf(line, "%d", &n) != 1) return 1;
     printf("Number of continuous frames  : ");
-    if (scanf("%d", &frames) != 1) return 1;
+    if (!read_line_trimmed(line, sizeof(line)) || sscanf(line, "%d", &frames) != 1) return 1;
     printf("FFT or IFFT (fft / ifft)     : ");
-    if (scanf("%15s", mode) != 1) return 1;
-    inverse = (strcmp(mode, "ifft") == 0);
+    if (!read_line_trimmed(line, sizeof(line)) || sscanf(line, "%15s", mode) != 1) return 1;
+    inverse = (strcmp(mode, "ifft") == 0 || strcmp(mode, "IFFT") == 0);
     if (!(n == 1024 || n == 256 || n == 64) || frames < 1 || frames > 64) {
         printf("N must be 1024/256/64, frames 1..64\n");
         return 1;
     }
-    getchar();  // eat newline after mode
     for (int fr = 0; fr < frames; fr++) {
         char type[16];
         printf("--- Frame %d ---\n", fr);
         printf("  Signal type (tone / impulse / constant / random) : ");
-        if (!fgets(line, sizeof(line), stdin)) return 1;
+        if (!read_line_trimmed(line, sizeof(line))) return 1;
         if (sscanf(line, "%15s", type) != 1) strcpy(type, "tone");
         frame_seed[fr] = 0;
         frame_num_k[fr] = 0;
@@ -103,8 +109,7 @@ int main(int argc, char **argv) {
         if (strcmp(type, "impulse") == 0) {
             frame_type[fr] = 1;
             printf("  Impulse position n0 (0..%d) : ", n - 1);
-            if (scanf("%d", &frame_ks[fr][0]) != 1) return 1;
-            getchar();
+            if (!read_line_trimmed(line, sizeof(line)) || sscanf(line, "%d", &frame_ks[fr][0]) != 1) return 1;
             if (frame_ks[fr][0] < 0 || frame_ks[fr][0] >= n) {
                 printf("position out of range\n"); return 1;
             }
@@ -113,8 +118,7 @@ int main(int argc, char **argv) {
             frame_type[fr] = 2;
             while (1) {
                 printf("  Constant value (-0.999..0.999) : ");
-                if (scanf("%lf", &frame_amp[fr]) != 1) return 1;
-                getchar();
+                if (!read_line_trimmed(line, sizeof(line)) || sscanf(line, "%lf", &frame_amp[fr]) != 1) return 1;
                 if (frame_amp[fr] >= -0.999 && frame_amp[fr] <= 0.999)
                     break;
                 printf("  [invalid] constant must stay in Q1.15 range\n");
@@ -122,14 +126,13 @@ int main(int argc, char **argv) {
         } else if (strcmp(type, "random") == 0) {
             frame_type[fr] = 3;
             printf("  Random Gaussian seed : ");
-            if (scanf("%d", &frame_seed[fr]) != 1) return 1;
-            getchar();
+            if (!read_line_trimmed(line, sizeof(line)) || sscanf(line, "%d", &frame_seed[fr]) != 1) return 1;
             if (frame_seed[fr] == 0) frame_seed[fr] = 1;
         } else {
             frame_type[fr] = 0;
             printf("  Tone positions k (up to 4, space separated)\n");
             printf("    e.g. 20 100 300 500 : ");
-            if (!fgets(line, sizeof(line), stdin)) return 1;
+            if (!read_line_trimmed(line, sizeof(line))) return 1;
             {
                 char *tok = strtok(line, " \t\r\n");
                 while (tok && frame_num_k[fr] < 4) {
@@ -148,11 +151,10 @@ int main(int argc, char **argv) {
                     return 1;
                 }
             printf("  Phase of this frame (degrees)      : ");
-            if (scanf("%lf", &frame_phase_deg[fr]) != 1) return 1;
+            if (!read_line_trimmed(line, sizeof(line)) || sscanf(line, "%lf", &frame_phase_deg[fr]) != 1) return 1;
             while (1) {
                 printf("  Amplitude scale of this frame      : ");
-                if (scanf("%lf", &frame_amp[fr]) != 1) return 1;
-                getchar();
+                if (!read_line_trimmed(line, sizeof(line)) || sscanf(line, "%lf", &frame_amp[fr]) != 1) return 1;
                 if (frame_amp[fr] > 0.0 && 0.88 * frame_amp[fr] <= 0.999)
                     break;
                 printf("  [invalid] amplitude must be > 0 and <= %.3f"
@@ -233,9 +235,8 @@ int main(int argc, char **argv) {
                 f_in[i].i = radius * sin(theta);
                 long vr = llround(f_in[i].r * 32767.0);
                 long vi = llround(f_in[i].i * 32767.0);
-                if (vr > 32767) vr = 32767; if (vr < -32768) vr = -32768;
-                if (vi > 32767) vi = 32767; if (vi < -32768) vi = -32768;
-                in[i].r = (int16_t)vr; in[i].i = (int16_t)vi;
+                in[i].r = clamp16(vr);
+                in[i].i = clamp16(vi);
             }
         } else if (!inverse) {
             double amp = 0.88 / num_k * amp_scale;
@@ -260,14 +261,15 @@ int main(int argc, char **argv) {
                 // Phase step rotates the spike; the mirror bin gets
                 // the conjugate so the time signal stays real.
                 double sr = spike * cos(phase), si = spike * sin(phase);
-                in[k].r = clamp16(llround(sr));
-                in[k].i = clamp16(llround(si));
-                f_in[k].r = sr / 32768.0; f_in[k].i = si / 32768.0;
-                if (k != 0 && k != n / 2) {
-                    in[n - k].r = clamp16(llround(sr));
-                    in[n - k].i = clamp16(llround(-si));
-                    f_in[n - k].r = sr / 32768.0;
-                    f_in[n - k].i = -si / 32768.0;
+                int m = (n - k) % n;
+                in[k].r = clamp16(in[k].r + llround(sr));
+                in[k].i = clamp16(in[k].i + llround(si));
+                f_in[k].r += sr / 32768.0; f_in[k].i += si / 32768.0;
+                if (m != k) {
+                    in[m].r = clamp16(in[m].r + llround(sr));
+                    in[m].i = clamp16(in[m].i - llround(si));
+                    f_in[m].r += sr / 32768.0;
+                    f_in[m].i -= si / 32768.0;
                 }
             }
         }
@@ -315,8 +317,5 @@ int main(int argc, char **argv) {
     printf("        ../../demo/custom_all_points.txt (every stage/frame/point)\n");
     printf("  next: Vivado Relaunch Simulation, Run All\n");
     printf("=========================================================\n");
-    { int c; while ((c = getchar()) != '\n' && c != EOF) {} }
-    printf("Press Enter to close...");
-    getchar();
     return 0;
 }

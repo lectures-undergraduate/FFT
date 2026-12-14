@@ -279,8 +279,8 @@ module tb_axi_fft_custom;
             string cand;
             integer bi, tfd;
             bases[0] = "../../../../../1_High_Level_Simulator/c_model/";
-            bases[1] = "C:/Users/junsp/Downloads/FFT-main_1212/FFT-main/submission/1_High_Level_Simulator/c_model/";
-            bases[2] = "../../../../1_High_Level_Simulator/c_model/";
+            bases[1] = "../../../../1_High_Level_Simulator/c_model/";
+            bases[2] = "../../../1_High_Level_Simulator/c_model/";
             bases[3] = "";
             config_path = "";
             for (bi = 0; bi < 4; bi = bi + 1) begin

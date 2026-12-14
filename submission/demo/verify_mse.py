@@ -6,25 +6,15 @@ the demo laptop as-is. Put it in submission/demo/ next to
 compare_points.py.
 
 Usage (from submission/demo/):
-  python verify_mse.py custom_all_points.txt          # FFT (default)
-  python verify_mse.py board_all_points.txt           # FFT, board dump
-  python verify_mse.py custom_all_points.txt ifft     # IFFT run
+  python verify_mse.py custom_all_points.txt          # auto-detects N/FFT/IFFT/scale from # META
+  python verify_mse.py board_all_points.txt           # auto-uses LATEST dump in PuTTY log
+  python verify_mse.py custom_all_points.txt ifft     # explicit IFFT override if no # META
 
-What it does, per frame:
-  1. reads the [input] and [output] points from the file,
-  2. computes the ideal transform of the input in double precision
-     (textbook iterative Cooley-Tukey, written out below),
-  3. applies the hardware scaling -- FFT: DFT(x)/N (scale_sch=0x3FF,
-     one divide-by-2 per stage); IFFT: IDFT(x)/4 (scale_sch=0x003) --
-  4. reports relative MSE in dB and max error in LSB against the
-     [output] points in the file.
-
-This is the same role MATLAB fft() would play: an independent ideal
-reference, separate from the PS firmware's own reference and from the
-fixed-point C model. The 0-LSB claim is still compare_points.py's job;
-this script only checks MSE vs the ideal transform (guideline: <= -40 dB
-for the Gaussian test; impulse/constant are functional tests, and an
-impulse frame reads about -35 dB from 16-bit quantization alone).
+Multi-run safety:
+  When PuTTY appends multiple CUSTOM runs into board_all_points.txt,
+  only the LATEST run (and its # META header) is parsed and verified,
+  so switching from N=1024 (4 frames) to N=256/64 (1..2 frames) never
+  mixes stale frames or stale # META parameters from earlier runs.
 """
 import cmath
 import math
@@ -38,24 +28,60 @@ LINE = re.compile(
 )
 
 
-def parse(path):
-    frames = defaultdict(dict)  # (section, frame) -> {idx: complex}
+def parse_latest_run(path):
+    """Parse ONLY the latest dump block and its # META header."""
+    frames = defaultdict(dict)
+    meta = {}
+    run_count = 0
+    saw_data_since_marker = False
+
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
+            s = line.strip()
+            if "BEGIN BOARD ALL POINTS" in s:
+                if saw_data_since_marker or run_count == 0:
+                    frames = defaultdict(dict)
+                    meta = {}
+                    run_count += 1
+                    saw_data_since_marker = False
+                continue
+            if s.startswith("# META "):
+                if saw_data_since_marker or run_count == 0:
+                    frames = defaultdict(dict)
+                    meta = {}
+                    run_count += 1
+                    saw_data_since_marker = False
+                mn = re.search(r"N=(\d+)", s)
+                mf = re.search(r"frames=(\d+)", s)
+                mm = re.search(r"mode=(\w+)", s)
+                ms = re.search(r"scale_sch=(0x[0-9A-Fa-f]+)", s)
+                md = re.search(r"div=([0-9.]+)", s)
+                if mn:
+                    meta["n"] = int(mn.group(1))
+                if mf:
+                    meta["frames"] = int(mf.group(1))
+                if mm:
+                    meta["mode"] = mm.group(1).lower()
+                if ms:
+                    meta["scale"] = ms.group(1)
+                if md:
+                    meta["div"] = float(md.group(1))
+                continue
             m = LINE.search(line)
             if m:
                 sec, fr, idx, re_, im = m.groups()
                 frames[(sec, int(fr))][int(idx)] = complex(int(re_), int(im))
-    return frames
+                saw_data_since_marker = True
+
+    return frames, meta, max(run_count, 1)
 
 
 def dft(x, inverse):
     """Unnormalized DFT (inverse=True: IDFT without the 1/N)."""
     n = len(x)
-    if n & (n - 1):
+    if n == 0 or (n & (n - 1)):
         raise SystemExit(f"N={n} is not a power of two")
     a = list(x)
-    # bit-reversal permutation
     j = 0
     for i in range(1, n):
         bit = n >> 1
@@ -86,28 +112,27 @@ def main():
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
     path = sys.argv[1]
-    inverse = len(sys.argv) > 2 and sys.argv[2].lower() == "ifft"
-    meta_scale = None
-    meta_div = None
-    with open(path, encoding="utf-8", errors="replace") as mf:
-        for line in mf:
-            if line.startswith("# META "):
-                mm = re.search(r"mode=(\w+)", line)
-                ms = re.search(r"scale_sch=(0x[0-9A-Fa-f]+)", line)
-                md = re.search(r"div=([0-9.]+)", line)
-                if mm and len(sys.argv) <= 2:
-                    inverse = (mm.group(1).lower() == "ifft")
-                if ms:
-                    meta_scale = ms.group(1)
-                if md:
-                    meta_div = float(md.group(1))
-                break
-    frames = parse(path)
+    frames, meta, run_count = parse_latest_run(path)
+
+    if len(sys.argv) > 2:
+        inverse = (sys.argv[2].lower() == "ifft")
+    else:
+        inverse = (meta.get("mode") == "ifft")
+
+    meta_scale = meta.get("scale")
+    meta_div = meta.get("div")
+    meta_n = meta.get("n")
+    meta_frames = meta.get("frames")
+
     frame_ids = sorted({fr for sec, fr in frames if sec == "input"})
     if not frame_ids:
-        raise SystemExit(f"no [input] points found in {path}")
+        raise SystemExit(
+            f"no [input] points found in {path} "
+            "(use custom_all_points.txt or board_all_points.txt)"
+        )
 
-    print(f"file: {path}")
+    note = f" (latest run #{run_count} of {run_count})" if run_count > 1 else ""
+    print(f"file: {path}{note}")
     if meta_scale and meta_div:
         print(f"reference: ideal double-precision {'IDFT' if inverse else 'DFT'}(x)/{meta_div:g}   "
               f"({'IFFT' if inverse else 'FFT'}, scale_sch={meta_scale})")
@@ -115,13 +140,17 @@ def main():
         print("reference: ideal double-precision "
               + ("IDFT(x)/4  (IFFT, scale_sch=0x003)" if inverse
                  else "DFT(x)/N   (FFT, scale_sch=0x3FF)"))
+
+    if meta_frames is not None and len(frame_ids) != meta_frames:
+        print(f"  [WARN] META frames={meta_frames} but found {len(frame_ids)} frame(s) in file")
+
     worst = None
     for fr in frame_ids:
         inp = frames[("input", fr)]
         out = frames.get(("output", fr), {})
-        n = len(inp)
+        n = meta_n if meta_n is not None else len(inp)
         if sorted(inp) != list(range(n)) or sorted(out) != list(range(n)):
-            print(f"  frame {fr}: incomplete points "
+            print(f"  frame {fr}: incomplete points for N={n} "
                   f"(input {len(inp)}, output {len(out)}) -- skipped")
             continue
         x = [inp[i] for i in range(n)]
