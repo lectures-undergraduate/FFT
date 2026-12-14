@@ -89,7 +89,8 @@ Zybo Z7-20 실보드에서 ARM Cortex-A9 PS ↔ AXI DMA (`HP0`, `c_sg_length_wid
 | :--- | :--- | :---: |
 | **`tb_axi_fft.v`** | 6종 기본 시나리오 (Impulse, DC, 4-Tone, Gaussian N=1024/256/64) | **6/6 PASS** (Bit-Accurate) |
 | **`tb_axi_fft_stress.sv`** | 9종 스트레스 (백프레셔, 희소 입력, IFFT, `-32768` 포화/오버플로, 이벤트, 리셋 없는 전환, 프레임 중간 설정 전환, 뱅크별 오버플로 격리) | **9/9 PASS** (`FAIL=0, PROTO_ERR=0, X_ERR=0`) |
-| **`tb_axi_fft_custom.sv`** | 4프레임 복합 (`tone` + `random` + `impulse` + `constant`, $N=1024$) 전 스테이지(Pair 0~4) + 출력 | **PASS (`24,576 / 24,576` pts `0 LSB`, idle gap `0`, event error `0`)** |
+| **`tb_axi_fft_custom.sv`** | 4프레임 복합 (`tone` + `random` + `impulse` + `constant`, $N=1024$, FFT & IFFT) 전 스테이지(Pair 0~4) + 출력 | **PASS (`24,576 / 24,576` pts `0 LSB`, idle gap `0`, event error `0`)** |
+| **`tb_axi_fft_matrix.sv`** | 38개 조합 매트릭스 (Phase `0..270°` × Amp `0.1..0.999` × Tone `DC~Nyquist~1023` × FFT/IFFT × **무리셋 $N$ 전환 9종 전수 + FFT↔IFFT 전환**) | **38/38 PASS (`23,360` pts 전부 `0 LSB`, `ev_err=0`)** |
 | **`tb_axi_vip_fft.sv`** | AXI Master/Slave VIP + 실제 `axi_dma_0`/`axi_gpio_0`/`axi_fft_0` 통합 서브시스템 | **3/3 PASS** (AMBA AXI4 위반 0건) |
 
 ### 6.2 실보드 4프레임 `CUSTOM` 모드 0 LSB 교차 검증 (`demo/compare_points.py`)
